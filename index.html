@@ -102,7 +102,7 @@ scroll-behavior:auto
 }
 }
 
-nav{
+body>nav{
 position:sticky;
 top:0;
 z-index:50;
@@ -855,8 +855,8 @@ margin-top:18px
 }
 
 .mindveda-section{
-background:radial-gradient(ellipse at 12% 18%,rgba(111,174,60,.14),transparent 38%),radial-gradient(ellipse at 88% 78%,rgba(233,223,200,.10),transparent 42%),var(--ink);
-color:var(--paper);
+background:#F6F9F1;
+color:var(--ink);
 position:relative;
 overflow:hidden;
 padding:108px 0 116px
@@ -866,7 +866,7 @@ padding:108px 0 116px
 content:"";
 position:absolute;
 inset:0;
-background-image:radial-gradient(rgba(236,245,232,.45) 1px,transparent 1px);
+background-image:radial-gradient(rgba(18,64,47,.16) 1px,transparent 1px);
 background-size:3px 3px;
 opacity:.035;
 pointer-events:none
@@ -884,12 +884,12 @@ text-align:center
 }
 
 .mindveda-heading .kicker{
-color:var(--marigold);
+color:var(--marigold-deep);
 margin-bottom:18px
 }
 
 .mindveda-heading h2{
-color:var(--paper);
+color:var(--ink);
 font-size:clamp(38px,5vw,62px);
 font-weight:500;
 line-height:.98;
@@ -899,7 +899,7 @@ letter-spacing:-.055em
 .mindveda-heading p{
 max-width:650px;
 margin:20px auto 0;
-color:rgba(236,245,232,.7);
+color:var(--text-soft);
 font-size:19px;
 line-height:1.65
 }
@@ -915,17 +915,17 @@ margin:0 auto
 .mindveda-node{
 min-height:142px;
 padding:25px 28px 23px;
-background:rgba(26,77,58,.88);
-border:1px solid rgba(236,245,232,.13);
+background:#fff;
+border:1px solid rgba(18,64,47,.10);
 border-radius:20px;
-box-shadow:0 18px 50px rgba(0,0,0,.20)
+box-shadow:0 18px 50px rgba(18,64,47,.07)
 }
 
 .mindveda-node-top{
 display:flex;
 align-items:center;
 gap:9px;
-color:var(--marigold);
+color:#4F6F52;
 font-size:11px;
 font-weight:800;
 letter-spacing:.10em;
@@ -937,13 +937,13 @@ width:9px;
 height:9px;
 border-radius:50%;
 background:var(--marigold);
-box-shadow:0 0 0 5px rgba(111,174,60,.10);
+box-shadow:0 0 0 5px rgba(111,174,60,.12);
 flex:none
 }
 
 .mindveda-node-time{
 margin-top:17px;
-color:var(--paper);
+color:var(--ink);
 font-size:25px;
 font-weight:700;
 letter-spacing:-.045em;
@@ -952,7 +952,7 @@ line-height:1
 
 .mindveda-node-title{
 margin-top:10px;
-color:rgba(236,245,232,.82);
+color:var(--text-soft);
 font-size:15px;
 font-weight:600;
 line-height:1.4
@@ -961,7 +961,7 @@ line-height:1.4
 .mindveda-connector{
 position:relative;
 height:1px;
-background:rgba(111,174,60,.5)
+background:rgba(111,174,60,.35)
 }
 
 .mindveda-connector::before,
@@ -1304,18 +1304,19 @@ width:auto;
 margin-top:24px;
 padding:14px 22px;
 border-radius:100px;
-background:linear-gradient(90deg,#0E4A32,#17603F);
-color:#fff;
+background:#E4EEDB;
+border:1px solid rgba(255,255,255,.55);
+color:var(--ink);
 font-size:14px;
 font-weight:800;
-box-shadow:0 12px 30px rgba(111,174,60,.20);
+box-shadow:0 12px 30px rgba(0,0,0,.20);
 transition:transform .18s ease,box-shadow .18s ease,background .18s ease
 }
 
 .value-cta:hover{
 transform:translateY(-2px);
-box-shadow:0 16px 34px rgba(111,174,60,.32);
-background:linear-gradient(90deg,#145A3D,#1F7049)
+box-shadow:0 16px 34px rgba(0,0,0,.26);
+background:#F0F5E8
 }
 
 .value-cta-price{
@@ -1523,7 +1524,7 @@ line-height:1.48
 }
 
 .comparison-section{
-background:var(--ink);
+background:var(--paper-dim);
 padding:96px 0 104px;
 overflow:hidden;
 position:relative
@@ -1533,7 +1534,7 @@ position:relative
 content:"";
 position:absolute;
 inset:0;
-background-image:radial-gradient(rgba(236,245,232,.45) 1px,transparent 1px);
+background-image:radial-gradient(rgba(18,64,47,.16) 1px,transparent 1px);
 background-size:3px 3px;
 opacity:.035;
 pointer-events:none
@@ -1552,7 +1553,7 @@ text-align:center
 
 .comparison-heading .kicker{
 margin-bottom:18px;
-color:var(--marigold)
+color:var(--marigold-deep)
 }
 
 .comparison-heading h2{
@@ -1560,16 +1561,16 @@ font-size:clamp(36px,5vw,58px);
 font-weight:500;
 line-height:.98;
 letter-spacing:-.055em;
-color:var(--paper)
+color:var(--ink)
 }
 
 .comparison-wrap{
 width:100%;
-border:1px solid rgba(236,245,232,.13);
+border:1px solid rgba(18,64,47,.10);
 border-radius:28px;
 overflow:hidden;
-background:var(--ink2);
-box-shadow:0 18px 50px rgba(0,0,0,.28)
+background:#fff;
+box-shadow:0 18px 50px rgba(18,64,47,.08)
 }
 
 .comparison-table{
@@ -1581,8 +1582,8 @@ table-layout:fixed
 
 .comparison-table th,
 .comparison-table td{
-border-right:1px solid rgba(236,245,232,.12);
-border-bottom:1px solid rgba(236,245,232,.12)
+border-right:1px solid rgba(18,64,47,.10);
+border-bottom:1px solid rgba(18,64,47,.10)
 }
 
 .comparison-table th:last-child,
@@ -1597,8 +1598,8 @@ border-bottom:0
 .comparison-table thead th{
 height:102px;
 padding:24px 20px;
-background:var(--ink3);
-color:rgba(236,245,232,.62);
+background:#E4EEDB;
+color:#4F6F52;
 font-size:15px;
 font-weight:800;
 line-height:1.25;
@@ -1609,7 +1610,7 @@ vertical-align:middle
 .comparison-table thead th:first-child{
 width:30%;
 text-align:left;
-color:rgba(236,245,232,.88);
+color:var(--ink);
 font-size:16px;
 letter-spacing:.02em
 }
@@ -1617,26 +1618,26 @@ letter-spacing:.02em
 .comparison-table tbody td{
 height:118px;
 padding:22px 20px;
-background:var(--ink2);
-color:rgba(236,245,232,.78);
+background:#fff;
+color:var(--text-soft);
 text-align:center;
 vertical-align:middle
 }
 
 .comparison-table tbody td:first-child{
 text-align:left;
-color:rgba(236,245,232,.88);
+color:var(--ink);
 font-size:17px;
 font-weight:700
 }
 
 .comparison-table tbody tr.mindveda-row td{
-background:#1F6B47;
+background:#E1EBDD;
 border-bottom:0
 }
 
 .comparison-table tbody tr.mindveda-row td:first-child{
-color:#EAF6E2;
+color:var(--ink);
 font-size:19px
 }
 
@@ -1647,8 +1648,8 @@ justify-content:center;
 margin-left:10px;
 padding:7px 13px;
 border-radius:100px;
-background:#2F7D52;
-color:#CDEBB5;
+background:#DCEBD5;
+color:#4F6F52;
 font-size:11px;
 font-weight:800;
 letter-spacing:.08em;
@@ -1670,19 +1671,19 @@ font-weight:700
 }
 
 .comparison-icon.yes{
-background:#2D7A4F;
-color:#CDEBB5
+background:#DCEBD5;
+color:#3F7F2E
 }
 
 .comparison-icon.no{
-background:#5A3535;
-color:#F0A494;
+background:#F4E4E5;
+color:#A85B60;
 font-weight:500
 }
 
 .comparison-icon.maybe{
-background:#235A44;
-color:#A9C4B3;
+background:#EDF2E9;
+color:#6B7B70;
 font-size:23px;
 line-height:1
 }
@@ -1917,8 +1918,7 @@ margin:0 auto
 display:flex;
 align-items:flex-start;
 justify-content:space-between;
-gap:40px;
-padding-bottom:30px
+gap:40px
 }
 
 .footer-brand{
@@ -1968,30 +1968,6 @@ padding-top:4px
 
 .footer-links a:hover{
 color:var(--marigold)
-}
-
-.footer-bottom{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:24px;
-padding-top:18px;
-border-top:1px solid rgba(236,245,232,.08)
-}
-
-.footer-copyright{
-font-size:11.5px;
-line-height:1.5;
-color:rgba(236,245,232,.35)
-}
-
-.footer-disclaimer{
-max-width:620px;
-margin:0;
-font-size:10.5px;
-line-height:1.5;
-text-align:right;
-color:rgba(236,245,232,.28)
 }
 
 @media(max-width:1100px){
@@ -2086,7 +2062,7 @@ padding:22px 22px 20px
 width:1px;
 height:34px;
 margin:0 auto;
-background:rgba(111,174,60,.5)
+background:rgba(111,174,60,.35)
 }
 
 .mindveda-connector::before,
@@ -2473,15 +2449,13 @@ footer{
 padding:34px 20px 22px
 }
 
-.footer-main,
-.footer-bottom{
+.footer-main{
 flex-direction:column;
 align-items:flex-start
 }
 
 .footer-main{
-gap:24px;
-padding-bottom:24px
+gap:24px
 }
 
 .footer-links{
@@ -2490,9 +2464,6 @@ gap:16px;
 padding-top:0
 }
 
-.footer-disclaimer{
-text-align:left
-}
 }
 
 @media(max-width:640px){
@@ -2597,16 +2568,16 @@ z-index:1
 .before-after-card{
 min-width:0;
 overflow:hidden;
-border:1px solid rgba(236,245,232,.14);
+border:1px solid rgba(18,64,47,.10);
 border-radius:24px;
-background:rgba(26,77,58,.92);
-box-shadow:0 28px 70px rgba(0,0,0,.28)
+background:#fff;
+box-shadow:0 20px 50px rgba(18,64,47,.08)
 }
 .before-after-image{
 position:relative;
 height:280px;
 overflow:hidden;
-background:#1A4D3A
+background:#E4EEDB
 }
 .before-after-image img{
 width:100%;
@@ -2625,22 +2596,22 @@ left:16px;
 top:16px;
 padding:7px 11px;
 border-radius:100px;
-background:rgba(18,64,47,.85);
-color:#fff;
+background:#E7EEE0;
+color:#446249;
 font-size:10px;
 font-weight:800;
 letter-spacing:.12em
 }
 .after-card .before-after-label{
-background:var(--marigold);
-color:#0B2E21
+background:#DCEBD5;
+color:#3F7F2E
 }
 .before-after-copy{
 padding:24px 25px 27px
 }
 .before-after-status{
 display:inline-block;
-color:var(--marigold);
+color:var(--marigold-deep);
 font-size:11px;
 font-weight:800;
 letter-spacing:.08em;
@@ -2648,7 +2619,7 @@ text-transform:uppercase;
 margin-bottom:12px
 }
 .before-after-copy h3{
-color:var(--paper);
+color:var(--ink);
 font-size:23px;
 font-weight:600;
 line-height:1.2;
@@ -2656,7 +2627,7 @@ letter-spacing:-.035em
 }
 .before-after-copy p{
 margin-top:11px;
-color:rgba(236,245,232,.68);
+color:var(--text-soft);
 font-size:14px;
 line-height:1.65
 }
@@ -2666,16 +2637,16 @@ align-items:center;
 justify-content:center;
 width:44px;
 height:44px;
-border:1px solid rgba(111,174,60,.4);
+border:1px solid rgba(111,174,60,.3);
 border-radius:50%;
-color:var(--marigold);
+color:var(--marigold-deep);
 font-size:25px
 }
 .before-after-note{
 grid-column:1/-1;
 margin-top:0;
 text-align:center;
-color:rgba(236,245,232,.42);
+color:rgba(18,64,47,.5);
 font-size:11px;
 line-height:1.5
 }
@@ -2754,7 +2725,7 @@ margin-top:4px
 </div>
 <h1>Your Body Is Exhausted.<br/> But Your Mind <em>Won't Switch Off.</em></h1>
 
-<p class="lede">A 21-nights CBT-1 based sleep program for Indian professionals who are exhausted at bedtime but can't switch their minds off. Delivered through WhatsApp.</p>
+<p class="lede">A 21-nights CBT-I based sleep program for Indian professionals who are exhausted at bedtime but can't switch their minds off. Delivered through WhatsApp.</p>
 
 <div class="hero-actions">
 <a class="btn btn-marigold" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Start Sleeping Better Tonight <span></span></a>
@@ -3344,11 +3315,6 @@ Start Sleeping Better Tonight
 </nav>
 </div>
 
-<div class="footer-bottom">
-<div class="footer-copyright">© 2026 MindVeda · Delhi, India</div>
-<div class="footer-disclaimer">MindVeda is educational and is not a medical treatment or clinical therapy. It is not a substitute for professional medical advice.</div>
-</div>
-
 </div>
 </footer>
 <script>
@@ -3424,7 +3390,6 @@ menuBtn?.focus()
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=860)setMobileMenu(false)
 });
-
 </script>
 </body>
 </html
