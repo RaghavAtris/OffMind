@@ -715,19 +715,30 @@ color:var(--text-dark)
 
 .testimonial-window{
 width:100%;
-overflow:visible;
-position:relative
+overflow-x:auto;
+overflow-y:hidden;
+position:relative;
+padding:8px 0 16px;
+scroll-snap-type:none;
+scroll-behavior:auto;
+scrollbar-width:none;
+-webkit-overflow-scrolling:touch
+}
+
+.testimonial-window::-webkit-scrollbar{
+display:none
 }
 
 .testimonial-track{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
+display:flex;
 align-items:stretch;
 gap:24px;
 width:100%
 }
 
 .testimonial-card{
+flex:0 0 calc((100% - 48px)/3);
+width:calc((100% - 48px)/3);
 background:#F0F5E8;
 border:1px solid rgba(18,64,47,.08);
 border-radius:24px;
@@ -737,7 +748,7 @@ flex-direction:column;
 box-shadow:0 10px 30px rgba(18,64,47,.035);
 transition:transform .3s ease,box-shadow .3s ease;
 position:relative;
-min-height:0
+min-height:0;
 }
 
 .testimonial-card:hover{
@@ -745,9 +756,53 @@ transform:translateY(-4px);
 box-shadow:0 18px 40px rgba(18,64,47,.08)
 }
 
-.testimonial-card:nth-child(2),
-.testimonial-card:nth-child(5){
+.testimonial-card:nth-child(6n+2),
+.testimonial-card:nth-child(6n+5){
 background:#F5F0E2
+}
+
+.testimonial-controls{
+display:flex;
+align-items:center;
+justify-content:flex-end;
+gap:10px;
+margin-top:12px
+}
+
+.testimonial-control{
+min-width:40px;
+height:40px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:0 12px;
+border:1px solid rgba(18,64,47,.14);
+border-radius:100px;
+background:#fff;
+color:var(--ink);
+font:700 12px/1 "Manrope",sans-serif;
+cursor:pointer;
+transition:background .18s ease,border-color .18s ease
+}
+
+.testimonial-control:hover{
+background:#E4EEDB;
+border-color:rgba(18,64,47,.28)
+}
+
+.testimonial-control:focus-visible{
+outline:3px solid rgba(111,174,60,.4);
+outline-offset:3px
+}
+
+.testimonial-control svg{
+width:18px;
+height:18px;
+fill:none;
+stroke:currentColor;
+stroke-linecap:round;
+stroke-linejoin:round;
+stroke-width:2
 }
 
 .testimonial-quote{
@@ -1712,20 +1767,14 @@ line-height:1.48
 }
 
 .comparison-section{
-background:var(--paper-dim);
+background:#fff;
 padding:96px 0 104px;
 overflow:hidden;
 position:relative
 }
 
 .comparison-section::before{
-content:"";
-position:absolute;
-inset:0;
-background-image:radial-gradient(rgba(18,64,47,.16) 1px,transparent 1px);
-background-size:3px 3px;
-opacity:.035;
-pointer-events:none
+display:none
 }
 
 .comparison-section .wrap{
@@ -1877,7 +1926,7 @@ line-height:1
 }
 
 .faq-section{
-background:var(--paper-dim);
+background:#fff;
 border-top:1px solid var(--line);
 border-bottom:1px solid var(--line);
 padding:96px 0 104px
@@ -2184,7 +2233,12 @@ color:var(--marigold)
 
 @media(max-width:1100px){
 .testimonial-track{
-grid-template-columns:repeat(2,minmax(0,1fr))
+gap:18px
+}
+
+.testimonial-card{
+flex-basis:calc((100% - 18px)/2);
+width:calc((100% - 18px)/2)
 }
 }
 
@@ -2438,18 +2492,9 @@ line-height:1
 }
 
 .testimonial-window{
-overflow-x:auto;
-overflow-y:hidden;
 width:calc(100vw - 20px);
 margin-left:-10px;
-padding:0 10px 14px;
-scroll-snap-type:x mandatory;
--webkit-overflow-scrolling:touch;
-scrollbar-width:none
-}
-
-.testimonial-window::-webkit-scrollbar{
-display:none
+padding:8px 10px 16px
 }
 
 .testimonial-track{
@@ -2462,8 +2507,7 @@ width:max-content
 flex:0 0 min(84vw,360px);
 width:min(84vw,360px);
 padding:26px 24px 24px;
-border-radius:20px;
-scroll-snap-align:start
+border-radius:20px
 }
 
 .testimonial-quote{
@@ -2779,6 +2823,10 @@ font-size:18px
 }
 
 @media(prefers-reduced-motion:reduce){
+.testimonial-window{
+scroll-behavior:auto
+}
+
 .testimonial-card,
 .step-card,
 .tech-item{
@@ -2971,7 +3019,7 @@ margin-top:4px
 
 <div class="phone-stage reveal in">
 <div class="hero-image-card">
-<img src="1.webp" alt="Women using MindVeda" fetchpriority="high" decoding="async" width="600" height="450" />
+<img src="Hero.png" alt="Women using MindVeda" fetchpriority="high" decoding="async" width="600" height="450" />
 </div>
 </div>
 </div>
@@ -2985,7 +3033,7 @@ margin-top:4px
 <h2>Actual MindVeda Customer Reviews</h2>
 </div>
 
-<div class="testimonial-window">
+<div aria-label="Customer testimonials" class="testimonial-window" role="region" tabindex="0">
 <div class="testimonial-track"> 
 
 <article class="testimonial-card">
@@ -3064,6 +3112,16 @@ The program has been easy to follow so far and has helped me get my sleep back t
 
 </div>
 </div>
+
+<div aria-label="Testimonial controls" class="testimonial-controls">
+<button aria-label="Previous testimonial" class="testimonial-control" data-testimonial-prev type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+</button>
+<button aria-label="Next testimonial" class="testimonial-control" data-testimonial-next type="button">
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+</button>
+</div>
+
 </div>
 </section>
 
@@ -3661,6 +3719,63 @@ item.classList.add("active");
 question.setAttribute("aria-expanded","true")
 }
 });
+
+const testimonialSection=document.querySelector(".testimonials-section");
+const testimonialWindow=document.querySelector(".testimonial-window");
+const testimonialTrack=document.querySelector(".testimonial-track");
+const testimonialPrevious=document.querySelector("[data-testimonial-prev]");
+const testimonialNext=document.querySelector("[data-testimonial-next]");
+
+if(testimonialSection&&testimonialWindow&&testimonialTrack&&testimonialPrevious&&testimonialNext){
+const originalTestimonials=[...testimonialTrack.children];
+const cloneTestimonials=()=>{
+const clones=originalTestimonials.map(testimonial=>{
+const clone=testimonial.cloneNode(true);
+clone.setAttribute("aria-hidden","true");
+clone.setAttribute("inert","");
+return clone
+});
+return clones
+};
+const leadingTestimonials=cloneTestimonials();
+const trailingTestimonials=cloneTestimonials();
+testimonialTrack.prepend(...leadingTestimonials);
+testimonialTrack.append(...trailingTestimonials);
+const groupWidth=()=>originalTestimonials[0].offsetLeft-leadingTestimonials[0].offsetLeft;
+const normalizePosition=()=>{
+const width=groupWidth();
+if(width>0){
+const progress=((testimonialWindow.scrollLeft-width)%width+width)%width;
+testimonialWindow.scrollLeft=width+progress
+}
+};
+let previousFrame;
+const moveContinuously=timestamp=>{
+if(previousFrame!==undefined){
+testimonialWindow.scrollLeft+=(timestamp-previousFrame)*34/1000;
+const width=groupWidth();
+if(width>0){
+if(testimonialWindow.scrollLeft>=width*2)testimonialWindow.scrollLeft-=width;
+else if(testimonialWindow.scrollLeft<width)testimonialWindow.scrollLeft+=width
+}
+}
+previousFrame=timestamp;
+window.requestAnimationFrame(moveContinuously)
+};
+const moveByCard=direction=>{
+const cardWidth=originalTestimonials[0].getBoundingClientRect().width;
+const gap=parseFloat(getComputedStyle(testimonialTrack).columnGap)||0;
+testimonialWindow.scrollLeft+=direction*(cardWidth+gap)
+};
+
+testimonialPrevious.addEventListener("click",()=>moveByCard(-1));
+testimonialNext.addEventListener("click",()=>moveByCard(1));
+window.requestAnimationFrame(()=>{
+testimonialWindow.scrollLeft=groupWidth();
+if(!reducedMotion)window.requestAnimationFrame(moveContinuously)
+});
+window.addEventListener("resize",normalizePosition);
+}
 
 const menuBtn=document.getElementById("menuBtn");
 const mobileMenu=document.getElementById("mobileMenu");
