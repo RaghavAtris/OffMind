@@ -446,6 +446,128 @@ font-weight:800;
 margin-left:4px
 }
 
+.payment-methods{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:12px 18px;
+margin-top:22px
+}
+
+.payment-methods-label{
+color:#40584C;
+font-size:13px;
+font-weight:800
+}
+
+.payment-method-list{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+list-style:none
+}
+
+.payment-logo{
+min-width:46px;
+height:32px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:0 6px;
+border-radius:6px;
+background:#fff;
+font-family:Arial,sans-serif;
+font-size:16px;
+font-weight:800;
+line-height:1;
+white-space:nowrap
+}
+
+.payment-logo--mastercard{
+position:relative;
+width:48px;
+min-width:48px
+}
+
+.payment-logo--mastercard::before,
+.payment-logo--mastercard::after{
+content:"";
+position:absolute;
+top:5px;
+width:22px;
+height:22px;
+border-radius:50%
+}
+
+.payment-logo--mastercard::before{
+left:7px;
+background:#EB001B
+}
+
+.payment-logo--mastercard::after{
+right:7px;
+background:rgba(247,158,27,.92)
+}
+
+.payment-logo--visa{
+color:#1434CB;
+font-size:20px;
+font-style:italic
+}
+
+.payment-logo--paytm{
+color:#002970;
+letter-spacing:-.06em
+}
+
+.payment-logo--paytm span{
+color:#00BAF2
+}
+
+.payment-logo--upi{
+color:#253858;
+font-style:italic;
+letter-spacing:-.04em
+}
+
+.payment-logo--gpay{
+color:#5F6368;
+font-weight:600
+}
+
+.payment-logo--gpay span{
+color:#4285F4;
+font-weight:800
+}
+
+.payment-logo--phonepe{
+min-width:46px;
+width:46px;
+padding:0;
+background:#fff
+}
+
+.payment-logo--phonepe svg{
+width:26px;
+height:26px
+}
+
+.value-stack .payment-methods{
+width:100%;
+margin-top:18px
+}
+
+.checkout-action-group{
+width:max-content;
+max-width:100%;
+margin-top:24px
+}
+
+.value-stack .payment-methods-label{
+color:rgba(255,255,255,.78)
+}
+
 .quiz-cta{
 background:rgba(255,255,255,.78);
 border:1px solid rgba(18,64,47,.22);
@@ -817,7 +939,73 @@ line-height:1.6
 }
 
 .why-copy p+p{
-margin-top:18px
+margin-top:16px
+}
+
+.why-copy .quiz-cta{
+margin-top:24px;
+background:#12402F;
+border-color:#12402F;
+color:#fff;
+box-shadow:0 8px 20px rgba(18,64,47,.16)
+}
+
+.why-copy .quiz-cta:hover{
+background:#1A4D3A;
+border-color:#1A4D3A;
+box-shadow:0 12px 24px rgba(18,64,47,.22)
+}
+
+.built-section{
+padding:96px 0;
+background:#fff
+}
+
+.built-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:88px;
+align-items:center
+}
+
+.built-copy h2{
+max-width:500px;
+margin:0 0 22px;
+font-size:clamp(38px,4.2vw,58px);
+line-height:.98;
+letter-spacing:-.05em
+}
+
+.built-copy p{
+max-width:500px;
+font-size:17px;
+line-height:1.65;
+color:#365548
+}
+
+.built-copy p+p{
+margin-top:16px
+}
+
+.built-copy .btn{
+margin-top:24px
+}
+
+.founder-portrait{
+width:100%;
+max-width:440px;
+aspect-ratio:4 / 5;
+justify-self:end;
+overflow:hidden;
+border-radius:28px;
+background:#EAF2E2;
+box-shadow:0 18px 42px rgba(18,64,47,.14)
+}
+
+.founder-portrait img{
+width:100%;
+height:100%;
+object-fit:cover
 }
 
 .mindveda-section{
@@ -1268,12 +1456,12 @@ letter-spacing:.01em
 }
 
 .value-cta{
-display:inline-flex;
+display:flex;
 align-items:center;
-justify-content:center;
+justify-content:space-between;
 gap:12px;
-width:auto;
-margin-top:24px;
+width:100%;
+margin-top:0;
 padding:14px 22px;
 border-radius:100px;
 background:#E4EEDB;
@@ -2012,6 +2200,15 @@ gap:52px
 grid-template-columns:1fr
 }
 
+.built-grid{
+grid-template-columns:1fr 1fr;
+gap:38px
+}
+
+.founder-portrait{
+max-width:380px
+}
+
 .steps{
 grid-template-columns:1fr
 }
@@ -2054,6 +2251,25 @@ min-width:700px
 @media(max-width:700px){
 section{
 padding:72px 0
+}
+
+.built-section{
+padding:72px 0
+}
+
+.built-grid{
+grid-template-columns:1fr;
+gap:28px
+}
+
+.built-copy h2{
+font-size:clamp(38px,11vw,52px)
+}
+
+.founder-portrait{
+max-width:420px;
+width:100%;
+margin:0 auto
 }
 
 .mindveda-section{
@@ -2851,6 +3067,25 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 </section>
 
+<section class="built-section" id="built-for">
+<div class="wrap built-grid">
+
+<div class="built-copy reveal">
+<span class="kicker">Meet your coach</span>
+<h2>Built for insomniacs, by an insomniac</h2>
+<p>MindVeda was created for people who are exhausted at bedtime but can't switch their minds off.</p>
+<p>We turn established sleep principles into a practical 21-night reset, with short lessons and guided exercises delivered through WhatsApp.</p>
+<a class="btn btn-dark" href="mission.html">About Our Mission</a>
+</div>
+
+<div class="founder-portrait reveal">
+<!-- Replace this src with the founder portrait file when it's ready. -->
+<img alt="Founder portrait" loading="lazy" src=""/>
+</div>
+
+</div>
+</section>
+
 <section id="why">
 <div class="wrap why">
 
@@ -2882,8 +3117,8 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <span class="kicker">The Real Problem</span>
 <h2>What's Actually Keeping You Awake?</h2>
 <p>You’ve tried cutting caffeine. You’ve tried melatonin gummies. You’ve tried forcing yourself to sit and meditate.</p>
-<p>Yet Your brain is still racing with work stress and tomorrow’s endless to-do list.</p>
-<p>MindVeda meets you directly on WhatsApp to stop this midnight overthinking.</p>
+<p>Yet your brain is still racing with work stress and tomorrow’s endless to-do list. MindVeda meets you directly on WhatsApp to stop this midnight overthinking.</p>
+<a class="btn quiz-cta" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Take FREE Sleep Quiz</a>
 </div>
 
 </div>
@@ -3044,10 +3279,24 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <strong>Included</strong>
 </div>
 
+<div class="checkout-action-group">
 <a class="value-cta" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">
 <span>Start Sleeping Better Tonight</span>
 <span class="value-cta-price">₹1,499</span>
 </a>
+
+<div class="payment-methods">
+<span class="payment-methods-label">Securely pay using:</span>
+<ul aria-label="Accepted payment methods" class="payment-method-list">
+<li aria-label="Mastercard" class="payment-logo payment-logo--mastercard" role="img"></li>
+<li aria-label="Visa" class="payment-logo payment-logo--visa" role="img">VISA</li>
+<li aria-label="Paytm" class="payment-logo payment-logo--paytm" role="img">pay<span>tm</span></li>
+<li aria-label="UPI" class="payment-logo payment-logo--upi" role="img">UPI</li>
+<li aria-label="Google Pay" class="payment-logo payment-logo--gpay" role="img"><span>G</span> Pay</li>
+<li aria-label="PhonePe" class="payment-logo payment-logo--phonepe" role="img"><svg aria-hidden="true" fill="#5F259F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.206 9.941h2.949v4.692c-.402.201-.938.268-1.34.268-1.072 0-1.609-.536-1.609-1.743V9.941zm13.47 4.816c-1.523 6.449-7.985 10.442-14.433 8.919C2.794 22.154-1.199 15.691.324 9.243 1.847 2.794 8.309-1.199 14.757.324c6.449 1.523 10.442 7.985 8.919 14.433zm-6.231-5.888a.887.887 0 0 0-.871-.871h-1.609l-3.686-4.222c-.335-.402-.871-.536-1.407-.402l-1.274.401c-.201.067-.268.335-.134.469l4.021 3.82H6.386c-.201 0-.335.134-.335.335v.67c0 .469.402.871.871.871h.938v3.217c0 2.413 1.273 3.82 3.418 3.82.67 0 1.206-.067 1.877-.335v2.145c0 .603.469 1.072 1.072 1.072h.938a.432.432 0 0 0 .402-.402V9.874h1.542c.201 0 .335-.134.335-.335v-.67z"/></svg></li>
+</ul>
+</div>
+</div>
 
 <div class="value-trust" aria-label="14 day no questions asked money back guarantee">
 <span class="value-trust-line" aria-hidden="true"></span>
@@ -3437,6 +3686,7 @@ document.addEventListener("click",event=>{
 if(mobileMenu?.classList.contains("open")&&!mobileMenu.contains(event.target)&&!menuBtn?.contains(event.target)){
 setMobileMenu(false)
 }
+
 });
 
 document.addEventListener("keydown",event=>{
