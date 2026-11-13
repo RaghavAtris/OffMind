@@ -1301,6 +1301,7 @@ letter-spacing:-.04em
 margin:18px 0 8px;
 display:flex;
 align-items:center;
+flex-wrap:wrap;
 gap:14px;
 font-size:11px;
 font-weight:800;
@@ -1310,14 +1311,18 @@ color:rgba(255,255,255,.72)
 }
 
 .value-trust-line{
-flex:1;
+flex:1 1 24px;
+min-width:0;
 height:1px;
 background:rgba(255,255,255,.18)
 }
 
 .value-trust-badge{
 color:#F7C76A;
-white-space:nowrap
+max-width:100%;
+white-space:normal;
+text-align:center;
+line-height:1.5
 }
 
 .value-cta-note{
@@ -2994,6 +2999,15 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 </article>
 
+<article class="get-item reveal">
+<div class="get-number">05</div>
+<div class="get-content">
+<h3>Sunday Live Q&amp;A</h3>
+<p>Bring your questions to a live Q&amp;A each Sunday during your sleep reset.</p>
+<div class="get-included"></div>
+</div>
+</article>
+
 </div>
 </div>
 
@@ -3022,6 +3036,11 @@ The program has been easy to follow so far and has helped me get my sleep back t
 
 <div class="value-row">
 <span>24/7 Night Support</span>
+<strong>Included</strong>
+</div>
+
+<div class="value-row">
+<span>Sunday Live Q&amp;A</span>
 <strong>Included</strong>
 </div>
 
@@ -3358,6 +3377,7 @@ observer.unobserve(entry.target)
 },{threshold:.12});
 revealElements.forEach(element=>io.observe(element))
 }
+
 const faqList=document.querySelector(".faq-list");
 
 faqList?.addEventListener("click",event=>{
