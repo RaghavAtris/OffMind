@@ -1,0 +1,178 @@
+:root{
+color-scheme:light;
+--ink:#12402F;
+--ink-soft:#52675C;
+--orange:#F3A120;
+--paper:#F6F9F1;
+--line:rgba(18,64,47,.12)
+}
+
+*{
+box-sizing:border-box
+}
+
+body{
+margin:0;
+background:var(--paper);
+color:var(--ink);
+font-family:"Manrope",Arial,sans-serif;
+-webkit-font-smoothing:antialiased
+}
+
+a{
+color:inherit
+}
+
+.legal-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+max-width:1000px;
+margin:0 auto;
+padding:24px 28px
+}
+
+.legal-brand{
+display:inline-flex;
+align-items:center;
+gap:9px;
+font-size:20px;
+font-weight:800;
+text-decoration:none
+}
+
+.legal-brand svg{
+width:27px;
+height:27px
+}
+
+.legal-home{
+font-size:14px;
+font-weight:700;
+text-decoration:none;
+color:var(--ink-soft)
+}
+
+.legal-home:hover,
+.legal-nav a:hover{
+color:var(--ink)
+}
+
+.legal-main{
+width:min(820px,calc(100% - 32px));
+margin:38px auto 72px;
+padding:clamp(28px,6vw,58px);
+border:1px solid var(--line);
+border-radius:24px;
+background:#fff;
+box-shadow:0 20px 55px rgba(18,64,47,.07)
+}
+
+h1{
+margin:0 0 18px;
+font-size:clamp(34px,6vw,48px);
+line-height:1.08;
+letter-spacing:-.045em
+}
+
+.legal-main h2{
+margin:30px 0 10px;
+font-size:19px;
+line-height:1.35;
+letter-spacing:-.02em
+}
+
+.legal-main p,
+.legal-main li{
+color:#4E6157;
+font-size:15px;
+line-height:1.75
+}
+
+.legal-main p{
+margin:0 0 14px
+}
+
+.legal-main ul{
+padding-left:22px;
+margin:8px 0 18px
+}
+
+.legal-main a:not(.legal-button){
+color:#915C00;
+text-decoration-thickness:1px;
+text-underline-offset:3px
+}
+
+.legal-contact-card{
+margin-top:24px;
+padding:20px 22px;
+border-radius:16px;
+background:#F6F9F1;
+border:1px solid var(--line)
+}
+
+.legal-contact-card p:last-child{
+margin-bottom:0
+}
+
+.legal-button{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-height:48px;
+margin-top:16px;
+padding:0 22px;
+border-radius:100px;
+background:var(--ink);
+color:#fff;
+font-size:14px;
+font-weight:800;
+text-decoration:none
+}
+
+.legal-button:hover{
+background:#1A4D3A
+}
+
+.legal-footer{
+padding:22px 24px 32px;
+text-align:center;
+color:#718078;
+font-size:13px
+}
+
+.legal-nav{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-bottom:12px
+}
+
+.legal-nav a{
+color:var(--ink-soft);
+text-decoration:none
+}
+
+:focus-visible{
+outline:3px solid var(--orange);
+outline-offset:3px
+}
+
+@media(max-width:520px){
+.legal-header{
+padding:18px 20px
+}
+
+.legal-main{
+margin-top:18px;
+padding:28px 22px;
+border-radius:18px
+}
+
+.legal-home{
+font-size:12px
+}
+}
