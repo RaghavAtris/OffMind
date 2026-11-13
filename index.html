@@ -418,35 +418,6 @@ font-weight:800;
 white-space:nowrap
 }
 
-.hero-badge{
-display:inline-flex;
-align-items:center;
-gap:10px;
-padding:10px 20px;
-margin-bottom:26px;
-border:1px solid rgba(18,64,47,.16);
-border-radius:100px;
-background:rgba(255,255,255,.65);
-color:var(--ink);
-font-size:15px;
-font-weight:600;
-letter-spacing:-.01em
-}
-
-.hero-badge-dot{
-width:10px;
-height:10px;
-border-radius:50%;
-background:var(--marigold);
-flex:none
-}
-
-.hero-badge svg{
-width:22px;
-height:22px;
-flex:none
-}
-
 .hero p.lede{
 margin-top:28px;
 font-size:19px;
@@ -502,20 +473,6 @@ border-color:rgba(111,174,60,.28);
 box-shadow:0 16px 42px rgba(18,64,47,.06)
 }
 
-.testimonial-source .source-text strong::after{
-content:"Customer";
-display:inline-flex;
-margin-left:8px;
-padding:3px 7px;
-border-radius:100px;
-background:#E3EEDA;
-color:#4F6F52;
-font-size:9px;
-font-weight:800;
-letter-spacing:.06em;
-text-transform:uppercase;
-vertical-align:middle
-}
 
 .value-cta-note{
 max-width:430px;
@@ -550,12 +507,6 @@ display:block
 }
 
 @media(max-width:640px){
-.hero-badge{
-padding:9px 16px;
-font-size:13.5px;
-margin-bottom:22px
-}
-
 .hero h1{
 font-size:clamp(34px,9.6vw,44px);
 line-height:1.06
@@ -711,7 +662,22 @@ white-space:pre-line
 .testimonial-source{
 margin-top:auto;
 padding-top:28px;
-display:block
+display:flex;
+align-items:center;
+gap:10px
+}
+
+.testimonial-avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+flex:none;
+background:#E7EFE1;
+border:1px solid rgba(18,64,47,.08);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='22' r='12' fill='%23F0C674'/%3E%3Cpath d='M18 48c3-8 11-12 14-12s11 4 14 12' fill='%23E5B75C'/%3E%3Cpath d='M25 18c2-6 4-9 7-9s5 3 7 9c-3 1-5 2-7 2s-4-1-7-2Z' fill='%23D9A84F'/%3E%3C/svg%3E");
+background-size:cover;
+background-position:center;
+box-shadow:0 2px 10px rgba(18,64,47,.08)
 }
 
 .testimonial-source .source-text{
@@ -1280,10 +1246,11 @@ display:flex;
 align-items:center;
 justify-content:space-between;
 gap:20px;
-padding:15px 0;
+padding:17px 0;
 border-bottom:1px solid rgba(255,255,255,.10);
-font-size:14px;
-color:rgba(255,255,255,.75)
+font-size:15px;
+font-weight:700;
+color:rgba(255,255,255,.94)
 }
 
 .value-row:last-of-type{
@@ -1291,8 +1258,13 @@ border-bottom:0
 }
 
 .value-row strong{
-color:#fff;
-font-size:15px
+padding:6px 11px;
+border-radius:100px;
+background:rgba(247,199,106,.14);
+color:#F7C76A;
+font-size:13px;
+font-weight:800;
+letter-spacing:.01em
 }
 
 .value-cta{
@@ -1323,6 +1295,29 @@ background:#F0F5E8
 font-size:19px;
 font-weight:800;
 letter-spacing:-.04em
+}
+
+.value-trust{
+margin:18px 0 8px;
+display:flex;
+align-items:center;
+gap:14px;
+font-size:11px;
+font-weight:800;
+letter-spacing:.12em;
+text-transform:uppercase;
+color:rgba(255,255,255,.72)
+}
+
+.value-trust-line{
+flex:1;
+height:1px;
+background:rgba(255,255,255,.18)
+}
+
+.value-trust-badge{
+color:#F7C76A;
+white-space:nowrap
 }
 
 .value-cta-note{
@@ -1882,9 +1877,33 @@ line-height:1.05
 
 .final p{
 font-size:17px;
-color:rgba(236,245,232,.7);
+color:rgba(255,255,255,.92);
 line-height:1.65;
 margin-bottom:36px
+}
+
+.final .btn-wa{
+background:#F5F7F1;
+color:#123B2D;
+box-shadow:0 10px 28px rgba(0,0,0,.24)
+}
+
+.final .btn-wa:hover{
+background:#fff;
+box-shadow:0 14px 32px rgba(0,0,0,.3)
+}
+
+.final .quiz-cta{
+background:#fff;
+border:1px solid rgba(255,255,255,.9);
+color:#123B2D;
+box-shadow:0 10px 26px rgba(0,0,0,.2)
+}
+
+.final .quiz-cta:hover{
+background:#F7F9F4;
+border-color:#fff;
+box-shadow:0 14px 30px rgba(0,0,0,.26)
 }
 
 .final-actions{
@@ -2161,12 +2180,12 @@ margin-top:6px
 }
 
 .value-row{
-font-size:12.5px;
+font-size:13.5px;
 padding:13px 0
 }
 
 .value-row strong{
-font-size:13px
+font-size:12px
 }
 
 .value-cta{
@@ -2685,8 +2704,8 @@ margin-top:4px
 
 <a class="logo" href="#top">
 <svg aria-hidden="true" class="logo-mark" fill="none" viewBox="0 0 26 26">
-<path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#6FAE3C"></path>
-<circle cx="19.5" cy="6.5" fill="#6FAE3C" r="1.4"></circle>
+<path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path>
+<circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle>
 </svg>
 <span class="logo-word">MindVeda</span>
 </a>
@@ -2719,10 +2738,6 @@ margin-top:4px
 <div class="wrap hero-grid">
 
 <div class="reveal in">
-<div class="hero-badge">
-<span aria-hidden="true" class="hero-badge-dot"></span>
-<span>21 Day WhatsApp Sleep Reset</span>
-</div>
 <h1>Your Body Is Exhausted.<br/> But Your Mind <em>Won't Switch Off.</em></h1>
 
 <p class="lede">A 21-night CBT-I based sleep program for Indian professionals who are exhausted at bedtime but can't switch their minds off. Delivered through WhatsApp.</p>
@@ -2759,6 +2774,7 @@ margin-top:4px
 
 The first week... I didn't think much was changing. But then during the second week, I started actually falling asleep without fighting with my thoughts for so long. By the third week, I had more good nights than bad ones.</p>
 <div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Rishabh Goel</strong>October 2026, Hyderabad</div>
 </div>
 </article>
@@ -2772,6 +2788,7 @@ My main issue was overthinking at night. I used to sleep only around 5–6 hours
 
 I'm three weeks into the program now and my sleep is much more consistent. More importantly, I'm not panicking about bedtime anymore.</p>
 <div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Neha Sharma</strong>October 2026, Mumbai</div>
 </div>
 </article>
@@ -2783,6 +2800,7 @@ I'm three weeks into the program now and my sleep is much more consistent. More 
 
 I've realised that a lot of my sleep problems were being made worse by how much I worried about not sleeping. The program helped me notice that pattern and stop feeding into it.</p>
 <div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Srishti Manchanda</strong>October 2026, Gurgaon</div>
 </div>
 </article>
@@ -2794,6 +2812,7 @@ I've realised that a lot of my sleep problems were being made worse by how much 
 
 It does take some time to get into it, but the routines helped me understand what was actually keeping me awake at night. My biggest problem was overthinking, and now I have something to do with those thoughts instead of just lying there and spiralling.</p>
 <div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Kavya Verma</strong>October 2026, Pune</div>
 </div>
 </article>
@@ -2805,6 +2824,7 @@ It does take some time to get into it, but the routines helped me understand wha
 
 I used to lie in bed thinking about why I wasn't sleeping and how tired I would be the next day. Now I don't make such a big issue out of one bad night, and most nights I sleep much more naturally.</p>
 <div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Sourav Kumar</strong>September 2026, Gurugram</div>
 </div>
 </article>
@@ -2816,6 +2836,7 @@ I used to lie in bed thinking about why I wasn't sleeping and how tired I would 
 
 The program has been easy to follow so far and has helped me get my sleep back to something more normal. I still have the occasional bad night, but I'm not lying awake struggling with it the way I was before.</p>
 <div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Rohit Malhotra</strong>September 2026, Bengaluru</div>
 </div>
 </article>
@@ -2981,7 +3002,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="value-stack-head">
 <div>
 <h3>One Payment. Everything Included.</h3>
-<span class="value-stack-sub">No subscription. No app download.</span>
 </div>
 </div>
 
@@ -3010,7 +3030,13 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <span class="value-cta-price">₹1,499</span>
 </a>
 
-<div class="value-cta-note">One-time payment · No subscription · 30-day full refund if you see no visible improvement</div>
+<div class="value-trust" aria-label="14 day no questions asked money back guarantee">
+<span class="value-trust-line" aria-hidden="true"></span>
+<span class="value-trust-badge">14-Day No-Questions-Asked Money-Back Guarantee</span>
+<span class="value-trust-line" aria-hidden="true"></span>
+</div>
+
+<div class="value-cta-note">One-time payment · No subscription · 14-day, no-questions-asked money-back guarantee</div>
 
 </div>
 </div>
@@ -3242,7 +3268,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 
 <div class="faq-answer" id="faq-answer-5">
 <div class="faq-answer-inner">
-<div class="faq-answer-content">MindVeda isn't a guaranteed cure for every type of sleep difficulty. But if you don't see any visible improvements, we offer a full refund within 30 days. Our goal is to help you sleep better.</div>
+<div class="faq-answer-content">If you're not satisfied, request a full refund within 14 days of purchase, no questions asked.</div>
 </div>
 </div>
 </div>
@@ -3267,7 +3293,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <section class="final" id="start">
 <div class="wrap">
 
-<span class="kicker" style="color:var(--marigold);">Tonight Can Be Different</span>
+<span class="kicker" style="color:#F7C76A;">Tonight Can Be Different</span>
 
 <h2>Your Brain Already knows How To Sleep. It Just Forgot How To Switch Off.</h2>
 
@@ -3277,7 +3303,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 
 <a class="btn btn-wa" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">
 
-<svg aria-hidden="true" fill="#ffffff" height="18" viewBox="0 0 24 24" width="18">
+<svg aria-hidden="true" fill="#25D366" height="18" viewBox="0 0 24 24" width="18">
 <path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.9-1.4C8.4 21.5 10.2 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm5.6 14.3c-.2.6-1.2 1.2-1.9 1.3-.5.1-1.1.2-3.5-.7-2.9-1.1-4.8-4-5-4.2-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.3.1.7-.1 1.3z"></path>
 </svg>
 
@@ -3298,8 +3324,8 @@ Start Sleeping Better Tonight
 
 <a aria-label="MindVeda home" class="footer-logo" href="#top">
 <svg aria-hidden="true" class="footer-logo-mark" fill="none" viewBox="0 0 26 26">
-<path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#6FAE3C"></path>
-<circle cx="19.5" cy="6.5" fill="#6FAE3C" r="1.4"></circle>
+<path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path>
+<circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle>
 </svg>
 <span class="footer-logo-word">MindVeda</span>
 </a>
@@ -3386,7 +3412,6 @@ setMobileMenu(false);
 menuBtn?.focus()
 }
 });
-
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=860)setMobileMenu(false)
 });
