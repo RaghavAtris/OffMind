@@ -344,112 +344,68 @@ font-size:15px;
 line-height:1.7
 }
 
-.mission-insight-points{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:10px;
-margin-top:24px
+.mission-insight-evidence{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:16px;
+margin-top:28px;
+text-align:left
 }
 
-.mission-insight-points span{
-padding:9px 14px;
-border:1px solid rgba(18,64,47,.14);
-border-radius:100px;
+.mission-insight-evidence-card{
+padding:22px;
+border-radius:18px;
 background:#fff;
-color:#315346;
-font-size:12px;
-font-weight:700
+box-shadow:0 12px 30px rgba(18,64,47,.06)
 }
 
-.mission-pillars{
-padding:96px 0 104px;
-background:var(--paper)
+.mission-insight-evidence-label{
+display:block;
+color:#52675C;
+font-size:11px;
+font-weight:800;
+letter-spacing:.08em;
+text-transform:uppercase
 }
 
-.mission-section-heading{
-max-width:720px;
-margin-bottom:42px
-}
-
-.mission-section-heading h2{
+.mission-insight-evidence-value{
+display:block;
+margin-top:12px;
+color:#144A42;
 font-family:"Manrope",sans-serif;
-font-size:clamp(36px,4.5vw,56px);
+font-size:clamp(28px,3.8vw,40px);
+font-weight:800;
+letter-spacing:-.04em;
+line-height:1
+}
+
+.mission-insight-evidence-card p{
+max-width:none;
+margin:10px 0 0;
+color:#52675C;
+font-size:13px;
+line-height:1.6
+}
+
+.mission-insight-evidence-card a,
+.mission-insight-source a{
+color:#28703F;
 font-weight:700;
-letter-spacing:-.035em;
-line-height:.98
+text-decoration:underline;
+text-underline-offset:2px
 }
 
-.mission-section-heading p{
-margin-top:16px;
+.mission-insight-card .mission-insight-source{
+margin:16px auto 0;
 color:#52675C;
-font-size:17px;
-line-height:1.7
+font-size:12px;
+line-height:1.6
 }
 
-.mission-cards{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:18px
-}
-
-.mission-card{
-min-height:230px;
-padding:28px;
-border:1px solid var(--line);
-border-radius:6px;
-background:#fff
-}
-
-.mission-card-number{
-width:42px;
-height:42px;
-display:grid;
-place-items:center;
-margin-bottom:26px;
-border-radius:50%;
-background:#EAF2E2;
-color:var(--ink);
-font-size:14px;
-font-weight:800
-}
-
-.mission-card h3{
-font-size:21px
-}
-
-.mission-card p{
-margin-top:11px;
-color:#52675C;
-font-size:15px;
-line-height:1.7
-}
-
-.mission-boundary{
-padding:72px 0
-}
-
-.mission-boundary-inner{
-display:grid;
-grid-template-columns:1fr auto;
-gap:34px;
-align-items:center;
-padding:34px 38px;
-border:1px solid var(--line);
-border-radius:24px;
-background:#FBFCF9
-}
-
-.mission-boundary h2{
-font-size:24px
-}
-
-.mission-boundary p{
-max-width:720px;
-margin-top:10px;
-color:#52675C;
-font-size:14px;
-line-height:1.7
+.mission-solution{
+padding:96px 0 104px;
+background:#fff;
+text-align:center
 }
 
 .final{
@@ -625,20 +581,6 @@ outline:3px solid #F3A120;
 outline-offset:3px
 }
 
-@media(max-width:900px){
-.mission-cards{
-grid-template-columns:1fr
-}
-
-.mission-card{
-min-height:0
-}
-
-.mission-card-number{
-margin-bottom:18px
-}
-}
-
 @media(max-width:700px){
 .final{
 padding:72px 0
@@ -680,7 +622,7 @@ font-size:12px
 
 .mission-problem,
 .mission-story,
-.mission-pillars{
+.mission-solution{
 padding:72px 0
 }
 
@@ -729,17 +671,13 @@ padding:0 0 52px
 padding:32px 22px
 }
 
-.mission-section-heading{
-margin-bottom:28px
-}
-
-.mission-boundary{
-padding:48px 0
-}
-
-.mission-boundary-inner{
+.mission-insight-evidence{
 grid-template-columns:1fr;
-padding:26px 22px
+gap:12px
+}
+
+.mission-insight-evidence-card{
+padding:20px
 }
 
 .final .wrap{
@@ -827,52 +765,38 @@ Practical sleep guidance that turns into one clear step for tonight.
 
 <section class="mission-insight">
 <div class="mission-wrap mission-insight-card">
-<span class="mission-kicker">A different way to think about sleep</span>
-<h2>A difficult night can have more than one thing behind it.</h2>
-<p>Work stress, tomorrow’s plans, bedtime routines, and worries about sleep can all feel tangled together. MindVeda helps you practise a next step instead of relying on one-size-fits-all tips.</p>
-<div aria-label="Examples of things that can keep the mind active at night" class="mission-insight-points">
-<span>Racing thoughts</span>
-<span>Tomorrow’s worries</span>
-<span>Sleep routines</span>
-<span>Clock-watching</span>
+<span class="mission-kicker">The CBT-I access gap in India</span>
+<h2>India’s CBT-I access gap is visible. Its awareness gap isn’t measured.</h2>
+<p>A 2022 review identifies limited CBT-I access and qualified facilitators as barriers. An AIIMS sleep-clinic paper also notes that relatively few people with insomnia reach specialist care. But the studies below do not establish an all-India provider count or a representative public-awareness rate.</p>
+<div aria-label="Evidence on CBT-I access and outcomes in India" class="mission-insight-evidence">
+<article class="mission-insight-evidence-card">
+<span class="mission-insight-evidence-label">2022 review · Sleep Medicine</span>
+<strong class="mission-insight-evidence-value">Access gap</strong>
+<p>The review identifies limited CBT-I accessibility and a lack of qualified facilitators. <a href="https://doi.org/10.1016/j.sleep.2022.02.018" rel="noopener noreferrer" target="_blank">Read the review</a>.</p>
+</article>
+<article class="mission-insight-evidence-card">
+<span class="mission-insight-evidence-label">AIIMS clinic · New Delhi · 2019</span>
+<strong class="mission-insight-evidence-value">43 of 48</strong>
+<p>Patients with at least 3-month follow-up had a good response to physician-administered CBT-I alongside care for other conditions. This was a single-clinic retrospective study. <a href="https://europepmc.org/articles/PMC6472226" rel="noopener noreferrer" target="_blank">Read the study</a>.</p>
+</article>
 </div>
+<p class="mission-insight-source">The AIIMS result is not a national estimate, and no representative CBT-I awareness rate is reported in these sources. MindVeda brings CBT-I-informed guidance to WhatsApp, wherever you are.</p>
 </div>
 </section>
 
-<section class="mission-pillars">
+<section class="mission-story mission-solution">
 <div class="mission-wrap">
-<div class="mission-section-heading">
-<span class="mission-kicker">Why MindVeda feels different</span>
-<h2>Evidence-based sleep skills, right in WhatsApp.</h2>
-<p>MindVeda adapts established CBT-I principles into a guided 21-night program you can follow where you already communicate. No extra sleep app to keep up with, and more than another list of generic tips.</p>
+<span class="mission-kicker">How we’re closing the gap</span>
+<h2 class="mission-editorial-heading">Helping India’s working professionals find their way back to better sleep.</h2>
+<div class="mission-story-copy">
+<p>Knowing that evidence-based help exists is only the first step. MindVeda is designed to make CBT-I-informed sleep skills easier to reach for people juggling work, family, and everything that follows them home—wherever they live in India.</p>
+<p>Over 21 nights, short lessons, guided nighttime exercises, progress check-ins, and coach Q&amp;A arrive through WhatsApp. Each step is practical and manageable, so you can put established CBT-I principles into practice around your real working day, without adding another sleep app to your routine.</p>
+<div class="mission-story-callout">
+<span class="mission-story-callout-label">The change we’re working toward</span>
+Every Indian working professional deserves a practical path toward calmer nights and more restful sleep.
 </div>
-<div class="mission-cards">
-<article class="mission-card">
-<div class="mission-card-number">01</div>
-<h3>Skills, not just a quick fix</h3>
-<p>Build practical tools for sleep habits and bedtime worries, based on CBT-I principles. Melatonin may be appropriate for some people; MindVeda offers a different, skills-based approach—not medication.</p>
-</article>
-<article class="mission-card">
-<div class="mission-card-number">02</div>
-<h3>Guidance in WhatsApp</h3>
-<p>Short morning lessons and guided nighttime exercises arrive in the app you already use, so there’s no separate sleep app to download or remember to open.</p>
-</article>
-<article class="mission-card">
-<div class="mission-card-number">03</div>
-<h3>A plan you can stick with</h3>
-<p>Follow one practical step at a time across 21 nights, with progress check-ins and coach Q&amp;A to help you put what you learn into practice.</p>
-</article>
+<p>We’re here to make that next step easier to find and follow—not to promise an overnight fix. One night, one useful skill, and one person at a time.</p>
 </div>
-</div>
-</section>
-
-<section class="mission-boundary">
-<div class="mission-wrap mission-boundary-inner">
-<div>
-<h2>A thoughtful starting point—not a replacement for care.</h2>
-<p>MindVeda is an educational sleep program, not a diagnosis or medical treatment, and it is not a substitute for clinical CBT-I or personalized medical care. If your sleep problems are persistent, severe, or may be related to a health condition, speak with a qualified healthcare professional.</p>
-</div>
-<a class="mission-button" href="index.html#faqs">Read common questions</a>
 </div>
 </section>
 
@@ -911,6 +835,8 @@ Start Sleeping Better Tonight
 <a href="privacy-policy.html">Privacy Policy</a>
 <a href="refund-policy.html">Refund Policy</a>
 <a href="contact.html">Contact</a>
+
+
 </nav>
 </div>
 </div>
