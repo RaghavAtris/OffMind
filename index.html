@@ -144,7 +144,9 @@ color:var(--ink)
 .nav-links{
 display:flex;
 align-items:center;
-gap:34px
+justify-content:center;
+gap:28px;
+flex:1 1 auto
 }
 
 .nav-links a{
@@ -213,13 +215,52 @@ transform:translateY(-2px);
 box-shadow:0 10px 24px rgba(14,74,50,.30)
 }
 
-.nav-cta{
+.nav-actions{
 display:none
 }
 
-@media(min-width:860px){
-.nav-cta{
-display:inline-flex
+@media(min-width:1024px){
+.nav-actions{
+display:flex;
+align-items:center;
+gap:10px;
+flex:none
+}
+
+.nav-actions .btn{
+height:44px;
+padding:0 16px;
+font-size:14px
+}
+
+.nav-links{
+gap:24px
+}
+}
+
+@media(min-width:1024px) and (max-width:1160px){
+.nav-inner{
+gap:14px;
+padding-left:24px;
+padding-right:24px
+}
+
+.nav-links{
+gap:16px
+}
+
+.nav-links a{
+font-size:14px
+}
+
+.nav-actions{
+gap:8px
+}
+
+.nav-actions .btn{
+height:40px;
+padding:0 12px;
+font-size:13px
 }
 }
 
@@ -289,13 +330,13 @@ transform:rotate(-45deg)
 display:none
 }
 
-@media(max-width:859px){
+@media(max-width:1023px){
 .nav-inner{
 padding:14px 20px
 }
 
 .nav-links,
-.nav-cta{
+.nav-actions{
 display:none
 }
 
@@ -356,6 +397,24 @@ color:#fff;
 font-weight:700;
 border-radius:100px
 }
+
+.mobile-menu .mobile-quiz-cta{
+margin-top:8px;
+border:1px solid rgba(18,64,47,.24);
+border-radius:100px;
+background:#EAF2E2;
+box-shadow:0 6px 16px rgba(18,64,47,.12);
+font-weight:700;
+text-align:center;
+transition:transform .18s ease,box-shadow .18s ease,background .18s ease
+}
+
+.mobile-menu .mobile-quiz-cta:hover,
+.mobile-menu .mobile-quiz-cta:active{
+background:#F7FAF2;
+transform:translateY(-2px);
+box-shadow:0 9px 22px rgba(18,64,47,.18)
+}
 }
 
 .hero{
@@ -392,15 +451,6 @@ gap:64px;
 align-items:center;
 position:relative;
 z-index:1
-}
-
-.hero .eyebrow{
-display:inline-flex;
-align-items:center;
-gap:9px;
-color:var(--marigold-deep);
-font-size:13px;
-margin-bottom:22px
 }
 
 .hero h1{
@@ -665,16 +715,6 @@ max-width:640px;
 margin-bottom:64px
 }
 
-.kicker{
-font-size:13px;
-font-weight:700;
-letter-spacing:.08em;
-text-transform:uppercase;
-color:var(--marigold-deep);
-margin-bottom:14px;
-display:block
-}
-
 .section-head h2{
 font-size:clamp(30px,3.5vw,44px);
 font-weight:500;
@@ -698,11 +738,6 @@ overflow:hidden
 .testimonials-heading{
 max-width:720px;
 margin-bottom:58px
-}
-
-.testimonials-heading .kicker{
-color:var(--marigold-deep);
-margin-bottom:18px
 }
 
 .testimonials-heading h2{
@@ -1151,11 +1186,6 @@ z-index:1
 max-width:760px;
 margin:0 auto 58px;
 text-align:center
-}
-
-.mindveda-heading .kicker{
-color:var(--marigold-deep);
-margin-bottom:18px
 }
 
 .mindveda-heading h2{
@@ -1666,11 +1696,6 @@ margin:0 auto 58px;
 text-align:center
 }
 
-.how .section-head .kicker{
-color:var(--marigold-deep);
-margin-bottom:18px
-}
-
 .how .section-head h2{
 color:var(--text-dark);
 font-size:clamp(38px,5vw,62px);
@@ -1849,11 +1874,6 @@ margin:0 auto 52px;
 text-align:center
 }
 
-.comparison-heading .kicker{
-margin-bottom:18px;
-color:var(--marigold-deep)
-}
-
 .comparison-heading h2{
 font-size:clamp(36px,5vw,58px);
 font-weight:500;
@@ -1997,11 +2017,6 @@ padding:96px 0 104px
 text-align:center;
 margin:0 auto 64px;
 max-width:760px
-}
-
-.faq-heading .kicker{
-color:var(--marigold-deep);
-margin-bottom:18px
 }
 
 .faq-heading h2{
@@ -2312,7 +2327,16 @@ gap:52px
 
 @media(max-width:900px){
 .why{
-grid-template-columns:1fr
+grid-template-columns:1fr;
+gap:40px
+}
+
+.why-copy{
+order:1
+}
+
+.why-diagram{
+order:2
 }
 
 .built-grid{
@@ -3042,7 +3066,10 @@ margin-top:4px
 <a href="#faqs">FAQs</a>
 </div>
 
+<div class="nav-actions">
+<a class="btn btn-ghost nav-quiz-cta" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Take Free Sleep Quiz</a>
 <a class="btn btn-marigold nav-cta" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Start Sleeping Better Tonight</a>
+</div>
 
 <button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="menu-btn" id="menuBtn" type="button">
 <span class="hamburger-icon"><span></span></span>
@@ -3053,6 +3080,7 @@ margin-top:4px
 <a href="#how">The Solution</a>
 <a href="#testimonials">Testimonials</a>
 <a href="#faqs">FAQs</a>
+<a class="mobile-quiz-cta" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Take Free Sleep Quiz</a>
 <a class="mobile-cta" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Start Sleeping Better Tonight</a>
 </nav>
 
@@ -3065,7 +3093,7 @@ margin-top:4px
 <div class="reveal in">
 <h1>Your Body Is Exhausted.<br/> But Your Mind <em>Won't Switch Off.</em></h1>
 
-<p class="lede">India's first WhatsApp-based 21-night CBT-I sleep program for working professionals who are exhausted at bedtime but can't switch their minds off.</p>
+<p class="lede">A 21-night CBT-I based guided sleep program for Indian working professionals who are exhausted at bedtime but can't switch their minds off.</p>
 
 <div class="hero-actions">
 <a class="btn btn-marigold" href="https://superprofile.bio/vp/MindVeda" rel="noopener noreferrer" target="_blank">Start Sleeping Better Tonight <span></span></a>
@@ -3225,7 +3253,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap built-grid">
 
 <div class="built-copy reveal">
-<span class="kicker">Our story</span>
 <h2>Built for insomniacs, by insomniacs</h2>
 <p>We know how frustrating it is to be exhausted at bedtime while your mind refuses to switch off. When the usual advice is simply to “relax,” it can feel like no one is addressing what keeps you awake.</p>
 <p>We saw millions of working professionals in India struggling with sleeplessness, with many options stopping at medication or passive meditation. We wanted to focus on the habits and thought patterns behind restless nights.</p>
@@ -3281,7 +3308,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 
 <div class="why-copy reveal">
-<span class="kicker">What's Actually Keeping You Awake?</span>
 <h2>Solve your sleep problems at the root</h2>
 <p>You’ve tried cutting caffeine. You’ve tried melatonin gummies. You’ve tried forcing yourself to sit and meditate.</p>
 <p>Yet your brain is still racing with work stress and tomorrow’s endless to-do list. MindVeda meets you directly on WhatsApp to stop this midnight overthinking.</p>
@@ -3295,8 +3321,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap">
 
 <div class="mindveda-heading reveal">
-<span class="kicker">What Is MindVeda?</span>
-<h2>More than another sleep app</h2>
+<h2>What is MindVeda?</h2>
 <p>Each morning, learn one practical technique. Each night, put it into practice. Over 21 nights, MindVeda turns proven sleep principles into a simple routine you can follow, delivered directly through WhatsApp.</p>
 </div>
 
@@ -3351,7 +3376,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap">
 
 <div class="what-you-get-head reveal">
-<span class="kicker">What You Get</span>
 <h2>Everything inside MindVeda</h2>
 </div>
 
@@ -3479,8 +3503,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap">
 
 <div class="section-head reveal">
-<span class="kicker">Inside The Program</span>
-<h2>Here's what happens after you join</h2>
+<h2>How MindVeda works?</h2>
 </div>
 
 <div class="steps">
@@ -3559,7 +3582,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap">
 
 <div class="comparison-heading reveal">
-<span class="kicker">Why MindVeda</span>
 <h2>Why MindVeda is different</h2>
 </div>
 
@@ -3629,7 +3651,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap">
 
 <div class="faq-heading reveal">
-<span class="kicker">Questions before you start?</span>
 <h2>Frequently Asked Questions</h2>
 <p>Everything you need to know about MindVeda.</p>
 </div>
@@ -3740,8 +3761,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <section class="final" id="start">
 <div class="wrap">
 
-<span class="kicker" style="color:#F7C76A;">Tonight Can Be Different</span>
-
 <h2>Your Brain Already knows How To Sleep. It Just Forgot How To Switch Off.</h2>
 
 <p>You’ve spent enough nights staring at the ceiling. You don’t need more sleep tips. You need practical morning lessons and guided nighttime exercises, all delivered through WhatsApp for the next 21 nights.</p>
@@ -3762,7 +3781,6 @@ Start Sleeping Better Tonight
 
 </div>
 </section>
-
 <footer>
 <div class="simple-footer">
 
@@ -3777,8 +3795,7 @@ Start Sleeping Better Tonight
 <span class="footer-logo-word">MindVeda</span>
 </a>
 
-<p class="footer-tagline">India's first WhatsApp-based 21-night CBT-I sleep program for working professionals who are exhausted at bedtime but can't switch their minds off.</p>
-
+<p class="footer-tagline">A 21-night CBT-I based guided sleep program for Indian working professionals who are exhausted at bedtime but can't switch their minds off.</p>
 </div>
 
 <nav aria-label="Footer navigation" class="footer-links">
@@ -3880,10 +3897,8 @@ menuBtn?.focus()
 }
 });
 window.addEventListener("resize",()=>{
-if(window.innerWidth>=860)setMobileMenu(false)
+if(window.innerWidth>=1024)setMobileMenu(false)
 });
-
-
 
 </script>
 </body>
