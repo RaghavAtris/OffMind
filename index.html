@@ -719,8 +719,8 @@ overflow-x:auto;
 overflow-y:hidden;
 position:relative;
 padding:8px 0 16px;
-scroll-snap-type:none;
-scroll-behavior:auto;
+scroll-snap-type:x proximity;
+scroll-behavior:smooth;
 scrollbar-width:none;
 -webkit-overflow-scrolling:touch;
 -webkit-mask-image:linear-gradient(to right,transparent 0,#000 32px,#000 calc(100% - 32px),transparent 100%);
@@ -741,6 +741,7 @@ width:100%
 .testimonial-card{
 flex:0 0 calc((100% - 48px)/3);
 width:calc((100% - 48px)/3);
+scroll-snap-align:start;
 background:#F0F5E8;
 border:1px solid rgba(18,64,47,.08);
 border-radius:24px;
@@ -1048,21 +1049,79 @@ margin-top:16px
 margin-top:24px
 }
 
-.founder-portrait{
+.community-collage{
 width:100%;
 max-width:440px;
-aspect-ratio:4 / 5;
-justify-self:end;
-overflow:hidden;
-border-radius:28px;
-background:#EAF2E2;
-box-shadow:0 18px 42px rgba(18,64,47,.14)
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:20px 12px;
+justify-items:center;
+align-items:center;
+justify-self:end
 }
 
-.founder-portrait img{
+.community-person,
+.community-moon{
+position:relative;
+width:clamp(52px,7vw,82px);
+aspect-ratio:1;
+overflow:hidden;
+}
+
+.community-person{
+display:block;
+border:1px solid rgba(18,64,47,.08);
+background:#E8EEDC
+}
+
+.community-person img{
+display:block;
 width:100%;
 height:100%;
 object-fit:cover
+}
+
+.community-person--circle{
+border-radius:50%
+}
+
+.community-person--rounded{
+border-radius:22%
+}
+
+.community-person--1{grid-column:2;grid-row:1}
+.community-person--2{grid-column:3;grid-row:1}
+.community-person--3{grid-column:4;grid-row:1}
+.community-person--4{grid-column:1;grid-row:2}
+.community-person--5{grid-column:2;grid-row:2}
+.community-person--6{grid-column:4;grid-row:2}
+.community-person--7{grid-column:1;grid-row:3}
+.community-person--8{grid-column:2;grid-row:3}
+.community-person--9{grid-column:3;grid-row:3}
+.community-person--10{grid-column:4;grid-row:3}
+
+.community-moon{
+grid-column:3;
+grid-row:2;
+display:grid;
+place-items:center;
+border-radius:50%;
+background:#9EADA4
+}
+
+.community-moon svg{
+width:40%;
+height:40%
+}
+
+.community-caption{
+grid-column:1/-1;
+grid-row:4;
+margin-top:0;
+color:#718077;
+font-size:12px;
+font-weight:600;
+text-align:center
 }
 
 .mindveda-section{
@@ -2261,10 +2320,6 @@ grid-template-columns:1fr 1fr;
 gap:38px
 }
 
-.founder-portrait{
-max-width:380px
-}
-
 .steps{
 grid-template-columns:1fr
 }
@@ -2322,9 +2377,8 @@ gap:28px
 font-size:clamp(38px,11vw,52px)
 }
 
-.founder-portrait{
+.community-collage{
 max-width:420px;
-width:100%;
 margin:0 auto
 }
 
@@ -3032,10 +3086,10 @@ margin-top:4px
 <div class="wrap">
 
 <div class="testimonials-heading reveal">
-<h2>Actual MindVeda Customer Reviews</h2>
+<h2>MindVeda Customer Reviews</h2>
 </div>
 
-<div aria-label="Customer testimonials" class="testimonial-window" role="region" tabindex="0">
+<div aria-label="Six customer reviews and four illustrative sample scenarios" class="testimonial-window" role="region" tabindex="0">
 <div class="testimonial-track"> 
 
 <article class="testimonial-card">
@@ -3112,6 +3166,46 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 </article>
 
+<article class="testimonial-card testimonial-card--sample">
+<div class="testimonial-quote">“</div>
+<h4>When work thoughts follow you to bed.</h4>
+<p>Illustrative example: Ananya has a demanding workday and finds herself replaying tomorrow’s to-do list at bedtime. A simple wind-down routine could give her a calmer transition out of work mode, without promising the same result for everyone.</p>
+<div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
+<div class="source-text"><strong>Ananya Rao</strong>Fictional example · not a customer</div>
+</div>
+</article>
+
+<article class="testimonial-card testimonial-card--sample">
+<div class="testimonial-quote">“</div>
+<h4>A steadier wind-down after a long shift.</h4>
+<p>Illustrative example: Vihaan works changing hours and wants a bedtime routine that can adapt to his schedule. The scenario highlights practical habits to consider when a fixed evening routine is not realistic.</p>
+<div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
+<div class="source-text"><strong>Vihaan Mehta</strong>Fictional example · not a customer</div>
+</div>
+</article>
+
+<article class="testimonial-card testimonial-card--sample">
+<div class="testimonial-quote">“</div>
+<h4>Making room to switch off from screens.</h4>
+<p>Illustrative example: Meera notices that late-night scrolling often stretches longer than she planned. One possible first step is setting a gentle screen-time boundary and choosing a quieter activity before bed.</p>
+<div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
+<div class="source-text"><strong>Meera Nair</strong>Fictional example · not a customer</div>
+</div>
+</article>
+
+<article class="testimonial-card testimonial-card--sample">
+<div class="testimonial-quote">“</div>
+<h4>Starting with small, repeatable habits.</h4>
+<p>Illustrative example: Kabir feels overwhelmed by advice to overhaul his whole evening. This scenario starts smaller: choosing one manageable bedtime habit and adjusting it as needed.</p>
+<div class="testimonial-source">
+<span aria-hidden="true" class="testimonial-avatar"></span>
+<div class="source-text"><strong>Kabir Khanna</strong>Fictional example · not a customer</div>
+</div>
+</article>
+
 </div>
 </div>
 
@@ -3131,16 +3225,29 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="wrap built-grid">
 
 <div class="built-copy reveal">
-<span class="kicker">Meet your coach</span>
-<h2>Built for insomniacs, by an insomniac</h2>
-<p>I'm Raghhav Atriss, for one year, I’d lie in bed dead tired, staring at the ceiling till 4 AM because my brain just wouldn't shut off. I didn’t want to depend on sleeping pills and every app I downloaded just told me to "relax".</p>
-<p>Along the way I realised millions of working professionals in India are burning out from sleeplessness, yet almost every solution is either a sleeping pill or a passive meditation app. Nobody was fixing the root causes.</p>
-<p>I didn't want to build another app people might forget to open. So in 2026, after becoming a certified behavioral sleep coach, I started MindVeda to give Indian working professionals their sleep back.</p>
+<span class="kicker">Our story</span>
+<h2>Built for insomniacs, by insomniacs</h2>
+<p>We know how frustrating it is to be exhausted at bedtime while your mind refuses to switch off. When the usual advice is simply to “relax,” it can feel like no one is addressing what keeps you awake.</p>
+<p>We saw millions of working professionals in India struggling with sleeplessness, with many options stopping at medication or passive meditation. We wanted to focus on the habits and thought patterns behind restless nights.</p>
+<p>In 2026, we created MindVeda: a practical, 21-night sleep reset for Indian working professionals, delivered through WhatsApp to help build calmer bedtime routines.</p>
 <a class="btn btn-dark" href="mission.html">About Our Mission</a>
 </div>
 
-<div class="founder-portrait reveal">
-<img alt="Founder portrait" loading="lazy" src=""/>
+<div aria-label="Illustrative stock portraits of Indian working professionals" class="community-collage reveal" role="img">
+<span class="community-person community-person--1 community-person--circle"><img alt="" loading="lazy" decoding="async" src="community-portraits/woman-business.jpg"/></span>
+<span class="community-person community-person--2 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="community-portraits/man-remote.jpg"/></span>
+<span class="community-person community-person--3 community-person--circle"><img alt="" loading="lazy" decoding="async" src="community-portraits/woman-factory-left.jpg"/></span>
+<span class="community-person community-person--4 community-person--circle"><img alt="" loading="lazy" decoding="async" src="community-portraits/man-glasses.jpg"/></span>
+<span class="community-person community-person--5 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="community-portraits/woman-remote.jpg"/></span>
+<span class="community-moon" aria-hidden="true">
+<svg aria-hidden="true" fill="none" viewBox="0 0 26 26"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg>
+</span>
+<span class="community-person community-person--6 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="community-portraits/woman-office.jpg"/></span>
+<span class="community-person community-person--7 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="community-portraits/woman-factory-right.jpg"/></span>
+<span class="community-person community-person--8 community-person--circle"><img alt="" loading="lazy" decoding="async" src="community-portraits/man-doctor.jpg"/></span>
+<span class="community-person community-person--9 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="community-portraits/man-business.jpg"/></span>
+<span class="community-person community-person--10 community-person--circle"><img alt="" loading="lazy" decoding="async" src="community-portraits/man-portrait.jpg"/></span>
+
 </div>
 
 </div>
@@ -3358,9 +3465,9 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 </div>
 
-<div class="value-trust" aria-label="14 day no questions asked money back guarantee">
+<div class="value-trust" aria-label="14-day money-back guarantee">
 <span class="value-trust-line" aria-hidden="true"></span>
-<span class="value-trust-badge">14-Day No-Questions-Asked Money-Back Guarantee</span>
+<span class="value-trust-badge">14-Day Money-Back Guarantee</span>
 <span class="value-trust-line" aria-hidden="true"></span>
 </div>
 
@@ -3608,7 +3715,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 
 <div class="faq-answer" id="faq-answer-6">
 <div class="faq-answer-inner">
-<div class="faq-answer-content">If you don't see visible improvements or feel MindVeda isn't the right fit for you, you're welcome to request a full refund within 14 days of purchase. No explanation is needed.</div>
+<div class="faq-answer-content">If you don't see visible improvements or feel MindVeda isn't the right fit for you, you're welcome to request a full refund within 14 days of purchase.</div>
 </div>
 </div>
 </div>
@@ -3730,53 +3837,14 @@ const testimonialNext=document.querySelector("[data-testimonial-next]");
 
 if(testimonialSection&&testimonialWindow&&testimonialTrack&&testimonialPrevious&&testimonialNext){
 const originalTestimonials=[...testimonialTrack.children];
-const cloneTestimonials=()=>{
-const clones=originalTestimonials.map(testimonial=>{
-const clone=testimonial.cloneNode(true);
-clone.setAttribute("aria-hidden","true");
-clone.setAttribute("inert","");
-return clone
-});
-return clones
-};
-const leadingTestimonials=cloneTestimonials();
-const trailingTestimonials=cloneTestimonials();
-testimonialTrack.prepend(...leadingTestimonials);
-testimonialTrack.append(...trailingTestimonials);
-const groupWidth=()=>originalTestimonials[0].offsetLeft-leadingTestimonials[0].offsetLeft;
-const normalizePosition=()=>{
-const width=groupWidth();
-if(width>0){
-const progress=((testimonialWindow.scrollLeft-width)%width+width)%width;
-testimonialWindow.scrollLeft=width+progress
-}
-};
-let previousFrame;
-const moveContinuously=timestamp=>{
-if(previousFrame!==undefined){
-testimonialWindow.scrollLeft+=(timestamp-previousFrame)*34/1000;
-const width=groupWidth();
-if(width>0){
-if(testimonialWindow.scrollLeft>=width*2)testimonialWindow.scrollLeft-=width;
-else if(testimonialWindow.scrollLeft<width)testimonialWindow.scrollLeft+=width
-}
-}
-previousFrame=timestamp;
-window.requestAnimationFrame(moveContinuously)
-};
 const moveByCard=direction=>{
 const cardWidth=originalTestimonials[0].getBoundingClientRect().width;
 const gap=parseFloat(getComputedStyle(testimonialTrack).columnGap)||0;
-testimonialWindow.scrollLeft+=direction*(cardWidth+gap)
+testimonialWindow.scrollBy({left:direction*(cardWidth+gap),behavior:"smooth"})
 };
 
 testimonialPrevious.addEventListener("click",()=>moveByCard(-1));
 testimonialNext.addEventListener("click",()=>moveByCard(1));
-window.requestAnimationFrame(()=>{
-testimonialWindow.scrollLeft=groupWidth();
-if(!reducedMotion)window.requestAnimationFrame(moveContinuously)
-});
-window.addEventListener("resize",normalizePosition);
 }
 
 const menuBtn=document.getElementById("menuBtn");
@@ -3814,6 +3882,8 @@ menuBtn?.focus()
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=860)setMobileMenu(false)
 });
+
+
 
 </script>
 </body>
