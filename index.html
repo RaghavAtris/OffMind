@@ -859,21 +859,7 @@ white-space:pre-line
 margin-top:auto;
 padding-top:28px;
 display:flex;
-align-items:center;
-gap:10px
-}
-
-.testimonial-avatar{
-width:36px;
-height:36px;
-border-radius:50%;
-flex:none;
-background:#E7EFE1;
-border:1px solid rgba(18,64,47,.08);
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='22' r='12' fill='%23F0C674'/%3E%3Cpath d='M18 48c3-8 11-12 14-12s11 4 14 12' fill='%23E5B75C'/%3E%3Cpath d='M25 18c2-6 4-9 7-9s5 3 7 9c-3 1-5 2-7 2s-4-1-7-2Z' fill='%23D9A84F'/%3E%3C/svg%3E");
-background-size:cover;
-background-position:center;
-box-shadow:0 2px 10px rgba(18,64,47,.08)
+align-items:center
 }
 
 .testimonial-source .source-text{
@@ -1007,9 +993,10 @@ max-width:560px
 
 .why-copy p{
 max-width:570px;
-font-size:19px;
-color:#12402F;
-line-height:1.6
+font-size:20px;
+font-weight:500;
+color:#3F5549;
+line-height:1.7
 }
 
 .why-copy p+p{
@@ -1031,8 +1018,12 @@ box-shadow:0 12px 24px rgba(18,64,47,.22)
 }
 
 .built-section{
-padding:96px 0;
+padding:96px 0 64px;
 background:#fff
+}
+
+#why{
+padding-top:64px
 }
 
 .built-grid{
@@ -1052,9 +1043,10 @@ letter-spacing:-.05em
 
 .built-copy p{
 max-width:500px;
-font-size:19px;
+font-size:20px;
+font-weight:500;
 line-height:1.75;
-color:#2F493D
+color:#3F5549
 }
 
 .built-copy p+p{
@@ -2357,7 +2349,11 @@ padding:72px 0
 }
 
 .built-section{
-padding:72px 0
+padding:72px 0 48px
+}
+
+#why{
+padding-top:48px
 }
 
 .built-grid{
@@ -3085,7 +3081,6 @@ margin-top:4px
 
 The first week... I didn't think much was changing. But then during the second week, I started actually falling asleep without fighting with my thoughts for so long. By the third week, I had more good nights than bad ones.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Rishabh Goel</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3099,7 +3094,6 @@ My main issue was overthinking at night. I used to sleep only around 5–6 hours
 
 I'm three weeks into the program now and my sleep is much more consistent. More importantly, I'm not panicking about bedtime anymore.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Neha Sharma</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3111,7 +3105,6 @@ I'm three weeks into the program now and my sleep is much more consistent. More 
 
 I've realised that a lot of my sleep problems were being made worse by how much I worried about not sleeping. The program helped me notice that pattern and stop feeding into it.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Srishti Manchanda</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3123,7 +3116,6 @@ I've realised that a lot of my sleep problems were being made worse by how much 
 
 It does take some time to get into it, but the routines helped me understand what was actually keeping me awake at night. My biggest problem was overthinking, and now I have something to do with those thoughts instead of just lying there and spiralling.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Kavya Verma</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3135,7 +3127,6 @@ It does take some time to get into it, but the routines helped me understand wha
 
 I used to lie in bed thinking about why I wasn't sleeping and how tired I would be the next day. Now I don't make such a big issue out of one bad night, and most nights I sleep much more naturally.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Arnav Patel</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3147,7 +3138,6 @@ I used to lie in bed thinking about why I wasn't sleeping and how tired I would 
 
 The program has been easy to follow so far and has helped me get my sleep back to something more normal. I still have the occasional bad night, but I'm not lying awake struggling with it the way I was before.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Rizwan Ahmed</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3155,9 +3145,8 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <article class="testimonial-card testimonial-card--sample">
 <div class="testimonial-quote">“</div>
 <h4>When work thoughts follow you to bed.</h4>
-<p>Ananya has a demanding workday and finds herself replaying tomorrow’s to-do list at bedtime. A simple wind-down routine could give her a calmer transition out of work mode, without promising the same result for everyone.</p>
+<p>I have a demanding workday and often find myself replaying tomorrow’s to-do list at bedtime. A simple wind-down routine could give me a calmer transition out of work mode, though everyone responds differently.</p>
 <div class="testimonial-source">
-<span aria-hidden="true" class="testimonial-avatar"></span>
 <div class="source-text"><strong>Ananya Rao</strong>MindVeda customer</div>
 </div>
 </article>
@@ -3770,6 +3759,7 @@ if(event.key==="Escape"&&mobileMenu?.classList.contains("open")){
 setMobileMenu(false);
 menuBtn?.focus()
 }
+
 });
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=1024)setMobileMenu(false)
