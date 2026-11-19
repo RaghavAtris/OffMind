@@ -1375,11 +1375,6 @@ setFormStatus("Enter a valid 10-digit Indian mobile number, with or without +91.
 phoneInput.focus();
 return
 }
-if(SHEETS_WEB_APP_URL&&!consentInput.checked){
-setFormStatus("Please confirm that you agree to share your number and answers with MindVeda.","error");
-consentInput.focus();
-return
-}
 
 formStatus.hidden=true;
 submitButton.disabled=true;
