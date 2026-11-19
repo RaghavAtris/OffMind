@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=0.9"/>
+<title>Free Sleep Quiz | MindVeda</title>
+<meta name="description" content="Answer seven quick questions for a personal sleep-pattern snapshot and find out how MindVeda may help."/>
+<meta name="theme-color" content="#10382b"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="2.ico" rel="icon" type="image/png"/>
+<style>
+:root{
+--forest:#10382b;
+--forest-light:#1b503b;
+--leaf:#82b961;
+--leaf-pale:#eaf1e4;
+--cream:#f7f8f2;
+--ink:#172a20;
+--muted:#66746b;
+--line:#dce5d8
+}
+
+*{box-sizing:border-box}
+
+html{background:var(--cream)}
+
+body{
+margin:0;
+background:var(--cream);
+color:var(--ink);
+font-family:"Manrope",sans-serif;
+-webkit-font-smoothing:antialiased
+}
+
+button,input{font:inherit}
+
+a{color:inherit;text-decoration:none}
+
+[hidden]{display:none!important}
+
+.brand{
+display:inline-flex;
+align-items:center;
+gap:10px;
+color:inherit;
+font-size:20px;
+font-weight:800;
+letter-spacing:-.04em
+}
+
+.brand-mark{
+display:grid;
+width:34px;
+height:34px;
+place-items:center;
+border-radius:11px;
+background:rgba(255,255,255,.13);
+}
+
+.brand-mark svg{
+display:block;
+width:24px;
+height:24px
+}
+
+.welcome{
+position:relative;
+display:flex;
+min-height:100svh;
+flex-direction:column;
+align-items:center;
+overflow:hidden;
+padding:28px 24px 22px;
+background:
+radial-gradient(ellipse at 50% 30%,rgba(55,114,77,.36),transparent 42%),
+linear-gradient(145deg,#10291f 0%,#10382b 52%,#0b2a22 100%);
+color:#f8f7ef
+}
+
+.welcome::before,.welcome::after{
+position:absolute;
+z-index:0;
+width:420px;
+height:420px;
+border:1px solid rgba(220,237,204,.08);
+border-radius:50%;
+content:"";
+pointer-events:none
+}
+
+.welcome::before{top:12%;left:-320px}
+.welcome::after{right:-320px;bottom:2%}
+
+.welcome-header,.welcome-main,.welcome-footer{
+position:relative;
+z-index:1;
+width:min(100%,860px)
+}
+
+.welcome-header{display:flex;justify-content:center}
+
+.welcome-main{
+display:flex;
+flex:1;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:54px 0 42px;
+text-align:center
+}
+
+.eyebrow{
+margin:0 0 18px;
+color:#c6dda9;
+font-size:12px;
+font-weight:800;
+letter-spacing:.16em;
+text-transform:uppercase
+}
+
+.welcome h1{
+max-width:760px;
+margin:0;
+font-size:clamp(42px,8vw,78px);
+font-weight:700;
+letter-spacing:-.065em;
+line-height:1.04
+}
+
+.primary-cta{
+display:inline-flex;
+min-height:68px;
+align-items:center;
+justify-content:center;
+gap:12px;
+margin-top:33px;
+padding:0 38px;
+border:0;
+border-radius:100px;
+background:#ffd85b;
+color:#16251c;
+font-size:16px;
+font-weight:800;
+letter-spacing:.08em;
+cursor:pointer;
+box-shadow:0 12px 35px rgba(0,0,0,.2);
+transition:transform .18s ease,box-shadow .18s ease,background .18s ease
+}
+
+.primary-cta:hover{
+transform:translateY(-2px);
+background:#ffe27d;
+box-shadow:0 16px 38px rgba(0,0,0,.27)
+}
+
+.primary-cta:focus-visible,.step-button:focus-visible,.option-card:focus-within{
+outline:3px solid #f6a66f;
+outline-offset:3px
+}
+
+.welcome-footer{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:18px;
+padding-top:18px;
+border-top:1px solid rgba(255,255,255,.12);
+color:rgba(248,247,239,.6);
+font-size:12px
+}
+
+.welcome-footer a:hover{text-decoration:underline}
+
+.quiz-page{
+padding:24px 18px 40px;
+background:#f4f6f0
+}
+
+.quiz-header{
+display:flex;
+width:min(100%,760px);
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin:0 auto 30px
+}
+
+.quiz-header .brand{color:var(--forest)}
+
+.quiz-header .brand-mark{
+background:var(--leaf-pale);
+color:var(--forest)
+}
+
+.step-count{
+color:var(--muted);
+font-size:13px;
+font-weight:800
+}
+
+.quiz-card{
+width:min(100%,560px);
+margin:0 auto;
+padding:0;
+border:0;
+border-radius:0;
+background:transparent;
+box-shadow:none
+}
+
+.progress-track{
+width:min(74%,540px);
+height:7px;
+margin:0 auto 38px;
+border-radius:99px;
+background:#e5eadf;
+overflow:hidden
+}
+
+.progress-fill{
+width:0;
+height:100%;
+border-radius:inherit;
+background:var(--leaf);
+transition:width .3s ease
+}
+
+.quiz-card h1{
+margin:0;
+font-size:clamp(25px,6.4vw,36px);
+font-weight:700;
+letter-spacing:-.04em;
+line-height:1.22;
+text-align:center
+}
+
+.question-help{
+margin:15px 0 28px;
+color:#303b33;
+font-size:17px;
+font-style:italic;
+line-height:1.5;
+text-align:center
+}
+
+.option-list{
+display:grid;
+gap:12px;
+margin:0;
+padding:0;
+border:0
+}
+
+.option-card{
+position:relative;
+display:flex;
+min-height:64px;
+align-items:center;
+justify-content:center;
+padding:12px 16px;
+border:2px solid #dfe5d8;
+border-radius:18px;
+background:#fbfbf8;
+color:#202820;
+font-size:17px;
+font-weight:600;
+line-height:1.45;
+cursor:pointer;
+text-align:center;
+transition:border-color .15s ease,background .15s ease
+}
+
+.option-card:hover{
+border-color:#a8c299
+}
+
+.option-card:has(input:checked){
+border-color:#c5d3b6;
+background:#cbd8bb
+}
+
+.option-card input{
+position:absolute;
+width:1px;
+height:1px;
+opacity:0
+}
+
+.step-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:27px
+}
+
+.step-button{
+display:inline-flex;
+width:100%;
+min-height:62px;
+align-items:center;
+justify-content:center;
+padding:0 25px;
+border:1px solid transparent;
+border-radius:18px;
+background:#28603f;
+color:#fff;
+font-size:16px;
+font-weight:800;
+letter-spacing:.04em;
+cursor:pointer;
+transition:background .15s ease,transform .15s ease
+}
+
+.step-actions > #backButton[hidden] + #nextButton{
+grid-column:1/-1;
+background:#28603f
+}
+
+.step-button:hover:not(:disabled){
+background:var(--forest-light)
+}
+
+.step-button:disabled{
+background:#b8c8ae;
+cursor:not-allowed
+}
+
+.step-button.secondary{
+border-color:#d5dfcf;
+background:transparent;
+color:var(--forest);
+border-radius:100px
+}
+
+.step-button.secondary:hover:not(:disabled){background:var(--leaf-pale)}
+
+.field-label{
+display:block;
+margin:0 0 9px;
+font-size:14px;
+font-weight:800
+}
+
+.phone-input{
+width:100%;
+min-height:58px;
+padding:0 16px;
+border:1.5px solid #cbd8c5;
+border-radius:13px;
+background:#fff;
+color:var(--ink);
+font-size:18px
+}
+
+.phone-input:focus{
+outline:3px solid rgba(130,185,97,.22);
+border-color:#82b961
+}
+
+.consent-row{
+display:flex;
+align-items:flex-start;
+gap:11px;
+margin-top:18px;
+color:#526257;
+font-size:12px;
+line-height:1.65
+}
+
+.consent-row input{
+width:18px;
+height:18px;
+flex:none;
+margin:1px 0 0;
+accent-color:#4b8538
+}
+
+.consent-row a{color:var(--forest);font-weight:800;text-decoration:underline}
+
+.form-status{
+margin-top:16px;
+padding:12px 14px;
+border-radius:11px;
+font-size:13px;
+line-height:1.55
+}
+
+.form-status.error{background:#fff0eb;color:#913b24}
+.form-status.info{background:#fff6dd;color:#644b13}
+.form-status.success{background:#eaf4e5;color:#315b2d}
+
+.result-label{
+display:inline-flex;
+margin:0 0 15px;
+padding:8px 12px;
+border-radius:99px;
+background:var(--leaf-pale);
+color:#456f36;
+font-size:11px;
+font-weight:800;
+letter-spacing:.09em;
+text-transform:uppercase
+}
+
+.result-panel{
+margin:22px 0 17px;
+padding:21px;
+border:1px solid var(--line);
+border-radius:17px;
+background:#fff
+}
+
+.result-panel h2{
+margin:0 0 9px;
+font-size:21px;
+letter-spacing:-.04em;
+line-height:1.25
+}
+
+.result-panel p{
+margin:0;
+color:#596a5e;
+font-size:14px;
+line-height:1.7
+}
+
+.result-panel h3{
+margin:19px 0 7px;
+font-size:15px;
+letter-spacing:-.02em
+}
+
+.processing-panel{
+display:flex;
+flex-direction:column;
+min-height:420px;
+align-items:center;
+justify-content:center;
+text-align:center
+}
+
+.processing-panel h1{max-width:18ch;margin:0 auto}
+
+.processing-copy{
+margin:13px 0 0;
+color:var(--muted);
+font-size:14px;
+line-height:1.6
+}
+
+.plan-progress-ring{
+--plan-progress:0%;
+position:relative;
+display:grid;
+width:min(44vw,168px);
+aspect-ratio:1;
+place-items:center;
+margin:34px auto 18px;
+border-radius:50%;
+background:conic-gradient(var(--leaf) var(--plan-progress),#e5eadf 0)
+}
+
+.plan-progress-ring::before{
+position:absolute;
+inset:10px;
+border-radius:50%;
+background:#f4f6f0;
+content:""
+}
+
+.plan-progress-value{
+position:relative;
+color:var(--forest);
+font-size:clamp(28px,8vw,40px);
+font-weight:800;
+letter-spacing:-.05em
+}
+
+.result-save-note{
+margin:14px 0;
+color:var(--muted);
+font-size:12px;
+line-height:1.5;
+text-align:center
+}
+
+.result-disclaimer{
+margin-top:16px;
+padding:14px 15px;
+border-left:3px solid #a6bf91;
+background:#f0f4eb;
+color:#526257;
+font-size:12px;
+line-height:1.65
+}
+
+.impact-card{
+margin:20px 0 17px;
+padding:20px;
+border:1px solid var(--line);
+border-radius:18px;
+background:#fff;
+box-shadow:0 8px 22px rgba(16,56,43,.05)
+}
+
+.impact-kicker{
+margin:0 0 7px;
+color:#60824e;
+font-size:11px;
+font-weight:800;
+letter-spacing:.1em;
+text-transform:uppercase
+}
+
+.impact-card h2{
+margin:0;
+font-size:21px;
+letter-spacing:-.04em
+}
+
+.impact-copy{
+margin:8px 0 18px;
+color:#596a5e;
+font-size:12px;
+line-height:1.6
+}
+
+.impact-value{
+display:flex;
+align-items:baseline;
+gap:7px;
+color:var(--forest)
+}
+
+.impact-value strong{
+font-size:42px;
+letter-spacing:-.06em;
+line-height:1
+}
+
+.impact-value span{
+color:#66746a;
+font-size:12px;
+font-weight:700
+}
+
+.impact-meter{
+position:relative;
+height:32px;
+margin:17px 0 12px;
+border-radius:8px;
+background:linear-gradient(90deg,#63b7a0 0%,#a7ca75 37%,#e2cb64 68%,#e4774f 100%)
+}
+
+.impact-marker{
+position:absolute;
+top:-7px;
+width:4px;
+height:46px;
+border-radius:3px;
+background:#18352a;
+box-shadow:0 0 0 3px rgba(255,255,255,.82);
+transform:translateX(-50%)
+}
+
+.impact-marker::after{
+position:absolute;
+bottom:-5px;
+left:50%;
+width:0;
+height:0;
+border-top:8px solid #18352a;
+border-right:7px solid transparent;
+border-left:7px solid transparent;
+content:"";
+transform:translateX(-50%)
+}
+
+.impact-scale{
+display:flex;
+justify-content:space-between;
+gap:12px;
+color:#66746a;
+font-size:10px;
+font-weight:700
+}
+
+.program-offer{
+margin-top:22px;
+padding:22px;
+border:1px solid #dce5d8;
+border-radius:20px;
+background:#fff;
+box-shadow:0 10px 28px rgba(16,56,43,.06)
+}
+
+.offer-kicker{
+margin:0 0 8px;
+color:#60824e;
+font-size:11px;
+font-weight:800;
+letter-spacing:.1em;
+text-transform:uppercase
+}
+
+.program-offer h2{
+margin:0;
+font-size:23px;
+letter-spacing:-.045em;
+line-height:1.22
+}
+
+.offer-intro{
+margin:9px 0 17px;
+color:#596a5e;
+font-size:13px;
+line-height:1.6
+}
+
+.offer-benefits{
+display:grid;
+gap:11px;
+margin:0;
+padding:0;
+list-style:none
+}
+
+.offer-benefits li{
+display:flex;
+align-items:flex-start;
+gap:10px;
+color:#34473a;
+font-size:13px;
+line-height:1.5
+}
+
+.offer-check{
+display:grid;
+width:20px;
+height:20px;
+flex:none;
+place-items:center;
+border-radius:50%;
+background:#e8f0e2;
+color:#3f7f2e;
+font-size:12px;
+font-weight:800
+}
+
+.offer-price-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-top:19px;
+padding:16px 0;
+border-top:1px solid var(--line);
+color:#526257;
+font-size:13px;
+font-weight:700
+}
+
+.offer-price{
+color:var(--forest);
+font-size:23px;
+font-weight:800;
+letter-spacing:-.04em
+}
+
+.offer-cta{
+display:flex;
+min-height:58px;
+align-items:center;
+justify-content:center;
+width:100%;
+padding:12px 18px;
+border-radius:14px;
+background:#28603f;
+color:#fff;
+font-size:15px;
+font-weight:800;
+text-align:center;
+transition:background .15s ease,transform .15s ease
+}
+
+.offer-cta:hover{transform:translateY(-1px);background:var(--forest-light)}
+
+.guarantee-note{
+display:flex;
+align-items:flex-start;
+gap:12px;
+margin-top:17px;
+padding:14px;
+border-radius:13px;
+background:#f0f4eb
+}
+
+.guarantee-mark{
+display:grid;
+width:34px;
+height:34px;
+flex:none;
+place-items:center;
+border:1px solid #c9d8bd;
+border-radius:50%;
+color:#3f7f2e;
+font-size:15px;
+font-weight:800
+}
+
+.guarantee-note strong{
+display:block;
+color:#294232;
+font-size:12px
+}
+
+.guarantee-note p{
+margin:4px 0 0;
+color:#596a5e;
+font-size:11px;
+line-height:1.5
+}
+
+.guarantee-note a{
+color:var(--forest);
+font-weight:800;
+text-decoration:underline
+}
+
+.result-actions{display:flex;justify-content:flex-end;margin-top:23px}
+
+#contactForm{
+display:flex;
+flex-direction:column;
+margin-top:27px
+}
+
+#contactForm .step-actions{margin-top:27px}
+
+.back-home{
+color:#5d6e63;
+font-size:13px;
+font-weight:800;
+text-decoration:underline
+}
+
+.sr-only{
+position:absolute;
+width:1px;
+height:1px;
+padding:0;
+margin:-1px;
+overflow:hidden;
+clip:rect(0,0,0,0);
+white-space:nowrap;
+border:0
+}
+
+.honeypot{
+position:absolute!important;
+left:-10000px!important;
+width:1px!important;
+height:1px!important;
+overflow:hidden!important
+}
+
+@media(max-width:600px){
+.welcome{padding:22px 18px 18px}
+.welcome-main{padding:20px 0 30px}
+.welcome h1{font-size:clamp(39px,12vw,58px)}
+.primary-cta{width:min(100%,340px);min-height:61px}
+.quiz-page{padding:20px 18px 32px}
+.quiz-header{margin-bottom:20px}
+.quiz-card{padding:0}
+.progress-track{margin-bottom:34px}
+.option-card{min-height:58px;padding:12px}
+.step-button{min-height:58px;padding:0 19px}
+.impact-card{padding:17px}
+.program-offer{padding:18px}
+.program-offer h2{font-size:21px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="welcome" id="welcomeScreen">
+<header class="welcome-header">
+<a aria-label="MindVeda home" class="brand" href="index.html">
+<span aria-hidden="true" class="brand-mark"><svg fill="none" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg></span>
+<span>MindVeda</span>
+</a>
+</header>
+
+<div class="welcome-main">
+<p class="eyebrow">A free 1-minute sleep quiz.</p>
+<h1>Start sleeping better tonight.</h1>
+<button class="primary-cta" id="startQuiz" type="button">GET STARTED <span aria-hidden="true"></span></button>
+</div>
+
+<footer class="welcome-footer">
+<a href="privacy-policy.html">Privacy Policy</a>
+<a href="refund-policy.html">Refund Policy</a>
+<a href="index.html">MindVeda home</a>
+</footer>
+</section>
+
+<section class="quiz-page" id="quizScreen" hidden>
+<header class="quiz-header">
+<a aria-label="MindVeda home" class="brand" href="index.html">
+<span aria-hidden="true" class="brand-mark"><svg fill="none" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg></span>
+<span>MindVeda</span>
+</a>
+<span class="step-count" id="stepCount">Question 1 of 7</span>
+</header>
+
+<div aria-label="Quiz progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track" id="progressTrack" role="progressbar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
+<section aria-live="polite" class="quiz-card" id="questionPanel">
+<h1 id="questionTitle" tabindex="-1"></h1>
+<p class="question-help" id="questionHelp"></p>
+<fieldset aria-labelledby="questionTitle" class="option-list" id="optionList"></fieldset>
+<div class="step-actions">
+<button class="step-button secondary" id="backButton" type="button" hidden>Back</button>
+<button class="step-button" id="nextButton" type="button" disabled>Next</button>
+</div>
+</section>
+
+<section aria-labelledby="contactTitle" class="quiz-card" id="contactPanel" hidden>
+<h1 id="contactTitle">Enter your WhatsApp number</h1>
+
+<form id="contactForm" novalidate>
+<label class="field-label" for="phoneNumber">WhatsApp number (India)</label>
+<input autocomplete="tel" class="phone-input" id="phoneNumber" inputmode="tel" maxlength="18" name="phoneNumber" placeholder="e.g. 98765 43210" type="tel" required/>
+
+<label class="consent-row" id="consentRow" for="dataConsent">
+<input id="dataConsent" name="consent" type="checkbox"/>
+<span>I agree to share my number and quiz answers with MindVeda for follow-up about its sleep program. See the <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+</label>
+
+<p aria-live="polite" class="form-status" id="formStatus" hidden></p>
+<div class="step-actions">
+<button class="step-button secondary" id="contactBackButton" type="button">Back</button>
+<button class="step-button" id="submitButton" type="submit">See my results</button>
+</div>
+</form>
+</section>
+
+<section aria-labelledby="processingTitle" class="quiz-card processing-panel" id="processingPanel" aria-live="polite" hidden>
+<h1 id="processingTitle">Creating your sleep snapshot</h1>
+<p class="processing-copy" id="processingCopy">Reviewing your answers</p>
+<div aria-label="Plan creation progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="plan-progress-ring" id="planProgress" role="progressbar">
+<span class="plan-progress-value" id="planProgressValue">0%</span>
+</div>
+<p class="processing-copy" id="processingStatus">Putting your answers together…</p>
+</section>
+
+<section aria-labelledby="resultTitle" class="quiz-card" id="resultPanel" hidden></section>
+</section>
+</main>
+
+<form action="" aria-hidden="true" class="honeypot" id="sheetSubmitForm" method="post" target="sheetResponseFrame">
+<label for="websiteField">Leave this field empty</label>
+<input autocomplete="off" id="websiteField" name="website" tabindex="-1" type="text"/>
+<input name="nonce" type="hidden"/>
+<input name="submissionId" type="hidden"/>
+<input name="phone" type="hidden"/>
+<input name="answersJson" type="hidden"/>
+<input name="resultPattern" type="hidden"/>
+<input name="consent" type="hidden"/>
+</form>
+<iframe aria-hidden="true" class="honeypot" name="sheetResponseFrame" id="sheetResponseFrame" tabindex="-1" title="Google Sheets submission response"></iframe>
+
+<script>
+const SHEETS_WEB_APP_URL="";
+const CHECKOUT_URL="https://superprofile.bio/vp/MindVeda";
+const questions=[
+{
+title:"What sleep issues are you currently experiencing?",
+help:"Select all that apply.",
+multiple:true,
+options:[
+{value:"fall-asleep",label:"Can't fall asleep"},
+{value:"wake-night",label:"Wake up multiple times"},
+{value:"wake-early",label:"Wake up earlier than planned"},
+{value:"stressful-dreams",label:"Stressful dreams or a restless night"},
+{value:"unrefreshed",label:"Wake up without feeling rested"}
+]
+},
+{
+title:"How long have you been dealing with these sleep difficulties?",
+options:[
+{value:"under-2-weeks",label:"Less than 2 weeks"},
+{value:"2-weeks-3-months",label:"2 weeks to 3 months"},
+{value:"over-3-months",label:"More than 3 months"},
+{value:"unsure",label:"I'm not sure"}
+]
+},
+{
+title:"In a typical week, how many nights does sleep feel difficult?",
+options:[
+{value:"rarely",label:"Less than once a week"},
+{value:"1-2-nights",label:"1–2 nights"},
+{value:"3-4-nights",label:"3–4 nights"},
+{value:"5-7-nights",label:"5 or more nights"}
+]
+},
+{
+title:"When you go to bed, about how long does it usually take to fall asleep?",
+options:[
+{value:"under-15",label:"Less than 15 minutes"},
+{value:"15-30",label:"15–30 minutes"},
+{value:"30-60",label:"30–60 minutes"},
+{value:"over-60",label:"More than an hour"}
+]
+},
+{
+title:"What usually happens after you fall asleep?",
+options:[
+{value:"sleep-through",label:"I usually sleep through"},
+{value:"wake-once",label:"I wake once, then get back to sleep"},
+{value:"wake-multiple",label:"I wake multiple times"},
+{value:"wake-too-early",label:"I wake too early and can't get back to sleep"}
+]
+},
+{
+title:"What tends to keep your mind or body alert at bedtime?",
+options:[
+{value:"racing-thoughts",label:"Racing thoughts or worries"},
+{value:"planning",label:"Thinking about work, plans, or tomorrow"},
+{value:"physical-tension",label:"Physical tension or discomfort"},
+{value:"nothing-specific",label:"Nothing specific — I just don't feel sleepy"}
+]
+},
+{
+title:"How much does your sleep affect how you feel during the day?",
+options:[
+{value:"not-much",label:"Not much"},
+{value:"a-little",label:"A little"},
+{value:"somewhat",label:"Somewhat"},
+{value:"a-lot",label:"A lot"}
+]
+}
+];
+const patterns=[
+{key:"windDown",title:"Difficulty switching off at bedtime",summary:"Your answers point to a busy or alert mind and/or a longer time settling into sleep. A calmer, repeatable wind-down routine may be a useful place to start.",support:"MindVeda offers short morning lessons and guided nighttime practices to help you build practical habits around bedtime."},
+{key:"stayAsleep",title:"Waking during the night or too early",summary:"Your answers point to interrupted sleep or waking earlier than you would like. Looking at your nighttime routine and the habits around wake-ups may help clarify what supports more settled nights.",support:"MindVeda's 21-night program introduces structured sleep habits and guided exercises you can practise at your own pace."},
+{key:"stress",title:"Stress or a busy mind at bedtime",summary:"Your answers suggest that worry, planning, or restless nights may be part of your sleep experience. Simple tools for responding to bedtime thoughts can be a helpful starting point.",support:"MindVeda includes practical lessons and nighttime exercises designed to help you work with racing thoughts and bedtime tension."},
+{key:"restorative",title:"Sleep quality and daytime energy",summary:"Your answers highlight waking without feeling rested or noticing an effect during the day. Sleep can be affected by many things, so this snapshot is a starting point for reflection rather than an explanation of the cause.",support:"MindVeda offers a structured 21-night routine with short lessons and guided practices focused on sleep habits."}
+];
+const welcomeScreen=document.getElementById("welcomeScreen");
+const quizScreen=document.getElementById("quizScreen");
+const stepCount=document.getElementById("stepCount");
+const progressTrack=document.getElementById("progressTrack");
+const progressFill=document.getElementById("progressFill");
+const questionPanel=document.getElementById("questionPanel");
+const questionTitle=document.getElementById("questionTitle");
+const questionHelp=document.getElementById("questionHelp");
+const optionList=document.getElementById("optionList");
+const nextButton=document.getElementById("nextButton");
+const backButton=document.getElementById("backButton");
+const contactPanel=document.getElementById("contactPanel");
+const contactForm=document.getElementById("contactForm");
+const phoneInput=document.getElementById("phoneNumber");
+const consentInput=document.getElementById("dataConsent");
+const consentRow=document.getElementById("consentRow");
+const submitButton=document.getElementById("submitButton");
+const formStatus=document.getElementById("formStatus");
+const processingPanel=document.getElementById("processingPanel");
+const planProgress=document.getElementById("planProgress");
+const planProgressValue=document.getElementById("planProgressValue");
+const processingStatus=document.getElementById("processingStatus");
+const resultPanel=document.getElementById("resultPanel");
+const sheetSubmitForm=document.getElementById("sheetSubmitForm");
+const sheetResponseFrame=document.getElementById("sheetResponseFrame");
+let answers=Array(questions.length).fill(null);
+let questionIndex=0;
+let pendingNonce="";
+let submitTimeout=0;
+let planAnimationComplete=false;
+let sheetSaveStatus="idle";
+let submissionNotice="";
+
+const setProgress=percent=>{
+progressTrack.setAttribute("aria-valuenow",String(percent));
+progressFill.style.width=`${percent}%`
+};
+
+const renderQuestion=()=>{
+const question=questions[questionIndex];
+stepCount.textContent=`Question ${questionIndex+1} of ${questions.length}`;
+questionTitle.textContent=question.title;
+questionTitle.focus();
+questionHelp.textContent=question.help||"Choose the answer that feels closest to your experience.";
+setProgress(Math.round((questionIndex+1)/questions.length*100));
+backButton.hidden=questionIndex===0;
+nextButton.textContent=questionIndex===questions.length-1?"Continue":"Next";
+optionList.replaceChildren();
+const current=answers[questionIndex];
+question.options.forEach(option=>{
+const label=document.createElement("label");
+label.className="option-card";
+const input=document.createElement("input");
+input.type=question.multiple?"checkbox":"radio";
+input.name=`question-${questionIndex}`;
+input.value=option.value;
+input.checked=question.multiple?Array.isArray(current)&&current.includes(option.value):current===option.value;
+const text=document.createElement("span");
+text.textContent=option.label;
+label.append(input,text);
+optionList.append(label)
+});
+nextButton.disabled=question.multiple?!(Array.isArray(current)&&current.length):!current
+};
+
+const setFormStatus=(message,type)=>{
+formStatus.textContent=message;
+formStatus.className=`form-status ${type}`;
+formStatus.hidden=false
+};
+
+const getPattern=()=>{
+const concerns=answers[0]||[];
+const scores={windDown:0,stayAsleep:0,stress:0,restorative:0};
+if(concerns.includes("fall-asleep"))scores.windDown+=2;
+if(concerns.includes("wake-night"))scores.stayAsleep+=2;
+if(concerns.includes("wake-early"))scores.stayAsleep+=1;
+if(concerns.includes("stressful-dreams"))scores.stress+=2;
+if(concerns.includes("unrefreshed"))scores.restorative+=2;
+if(["30-60","over-60"].includes(answers[3]))scores.windDown+=1;
+if(answers[3]==="over-60")scores.windDown+=1;
+if(answers[4]==="wake-once")scores.stayAsleep+=1;
+if(answers[4]==="wake-multiple"||answers[4]==="wake-too-early")scores.stayAsleep+=2;
+if(answers[5]==="racing-thoughts"||answers[5]==="planning")scores.stress+=2;
+if(answers[5]==="physical-tension"||answers[5]==="nothing-specific")scores.windDown+=1;
+return patterns.reduce((best,pattern)=>scores[pattern.key]>scores[best.key]?pattern:best,patterns[0])
+};
+
+const getImpactScore=()=>{
+const points={
+duration:{"under-2-weeks":0,"2-weeks-3-months":1,"over-3-months":2,unsure:1},
+frequency:{rarely:0,"1-2-nights":1,"3-4-nights":2,"5-7-nights":3},
+settling:{"under-15":0,"15-30":1,"30-60":2,"over-60":3},
+waking:{"sleep-through":0,"wake-once":1,"wake-multiple":2,"wake-too-early":2},
+daytime:{"not-much":0,"a-little":1,somewhat:2,"a-lot":3}
+};
+const total=points.duration[answers[1]]+
+points.frequency[answers[2]]+
+points.settling[answers[3]]+
+points.waking[answers[4]]+
+points.daytime[answers[6]];
+return Math.round(total/14*100)
+};
+
+const renderResults=(saved,submissionNotice="")=>{
+const pattern=getPattern();
+const impactScore=getImpactScore();
+const frequent=["3-4-nights","5-7-nights"].includes(answers[2]);
+const longLasting=answers[1]==="over-3-months";
+const dayImpact=answers[6]==="somewhat"||answers[6]==="a-lot";
+const parts=[];
+const title=document.createElement("h1");
+title.id="resultTitle";
+title.textContent="Your sleep assessment";
+const label=document.createElement("span");
+label.className="result-label";
+label.textContent="Self-reported estimate · Not a medical diagnosis";
+const impactCard=document.createElement("section");
+impactCard.className="impact-card";
+const impactKicker=document.createElement("p");
+impactKicker.className="impact-kicker";
+impactKicker.textContent="Your current sleep impact";
+const impactTitle=document.createElement("h2");
+impactTitle.textContent="Sleep impact indicator";
+const impactCopy=document.createElement("p");
+impactCopy.className="impact-copy";
+impactCopy.textContent="A custom summary of your reported sleep frequency, duration, settling time, night waking, and daytime effects. This is not a clinical test or an Insomnia Severity Index score.";
+const impactValue=document.createElement("div");
+impactValue.className="impact-value";
+const impactNumber=document.createElement("strong");
+impactNumber.textContent=String(impactScore);
+const impactOutOf=document.createElement("span");
+impactOutOf.textContent="out of 100";
+impactValue.append(impactNumber,impactOutOf);
+const impactMeter=document.createElement("div");
+impactMeter.className="impact-meter";
+impactMeter.setAttribute("role","meter");
+impactMeter.setAttribute("aria-label","Custom self-reported sleep impact indicator");
+impactMeter.setAttribute("aria-valuemin","0");
+impactMeter.setAttribute("aria-valuemax","100");
+impactMeter.setAttribute("aria-valuenow",String(impactScore));
+impactMeter.setAttribute("aria-valuetext",`${impactScore} out of 100; not a clinical or ISI score`);
+const impactMarker=document.createElement("span");
+impactMarker.className="impact-marker";
+impactMarker.setAttribute("aria-hidden","true");
+impactMarker.style.left=`${Math.max(2,Math.min(98,impactScore))}%`;
+impactMeter.append(impactMarker);
+const impactScale=document.createElement("div");
+impactScale.className="impact-scale";
+const lowerImpact=document.createElement("span");
+lowerImpact.textContent="Lower reported impact";
+const higherImpact=document.createElement("span");
+higherImpact.textContent="Higher reported impact";
+impactScale.append(lowerImpact,higherImpact);
+impactCard.append(impactKicker,impactTitle,impactCopy,impactValue,impactMeter,impactScale);
+const resultCard=document.createElement("article");
+resultCard.className="result-panel";
+const patternTitle=document.createElement("h2");
+patternTitle.textContent=pattern.title;
+const summary=document.createElement("p");
+summary.textContent=pattern.summary;
+const helpTitle=document.createElement("h3");
+helpTitle.textContent="How MindVeda can help";
+const support=document.createElement("p");
+support.textContent=pattern.support;
+resultCard.append(patternTitle,summary,helpTitle,support);
+parts.push(title,label,impactCard,resultCard);
+
+if(longLasting||(frequent&&dayImpact)){
+const careNote=document.createElement("p");
+careNote.className="result-disclaimer";
+careNote.textContent="Because these difficulties have lasted a while or happen often and affect your day, consider speaking with a qualified healthcare professional. This quiz cannot identify or rule out a medical cause.";
+parts.push(careNote)
+}
+
+const offer=document.createElement("section");
+offer.className="program-offer";
+const offerKicker=document.createElement("p");
+offerKicker.className="offer-kicker";
+offerKicker.textContent="Your next step";
+const offerTitle=document.createElement("h2");
+offerTitle.textContent="MindVeda’s 21-night sleep reset";
+const offerIntro=document.createElement("p");
+offerIntro.className="offer-intro";
+offerIntro.textContent="Build a steadier sleep routine with practical guidance delivered on WhatsApp.";
+const benefits=document.createElement("ul");
+benefits.className="offer-benefits";
+[
+"Short daily lessons and guided nighttime exercises",
+"Practical tools for common sleep challenges",
+"About 15 minutes a day, for 21 nights"
+].forEach(text=>{
+const benefit=document.createElement("li");
+const check=document.createElement("span");
+check.className="offer-check";
+check.setAttribute("aria-hidden","true");
+check.textContent="✓";
+const copy=document.createElement("span");
+copy.textContent=text;
+benefit.append(check,copy);
+benefits.append(benefit)
+});
+const priceRow=document.createElement("div");
+priceRow.className="offer-price-row";
+const priceLabel=document.createElement("span");
+priceLabel.textContent="Program price";
+const price=document.createElement("strong");
+price.className="offer-price";
+price.textContent="₹1,499";
+priceRow.append(priceLabel,price);
+const checkout=document.createElement("a");
+checkout.className="offer-cta";
+checkout.href=CHECKOUT_URL;
+checkout.target="_blank";
+checkout.rel="noopener noreferrer";
+checkout.textContent="Continue to secure checkout";
+const guarantee=document.createElement("div");
+guarantee.className="guarantee-note";
+const guaranteeMark=document.createElement("span");
+guaranteeMark.className="guarantee-mark";
+guaranteeMark.setAttribute("aria-hidden","true");
+guaranteeMark.textContent="14";
+const guaranteeCopy=document.createElement("div");
+const guaranteeTitle=document.createElement("strong");
+guaranteeTitle.textContent="14-day money-back guarantee";
+const guaranteeText=document.createElement("p");
+guaranteeText.append("If MindVeda isn't the right fit, request a refund within 14 days of purchase. ");
+const refundLink=document.createElement("a");
+refundLink.href="refund-policy.html";
+refundLink.textContent="See refund policy";
+guaranteeText.append(refundLink);
+guaranteeCopy.append(guaranteeTitle,guaranteeText);
+guarantee.append(guaranteeMark,guaranteeCopy);
+offer.append(offerKicker,offerTitle,offerIntro,benefits,priceRow,checkout,guarantee);
+parts.push(offer);
+
+if(submissionNotice||saved){
+const submissionNote=document.createElement("p");
+submissionNote.className="result-save-note";
+submissionNote.textContent=saved?"Your answers have been saved.":submissionNotice;
+parts.push(submissionNote)
+}
+
+const disclaimer=document.createElement("p");
+disclaimer.className="result-disclaimer";
+disclaimer.textContent="This quiz is educational and cannot diagnose insomnia or identify a medical cause. If sleep problems are severe, persistent, or causing significant distress, speak with a qualified healthcare professional.";
+parts.push(disclaimer);
+const actions=document.createElement("div");
+actions.className="result-actions";
+actions.innerHTML='<a class="back-home" href="index.html">Back to MindVeda</a>';
+parts.push(actions);
+questionPanel.hidden=true;
+contactPanel.hidden=true;
+processingPanel.hidden=true;
+resultPanel.replaceChildren(...parts);
+resultPanel.hidden=false;
+stepCount.textContent="Your sleep snapshot";
+setProgress(100);
+window.scrollTo({top:0,behavior:"smooth"})
+};
+
+const showContact=()=>{
+questionPanel.hidden=true;
+contactPanel.hidden=false;
+processingPanel.hidden=true;
+resultPanel.hidden=true;
+stepCount.textContent="Your WhatsApp number";
+setProgress(100);
+formStatus.hidden=true;
+consentRow.hidden=!SHEETS_WEB_APP_URL;
+submitButton.hidden=false;
+if(!SHEETS_WEB_APP_URL){
+consentInput.required=false
+}
+phoneInput.focus();
+window.scrollTo({top:0,behavior:"smooth"})
+};
+
+document.getElementById("startQuiz").addEventListener("click",()=>{
+welcomeScreen.hidden=true;
+quizScreen.hidden=false;
+questionPanel.hidden=false;
+contactPanel.hidden=true;
+processingPanel.hidden=true;
+resultPanel.hidden=true;
+questionIndex=0;
+answers=Array(questions.length).fill(null);
+renderQuestion();
+window.scrollTo({top:0,behavior:"smooth"})
+});
+
+optionList.addEventListener("change",event=>{
+const input=event.target;
+if(!(input instanceof HTMLInputElement))return;
+const question=questions[questionIndex];
+if(question.multiple){
+const selected=new Set(answers[questionIndex]||[]);
+if(input.checked)selected.add(input.value);
+else selected.delete(input.value);
+answers[questionIndex]=[...selected]
+}else{
+answers[questionIndex]=input.value
+}
+nextButton.disabled=question.multiple?!answers[questionIndex].length:!answers[questionIndex]
+});
+
+nextButton.addEventListener("click",()=>{
+if(nextButton.disabled)return;
+if(questionIndex<questions.length-1){
+questionIndex+=1;
+renderQuestion()
+}else{
+showContact()
+}
+});
+
+backButton.addEventListener("click",()=>{
+if(questionIndex===0)return;
+questionIndex-=1;
+renderQuestion()
+});
+
+document.getElementById("contactBackButton").addEventListener("click",()=>{
+contactPanel.hidden=true;
+questionPanel.hidden=false;
+processingPanel.hidden=true;
+questionIndex=questions.length-1;
+renderQuestion();
+window.scrollTo({top:0,behavior:"smooth"})
+});
+
+const normalizedPhone=()=>{
+const digits=phoneInput.value.replace(/\D/g,"");
+return digits.length===12&&digits.startsWith("91")?digits.slice(2):digits
+};
+
+const createNonce=()=>{
+if(window.crypto?.getRandomValues){
+const values=window.crypto.getRandomValues(new Uint32Array(4));
+return [...values].map(value=>value.toString(16).padStart(8,"0")).join("")
+}
+return `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`
+};
+
+const finishPlanIfReady=()=>{
+if(!planAnimationComplete||sheetSaveStatus==="pending")return;
+processingPanel.hidden=true;
+renderResults(sheetSaveStatus==="saved",submissionNotice)
+};
+
+const answerLabel=(questionIndex,value)=>{
+return questions[questionIndex].options.find(option=>option.value===value)?.label||"Not answered"
+};
+
+const submitToSheet=phone=>{
+pendingNonce=createNonce();
+const fields=sheetSubmitForm.elements;
+fields.namedItem("nonce").value=pendingNonce;
+fields.namedItem("submissionId").value=pendingNonce;
+fields.namedItem("phone").value=`+91${phone}`;
+fields.namedItem("answersJson").value=JSON.stringify(answers);
+fields.namedItem("resultPattern").value=getPattern().key;
+fields.namedItem("consent").value="yes";
+sheetSubmitForm.action=SHEETS_WEB_APP_URL;
+clearTimeout(submitTimeout);
+submitTimeout=window.setTimeout(()=>{
+if(!pendingNonce)return;
+pendingNonce="";
+sheetSubmitForm.elements.namedItem("phone").value="";
+sheetSaveStatus="failed";
+submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready.";
+processingStatus.textContent="Your sleep snapshot is ready.";
+finishPlanIfReady()
+},25000);
+sheetSubmitForm.submit()
+};
+
+const beginPlanGeneration=()=>{
+const phone=normalizedPhone();
+if(!/^[6-9]\d{9}$/.test(phone)){
+setFormStatus("Enter a valid 10-digit Indian mobile number, with or without +91.","error");
+phoneInput.focus();
+return
+}
+if(SHEETS_WEB_APP_URL&&!consentInput.checked){
+setFormStatus("Please confirm that you agree to share your number and answers with MindVeda.","error");
+consentInput.focus();
+return
+}
+
+formStatus.hidden=true;
+submitButton.disabled=true;
+contactPanel.hidden=true;
+processingPanel.hidden=false;
+stepCount.textContent="Creating your plan";
+setProgress(100);
+planAnimationComplete=false;
+sheetSaveStatus=SHEETS_WEB_APP_URL?"pending":"not-configured";
+submissionNotice=SHEETS_WEB_APP_URL?"":"Your number wasn't saved, but your sleep snapshot is ready.";
+planProgress.style.setProperty("--plan-progress","0%");
+planProgress.setAttribute("aria-valuenow","0");
+planProgress.setAttribute("aria-valuetext","0%");
+planProgressValue.textContent="0%";
+processingStatus.textContent="Putting your answers together…";
+phoneInput.value="";
+window.scrollTo({top:0,behavior:"smooth"});
+
+if(SHEETS_WEB_APP_URL)submitToSheet(phone);
+
+const startedAt=window.performance.now();
+const animateProgress=now=>{
+const progress=Math.min((now-startedAt)/3000,1);
+const percent=Math.round(progress*100);
+planProgress.style.setProperty("--plan-progress",`${percent}%`);
+planProgress.setAttribute("aria-valuenow",String(percent));
+planProgress.setAttribute("aria-valuetext",`${percent}%`);
+planProgressValue.textContent=`${percent}%`;
+if(progress<1){
+window.requestAnimationFrame(animateProgress);
+return
+}
+planAnimationComplete=true;
+processingStatus.textContent=sheetSaveStatus==="pending"?"Finishing your result…":"Your sleep snapshot is ready.";
+finishPlanIfReady()
+};
+window.requestAnimationFrame(animateProgress)
+};
+
+contactForm.addEventListener("submit",event=>{
+event.preventDefault();
+beginPlanGeneration()
+});
+
+window.addEventListener("message",event=>{
+if(event.source!==sheetResponseFrame.contentWindow)return;
+const message=event.data;
+if(!message||message.type!=="mindveda-sheet-response"||message.nonce!==pendingNonce)return;
+clearTimeout(submitTimeout);
+pendingNonce="";
+sheetSubmitForm.elements.namedItem("phone").value="";
+if(message.ok){
+sheetSaveStatus="saved";
+submissionNotice=""
+}else{
+sheetSaveStatus="failed";
+submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready."
+}
+processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
+finishPlanIfReady()
+});
+</script>
+</body>
+</html>
