@@ -1117,150 +1117,220 @@ return Math.round(total/13*100)
 const renderResults=(saved,submissionNotice="")=>{
 const pattern=getPattern();
 const impactScore=getImpactScore();
-const frequent=["5-6-nights","almost-every"].includes(answers[3]);
-const longLasting=["3-12-months","over-1-year"].includes(answers[4]);
-const dayImpact=answers[6]==="nap"||answers[6]==="sleep-in"||answers[6]==="push-through";
+const targetScore=Math.max(5,Math.floor(impactScore/3));
 const parts=[];
+
 const title=document.createElement("h1");
-title.id="resultTitle";
-title.textContent="Your Sleep Diagnosis";
-const label=document.createElement("span");
-label.className="result-label";
+title.textContent="Your sleep diagnosis";
+title.style.marginBottom="8px";
+title.style.fontSize="28px";
 
 const impactCard=document.createElement("section");
 impactCard.className="impact-card";
-const impactKicker=document.createElement("p");
-impactKicker.className="impact-kicker";
-impactKicker.textContent="Your current sleep impact";
-const impactTitle=document.createElement("h2");
-impactTitle.textContent="Sleep impact indicator";
-const impactCopy=document.createElement("p");
-impactCopy.className="impact-copy";
-impactCopy.textContent="A custom summary of your reported sleep frequency, duration, settling time, night waking, and daytime effects. This is not a clinical test or an Insomnia Severity Index score.";
-const impactValue=document.createElement("div");
-impactValue.className="impact-value";
-const impactNumber=document.createElement("strong");
-impactNumber.textContent=String(impactScore);
-const impactOutOf=document.createElement("span");
-impactOutOf.textContent="out of 100";
-impactValue.append(impactNumber,impactOutOf);
-const impactMeter=document.createElement("div");
-impactMeter.className="impact-meter";
-impactMeter.setAttribute("role","meter");
-impactMeter.setAttribute("aria-label","Custom self-reported sleep impact indicator");
-impactMeter.setAttribute("aria-valuemin","0");
-impactMeter.setAttribute("aria-valuemax","100");
-impactMeter.setAttribute("aria-valuenow",String(impactScore));
-impactMeter.setAttribute("aria-valuetext",`${impactScore} out of 100; not a clinical or ISI score`);
-const impactMarker=document.createElement("span");
-impactMarker.className="impact-marker";
-impactMarker.setAttribute("aria-hidden","true");
-impactMarker.style.left=`${Math.max(2,Math.min(98,impactScore))}%`;
-impactMeter.append(impactMarker);
-const impactScale=document.createElement("div");
-impactScale.className="impact-scale";
-const lowerImpact=document.createElement("span");
-lowerImpact.textContent="Lower reported impact";
-const higherImpact=document.createElement("span");
-higherImpact.textContent="Higher reported impact";
-impactScale.append(lowerImpact,higherImpact);
-impactCard.append(impactKicker,impactTitle,impactCopy,impactValue,impactMeter,impactScale);
-const resultCard=document.createElement("article");
-resultCard.className="result-panel";
-const patternTitle=document.createElement("h2");
-patternTitle.textContent=pattern.title;
-const summary=document.createElement("p");
-summary.textContent=pattern.summary;
-const helpTitle=document.createElement("h3");
-helpTitle.textContent="How MindVeda can help";
-const support=document.createElement("p");
-support.textContent=pattern.support;
-resultCard.append(patternTitle,summary,helpTitle,support);
-parts.push(title,label,impactCard,resultCard);
+impactCard.style.marginBottom="32px";
 
-if(longLasting||(frequent&&dayImpact)){
-const careNote=document.createElement("p");
-careNote.className="result-disclaimer";
-careNote.textContent="Because these difficulties have lasted a while or happen often and affect your day, consider speaking with a qualified healthcare professional. This quiz cannot identify or rule out a medical cause.";
-parts.push(careNote)
-}
+const currentLabel=document.createElement("p");
+currentLabel.textContent="Your current impact score";
+currentLabel.style.margin="0 0 12px";
+currentLabel.style.fontSize="14px";
+currentLabel.style.color="#66746b";
+currentLabel.style.fontWeight="500";
+
+const currentValue=document.createElement("div");
+currentValue.style.background="linear-gradient(90deg,#63b7a0 0%,#a7ca75 37%,#e2cb64 68%,#e4774f 100%)";
+currentValue.style.borderRadius="12px";
+currentValue.style.padding="20px";
+currentValue.style.marginBottom="28px";
+currentValue.style.textAlign="center";
+currentValue.style.position="relative";
+
+const currentNum=document.createElement("div");
+currentNum.textContent=String(impactScore);
+currentNum.style.fontSize="48px";
+currentNum.style.fontWeight="800";
+currentNum.style.color="#000";
+
+const currentMarker=document.createElement("div");
+currentMarker.style.width="0";
+currentMarker.style.height="0";
+currentMarker.style.borderLeft="12px solid transparent";
+currentMarker.style.borderRight="12px solid transparent";
+currentMarker.style.borderTop="12px solid #000";
+currentMarker.style.position="absolute";
+currentMarker.style.bottom="-12px";
+currentMarker.style.left=`${Math.max(2,Math.min(98,impactScore))}%`;
+currentMarker.style.transform="translateX(-50%)";
+
+currentValue.append(currentNum,currentMarker);
+
+const targetLabel=document.createElement("p");
+targetLabel.textContent="Your target (with MindVeda)";
+targetLabel.style.margin="20px 0 12px";
+targetLabel.style.fontSize="14px";
+targetLabel.style.color="#66746b";
+targetLabel.style.fontWeight="500";
+
+const targetValue=document.createElement("div");
+targetValue.style.background="linear-gradient(90deg,#63b7a0 0%,#a7ca75 37%,#e2cb64 68%,#e4774f 100%)";
+targetValue.style.borderRadius="12px";
+targetValue.style.padding="20px";
+targetValue.style.textAlign="center";
+targetValue.style.position="relative";
+
+const targetNum=document.createElement("div");
+targetNum.textContent=String(targetScore);
+targetNum.style.fontSize="48px";
+targetNum.style.fontWeight="800";
+targetNum.style.color="#000";
+
+const targetMarker=document.createElement("div");
+targetMarker.style.width="0";
+targetMarker.style.height="0";
+targetMarker.style.borderLeft="12px solid transparent";
+targetMarker.style.borderRight="12px solid transparent";
+targetMarker.style.borderTop="12px solid #000";
+targetMarker.style.position="absolute";
+targetMarker.style.bottom="-12px";
+targetMarker.style.left=`${Math.max(2,Math.min(98,targetScore))}%`;
+targetMarker.style.transform="translateX(-50%)";
+
+targetValue.append(targetNum,targetMarker);
+
+impactCard.append(currentLabel,currentValue,targetLabel,targetValue);
+
+const problemAndSolution=document.createElement("article");
+problemAndSolution.className="result-panel";
+problemAndSolution.style.marginBottom="28px";
+
+const problemTitle=document.createElement("h2");
+problemTitle.textContent="Your problem";
+problemTitle.style.marginBottom="8px";
+problemTitle.style.fontSize="16px";
+problemTitle.style.fontWeight="600";
+
+const problemText=document.createElement("p");
+problemText.textContent=pattern.summary;
+problemText.style.marginBottom="16px";
+problemText.style.fontSize="13px";
+problemText.style.lineHeight="1.6";
+
+const solutionTitle=document.createElement("h2");
+solutionTitle.textContent="How MindVeda solves it";
+solutionTitle.style.marginBottom="8px";
+solutionTitle.style.fontSize="16px";
+solutionTitle.style.fontWeight="600";
+solutionTitle.style.marginTop="0";
+
+const solutionText=document.createElement("p");
+solutionText.textContent=pattern.support;
+solutionText.style.marginBottom="0";
+solutionText.style.fontSize="13px";
+solutionText.style.lineHeight="1.6";
+
+problemAndSolution.append(problemTitle,problemText,solutionTitle,solutionText);
 
 const offer=document.createElement("section");
-offer.className="program-offer";
-const offerKicker=document.createElement("p");
-offerKicker.className="offer-kicker";
-offerKicker.textContent="Your next step";
+offer.style.marginBottom="32px";
 const offerTitle=document.createElement("h2");
-offerTitle.textContent="MindVeda’s 21-night sleep reset";
-const offerIntro=document.createElement("p");
-offerIntro.className="offer-intro";
-offerIntro.textContent="Build a steadier sleep routine with practical guidance delivered on WhatsApp.";
+offerTitle.textContent="Start sleeping better tonight";
+offerTitle.style.textAlign="center";
+offerTitle.style.marginBottom="12px";
+offerTitle.style.fontSize="24px";
+
+const offerSubtitle=document.createElement("p");
+offerSubtitle.textContent="See if CBT-I is a good fit for you";
+offerSubtitle.style.textAlign="center";
+offerSubtitle.style.color="#66746b";
+offerSubtitle.style.marginBottom="24px";
+offerSubtitle.style.fontSize="16px";
+
 const benefits=document.createElement("ul");
-benefits.className="offer-benefits";
-[
-"Short daily lessons and guided nighttime exercises",
-"Practical tools for common sleep challenges",
-"About 15 minutes a day, for 21 nights"
-].forEach(text=>{
-const benefit=document.createElement("li");
+benefits.style.listStyle="none";
+benefits.style.padding="0";
+benefits.style.margin="0 0 28px";
+["Guided daily program, just 10 mins/day","Tools you can use to manage insomnia tonight","Take the first step towards feeling well-rested every morning"].forEach(text=>{
+const item=document.createElement("li");
+item.style.display="flex";
+item.style.alignItems="center";
+item.style.gap="12px";
+item.style.marginBottom="12px";
+item.style.fontSize="14px";
 const check=document.createElement("span");
-check.className="offer-check";
-check.setAttribute("aria-hidden","true");
 check.textContent="✓";
-const copy=document.createElement("span");
-copy.textContent=text;
-benefit.append(check,copy);
-benefits.append(benefit)
+check.style.background="#000";
+check.style.color="#fff";
+check.style.borderRadius="50%";
+check.style.width="24px";
+check.style.height="24px";
+check.style.display="flex";
+check.style.alignItems="center";
+check.style.justifyContent="center";
+check.style.flexShrink="0";
+check.style.fontWeight="700";
+item.append(check,document.createTextNode(text));
+benefits.append(item);
 });
-const priceRow=document.createElement("div");
-priceRow.className="offer-price-row";
-const priceLabel=document.createElement("span");
-priceLabel.textContent="Program price";
-const price=document.createElement("strong");
-price.className="offer-price";
-price.textContent="₹1,999";
-priceRow.append(priceLabel,price);
-const checkout=document.createElement("a");
-checkout.className="offer-cta";
-checkout.href=CHECKOUT_URL;
-checkout.target="_blank";
-checkout.rel="noopener noreferrer";
-checkout.textContent="Continue to secure checkout";
+
+const pricing=document.createElement("div");
+pricing.style.background="#f7f8f2";
+pricing.style.borderRadius="12px";
+pricing.style.padding="24px";
+pricing.style.marginBottom="24px";
+
+const pricingTitle=document.createElement("h3");
+pricingTitle.textContent="Custom Sleep Plan";
+pricingTitle.style.margin="0 0 20px";
+pricingTitle.style.fontSize="20px";
+pricingTitle.style.fontWeight="700";
+
+const priceRow1=document.createElement("div");
+priceRow1.style.display="flex";
+priceRow1.style.justifyContent="space-between";
+priceRow1.style.paddingBottom="12px";
+priceRow1.style.borderBottom="1px solid #dce5d8";
+priceRow1.style.marginBottom="12px";
+const label1=document.createElement("span");
+label1.textContent="Custom Sleep Plan";
+const price1=document.createElement("span");
+price1.textContent="₹1,999";
+price1.style.fontWeight="700";
+priceRow1.append(label1,price1);
+
+pricing.append(pricingTitle,priceRow1);
+
+const cta=document.createElement("a");
+cta.href="https://superprofile.bio/vp/MindVeda";
+cta.target="_blank";
+cta.rel="noopener noreferrer";
+cta.textContent="Start sleeping better tonight";
+cta.style.display="block";
+cta.style.width="100%";
+cta.style.padding="16px";
+cta.style.borderRadius="12px";
+cta.style.border="none";
+cta.style.background="#e4774f";
+cta.style.color="#fff";
+cta.style.fontSize="16px";
+cta.style.fontWeight="700";
+cta.style.cursor="pointer";
+cta.style.marginBottom="16px";
+cta.style.textAlign="center";
+cta.style.textDecoration="none";
+
 const guarantee=document.createElement("div");
-guarantee.className="guarantee-note";
-const guaranteeMark=document.createElement("span");
-guaranteeMark.className="guarantee-mark";
-guaranteeMark.setAttribute("aria-hidden","true");
-guaranteeMark.textContent="14";
-const guaranteeCopy=document.createElement("div");
-const guaranteeTitle=document.createElement("strong");
-guaranteeTitle.textContent="14-day money-back guarantee";
-const guaranteeText=document.createElement("p");
-guaranteeText.append("If MindVeda isn't the right fit, request a refund within 14 days of purchase. ");
-const refundLink=document.createElement("a");
-refundLink.href="refund-policy.html";
-refundLink.textContent="See refund policy";
-guaranteeText.append(refundLink);
-guaranteeCopy.append(guaranteeTitle,guaranteeText);
-guarantee.append(guaranteeMark,guaranteeCopy);
-offer.append(offerKicker,offerTitle,offerIntro,benefits,priceRow,checkout,guarantee);
-parts.push(offer);
+guarantee.style.textAlign="center";
+guarantee.style.fontSize="13px";
+guarantee.style.lineHeight="1.6";
+guarantee.style.color="#66746b";
+guarantee.innerHTML="<strong>14-day money-back guarantee:</strong> Cancel for any reason within 14 days for a full refund";
 
-if(submissionNotice||saved){
-const submissionNote=document.createElement("p");
-submissionNote.className="result-save-note";
-submissionNote.textContent=saved?"Your answers have been saved.":submissionNotice;
-parts.push(submissionNote)
-}
+const badge=document.createElement("div");
+badge.style.textAlign="center";
+badge.style.marginTop="24px";
+badge.innerHTML='<svg width="120" height="120" viewBox="0 0 120 120" style="margin:0 auto;display:block"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e4774f;stop-opacity:1" /><stop offset="100%" style="stop-color:#e4774f;stop-opacity:1" /></linearGradient></defs><text x="60" y="65" text-anchor="middle" font-size="24" font-weight="bold" fill="#e4774f">100%</text><text x="60" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#e4774f">SATISFACTION</text><text x="60" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#e4774f">GUARANTEE</text><path d="M20,50 Q15,40 25,30 Q35,25 45,35" stroke="#e4774f" stroke-width="2" fill="none"/><path d="M100,50 Q105,40 95,30 Q85,25 75,35" stroke="#e4774f" stroke-width="2" fill="none"/></svg>';
 
-const disclaimer=document.createElement("p");
-disclaimer.className="result-disclaimer";
-disclaimer.textContent="This quiz is educational and cannot diagnose insomnia or identify a medical cause. If sleep problems are severe, persistent, or causing significant distress, speak with a qualified healthcare professional.";
-parts.push(disclaimer);
-const actions=document.createElement("div");
-actions.className="result-actions";
-actions.innerHTML='<a class="back-home" href="index.html">Back to MindVeda</a>';
-parts.push(actions);
+parts.push(title,impactCard,problemAndSolution,offerTitle,offerSubtitle,benefits,pricing,cta,guarantee,badge);
+
 questionPanel.hidden=true;
 contactPanel.hidden=true;
 processingPanel.hidden=true;
