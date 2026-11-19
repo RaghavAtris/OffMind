@@ -113,6 +113,15 @@ letter-spacing:-.065em;
 line-height:1.04
 }
 
+.subheadline{
+max-width:600px;
+margin:20px 0 32px;
+color:rgba(248,247,239,.85);
+font-size:clamp(16px,2.5vw,20px);
+font-weight:400;
+line-height:1.6
+}
+
 .welcome-review{
 margin:0 auto 48px;
 padding:34px 30px;
@@ -567,7 +576,7 @@ color:var(--forest)
 }
 
 .impact-value strong{
-font-size:42px;
+font-size:32px;
 letter-spacing:-.06em;
 line-height:1
 }
@@ -833,7 +842,8 @@ overflow:hidden!important
 
 <div class="welcome-main">
 
-<h1>Start sleeping better tonight.</h1>
+<h1>Why won't your brain switch off at night?</h1>
+<p class="subheadline">Take our FREE sleep quiz<br>Find your root cause & get your personalized plan</p>
 <button class="primary-cta" id="startQuiz" type="button">GET STARTED</button>
 </div>
 
@@ -1205,26 +1215,42 @@ problemAndSolution.style.marginBottom="28px";
 const problemTitle=document.createElement("h2");
 problemTitle.textContent="Your problem";
 problemTitle.style.marginBottom="8px";
-problemTitle.style.fontSize="16px";
+problemTitle.style.fontSize="22px";
 problemTitle.style.fontWeight="600";
 
+let problemDescription="";
+const mindProblem=answers[0];
+const mindActivityLevel=parseInt(answers[1]);
+const settleTime=answers[2];
+const frequency=answers[3];
+
+if(mindProblem==="racing-mind"){problemDescription="Your mind keeps racing at bedtime, making it hard to fall asleep."}
+else if(mindProblem==="work-thoughts"){problemDescription="Work and study thoughts keep you awake when you try to sleep."}
+else if(mindProblem==="replay-past"){problemDescription="You replay past conversations and events when trying to fall asleep."}
+else if(mindProblem==="random-thoughts"){problemDescription="Random, uncontrollable thoughts prevent you from settling down."}
+else if(mindProblem==="something-else"){problemDescription="Your sleep is affected by other factors keeping your mind active."}
+
+if(settleTime==="30-60"||settleTime==="1-2-hours"||settleTime==="over-2-hours"){problemDescription+=" It typically takes you a long time to fall asleep after getting into bed."}
+
+if(frequency==="5-6-nights"||frequency==="almost-every"){problemDescription+=" This happens almost every night."}
+
 const problemText=document.createElement("p");
-problemText.textContent=pattern.summary;
+problemText.textContent=problemDescription;
 problemText.style.marginBottom="16px";
-problemText.style.fontSize="13px";
+problemText.style.fontSize="15px";
 problemText.style.lineHeight="1.6";
 
 const solutionTitle=document.createElement("h2");
 solutionTitle.textContent="How MindVeda solves it";
 solutionTitle.style.marginBottom="8px";
-solutionTitle.style.fontSize="16px";
+solutionTitle.style.fontSize="22px";
 solutionTitle.style.fontWeight="600";
 solutionTitle.style.marginTop="0";
 
 const solutionText=document.createElement("p");
 solutionText.textContent=pattern.support;
 solutionText.style.marginBottom="0";
-solutionText.style.fontSize="13px";
+solutionText.style.fontSize="15px";
 solutionText.style.lineHeight="1.6";
 
 problemAndSolution.append(problemTitle,problemText,solutionTitle,solutionText);
@@ -1232,104 +1258,72 @@ problemAndSolution.append(problemTitle,problemText,solutionTitle,solutionText);
 const offer=document.createElement("section");
 offer.style.marginBottom="32px";
 const offerTitle=document.createElement("h2");
-offerTitle.textContent="Start sleeping better tonight";
+offerTitle.textContent="Your 21-Night Personalized CBT-I Plan is Ready";
 offerTitle.style.textAlign="center";
-offerTitle.style.marginBottom="12px";
+offerTitle.style.marginBottom="32px";
 offerTitle.style.fontSize="24px";
 
-const offerSubtitle=document.createElement("p");
-offerSubtitle.textContent="See if CBT-I is a good fit for you";
-offerSubtitle.style.textAlign="center";
-offerSubtitle.style.color="#66746b";
-offerSubtitle.style.marginBottom="24px";
-offerSubtitle.style.fontSize="16px";
-
-const benefits=document.createElement("ul");
-benefits.style.listStyle="none";
-benefits.style.padding="0";
-benefits.style.margin="0 0 28px";
-["Guided daily program, just 10 mins/day","Tools you can use to manage insomnia tonight","Take the first step towards feeling well-rested every morning"].forEach(text=>{
-const item=document.createElement("li");
-item.style.display="flex";
-item.style.alignItems="center";
-item.style.gap="12px";
-item.style.marginBottom="12px";
-item.style.fontSize="14px";
-const check=document.createElement("span");
-check.textContent="✓";
-check.style.background="#000";
-check.style.color="#fff";
-check.style.borderRadius="50%";
-check.style.width="24px";
-check.style.height="24px";
-check.style.display="flex";
-check.style.alignItems="center";
-check.style.justifyContent="center";
-check.style.flexShrink="0";
-check.style.fontWeight="700";
-item.append(check,document.createTextNode(text));
-benefits.append(item);
-});
-
 const pricing=document.createElement("div");
-pricing.style.background="#f7f8f2";
+pricing.style.marginBottom="32px";
+pricing.style.background="transparent";
 pricing.style.borderRadius="12px";
-pricing.style.padding="24px";
-pricing.style.marginBottom="24px";
+pricing.style.padding="0";
 
-const pricingTitle=document.createElement("h3");
-pricingTitle.textContent="Custom Sleep Plan";
-pricingTitle.style.margin="0 0 20px";
-pricingTitle.style.fontSize="20px";
-pricingTitle.style.fontWeight="700";
+const ctaPill=document.createElement("a");
+ctaPill.href="https://superprofile.bio/vp/MindVeda";
+ctaPill.target="_blank";
+ctaPill.rel="noopener noreferrer";
+ctaPill.style.display="flex";
+ctaPill.style.alignItems="center";
+ctaPill.style.justifyContent="space-between";
+ctaPill.style.width="100%";
+ctaPill.style.padding="18px 28px";
+ctaPill.style.borderRadius="50px";
+ctaPill.style.border="none";
+ctaPill.style.background="#e4774f";
+ctaPill.style.color="#fff";
+ctaPill.style.fontSize="18px";
+ctaPill.style.fontWeight="700";
+ctaPill.style.cursor="pointer";
+ctaPill.style.marginBottom="20px";
+ctaPill.style.textDecoration="none";
+ctaPill.style.textAlign="left";
+ctaPill.style.transition="transform 0.2s ease, box-shadow 0.2s ease";
+ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";
+ctaPill.innerHTML="<span>Start sleeping better tonight</span><span style=\"font-size: 20px; font-weight: 800;\">₹1,999</span>";
+ctaPill.onmouseover=()=>{ctaPill.style.transform="translateY(-2px)"; ctaPill.style.boxShadow="0 4px 12px rgba(228, 119, 79, 0.3)";};
+ctaPill.onmouseout=()=>{ctaPill.style.transform="translateY(0)"; ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";};
 
-const priceRow1=document.createElement("div");
-priceRow1.style.display="flex";
-priceRow1.style.justifyContent="space-between";
-priceRow1.style.paddingBottom="12px";
-priceRow1.style.borderBottom="1px solid #dce5d8";
-priceRow1.style.marginBottom="12px";
-const label1=document.createElement("span");
-label1.textContent="Custom Sleep Plan";
-const price1=document.createElement("span");
-price1.textContent="₹1,999";
-price1.style.fontWeight="700";
-priceRow1.append(label1,price1);
-
-pricing.append(pricingTitle,priceRow1);
-
-const cta=document.createElement("a");
-cta.href="https://superprofile.bio/vp/MindVeda";
-cta.target="_blank";
-cta.rel="noopener noreferrer";
-cta.textContent="Start sleeping better tonight";
-cta.style.display="block";
-cta.style.width="100%";
-cta.style.padding="16px";
-cta.style.borderRadius="12px";
-cta.style.border="none";
-cta.style.background="#e4774f";
-cta.style.color="#fff";
-cta.style.fontSize="16px";
-cta.style.fontWeight="700";
-cta.style.cursor="pointer";
-cta.style.marginBottom="16px";
-cta.style.textAlign="center";
-cta.style.textDecoration="none";
+const paymentSection=document.createElement("div");
+paymentSection.style.textAlign="center";
+paymentSection.style.marginBottom="20px";
+paymentSection.innerHTML=`
+  <div style="font-size: 13px; color: #66746b; margin-bottom: 12px; font-weight: 500;">Securely pay using:</div>
+  <ul style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none;">
+    <li style="min-width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; background: #fff; font-family: Arial, sans-serif; font-size: 16px; font-weight: 800; line-height: 1; white-space: nowrap; position: relative; width: 48px; min-width: 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e5e5e5;">
+      <div style="content: ''; position: absolute; top: 5px; width: 22px; height: 22px; border-radius: 50%; left: 7px; background: #EB001B;"></div>
+      <div style="content: ''; position: absolute; top: 5px; width: 22px; height: 22px; border-radius: 50%; right: 7px; background: rgba(247, 158, 27, 0.92);"></div>
+    </li>
+    <li style="min-width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; background: #fff; font-family: Arial, sans-serif; font-size: 20px; font-weight: 800; line-height: 1; white-space: nowrap; color: #1434CB; font-style: italic; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e5e5e5;">VISA</li>
+    <li style="min-width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; background: #fff; font-family: Arial, sans-serif; font-size: 16px; font-weight: 800; line-height: 1; white-space: nowrap; color: #002970; letter-spacing: -0.06em; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e5e5e5;">pay<span style="color: #00BAF2;">tm</span></li>
+    <li style="min-width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; background: #fff; font-family: Arial, sans-serif; font-size: 16px; font-weight: 800; line-height: 1; white-space: nowrap; color: #253858; font-style: italic; letter-spacing: -0.04em; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e5e5e5;">UPI</li>
+    <li style="min-width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; border-radius: 6px; background: #fff; font-family: Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; color: #5F6368; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e5e5e5;"><span style="color: #4285F4; font-weight: 800;">G</span> Pay</li>
+    <li style="min-width: 46px; width: 46px; height: 32px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e5e5e5;">
+      <svg aria-hidden="true" fill="#5F259F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 26px; height: 26px;"><path d="M10.206 9.941h2.949v4.692c-.402.201-.938.268-1.34.268-1.072 0-1.609-.536-1.609-1.743V9.941zm13.47 4.816c-1.523 6.449-7.985 10.442-14.433 8.919C2.794 22.154-1.199 15.691.324 9.243 1.847 2.794 8.309-1.199 14.757.324c6.449 1.523 10.442 7.985 8.919 14.433zm-6.231-5.888a.887.887 0 0 0-.871-.871h-1.609l-3.686-4.222c-.335-.402-.871-.536-1.407-.402l-1.274.401c-.201.067-.268.335-.134.469l4.021 3.82H6.386c-.201 0-.335.134-.335.335v.67c0 .469.402.871.871.871h.938v3.217c0 2.413 1.273 3.82 3.418 3.82.67 0 1.206-.067 1.877-.335v2.145c0 .603.469 1.072 1.072 1.072h.938a.432.432 0 0 0 .402-.402V9.874h1.542c.201 0 .335-.134.335-.335v-.67z"/></svg>
+    </li>
+  </ul>
+`;
 
 const guarantee=document.createElement("div");
 guarantee.style.textAlign="center";
 guarantee.style.fontSize="13px";
 guarantee.style.lineHeight="1.6";
 guarantee.style.color="#66746b";
-guarantee.innerHTML="<strong>14-day money-back guarantee:</strong> Cancel for any reason within 14 days for a full refund";
+guarantee.innerHTML="<strong>14-day money-back guarantee:</strong> Cancel within 14 days for a full refund";
 
-const badge=document.createElement("div");
-badge.style.textAlign="center";
-badge.style.marginTop="24px";
-badge.innerHTML='<svg width="120" height="120" viewBox="0 0 120 120" style="margin:0 auto;display:block"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e4774f;stop-opacity:1" /><stop offset="100%" style="stop-color:#e4774f;stop-opacity:1" /></linearGradient></defs><text x="60" y="65" text-anchor="middle" font-size="24" font-weight="bold" fill="#e4774f">100%</text><text x="60" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#e4774f">SATISFACTION</text><text x="60" y="98" text-anchor="middle" font-size="12" font-weight="bold" fill="#e4774f">GUARANTEE</text><path d="M20,50 Q15,40 25,30 Q35,25 45,35" stroke="#e4774f" stroke-width="2" fill="none"/><path d="M100,50 Q105,40 95,30 Q85,25 75,35" stroke="#e4774f" stroke-width="2" fill="none"/></svg>';
+pricing.append(ctaPill,paymentSection,guarantee);
 
-parts.push(title,impactCard,problemAndSolution,offerTitle,offerSubtitle,benefits,pricing,cta,guarantee,badge);
+parts.push(title,impactCard,problemAndSolution,offerTitle,pricing);
 
 questionPanel.hidden=true;
 contactPanel.hidden=true;
@@ -1521,6 +1515,7 @@ submissionNotice=""
 sheetSaveStatus="failed";
 submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready."
 }
+
 processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
 finishPlanIfReady()
 });
