@@ -23,7 +23,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{background:var(--cream)}
 
 body{
@@ -1013,6 +1012,7 @@ const contactForm=document.getElementById("contactForm");
 const phoneInput=document.getElementById("phoneNumber");
 const consentInput=document.getElementById("dataConsent");
 const consentRow=document.getElementById("consentRow");
+consentRow.style.display="none";
 const submitButton=document.getElementById("submitButton");
 const formStatus=document.getElementById("formStatus");
 const processingPanel=document.getElementById("processingPanel");
@@ -1370,7 +1370,7 @@ sheetSaveStatus="failed";
 submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready.";
 processingStatus.textContent="Your sleep snapshot is ready.";
 finishPlanIfReady()
-},25000);
+},1000);
 sheetSubmitForm.submit()
 };
 
@@ -1408,7 +1408,7 @@ if(SHEETS_WEB_APP_URL)submitToSheet(phone);
 
 const startedAt=window.performance.now();
 const animateProgress=now=>{
-const progress=Math.min((now-startedAt)/3000,1);
+const progress=Math.min((now-startedAt)/500,1);
 const percent=Math.round(progress*100);
 planProgress.style.setProperty("--plan-progress",`${percent}%`);
 planProgress.setAttribute("aria-valuenow",String(percent));
