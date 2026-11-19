@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=0.9"/>
 <title>Free Sleep Quiz | MindVeda</title>
-<meta name="description" content="Answer seven quick questions for a personal sleep-pattern snapshot and find out how MindVeda may help."/>
+<meta name="description" content="Answer seven quick questions for a personal sleep diagnosis and find out how MindVeda may help."/>
 <meta name="theme-color" content="#10382b"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -43,26 +43,25 @@ a{color:inherit;text-decoration:none}
 .brand{
 display:inline-flex;
 align-items:center;
-gap:10px;
+gap:8px;
 color:inherit;
-font-size:20px;
-font-weight:800;
+font-size:36px;
+font-weight:400;
 letter-spacing:-.04em
 }
 
 .brand-mark{
 display:grid;
-width:34px;
-height:34px;
+width:48px;
+height:48px;
 place-items:center;
-border-radius:11px;
-background:rgba(255,255,255,.13);
+background:transparent
 }
 
 .brand-mark svg{
 display:block;
-width:24px;
-height:24px
+width:48px;
+height:48px
 }
 
 .welcome{
@@ -79,21 +78,7 @@ linear-gradient(145deg,#10291f 0%,#10382b 52%,#0b2a22 100%);
 color:#f8f7ef
 }
 
-.welcome::before,.welcome::after{
-position:absolute;
-z-index:0;
-width:420px;
-height:420px;
-border:1px solid rgba(220,237,204,.08);
-border-radius:50%;
-content:"";
-pointer-events:none
-}
-
-.welcome::before{top:12%;left:-320px}
-.welcome::after{right:-320px;bottom:2%}
-
-.welcome-header,.welcome-main,.welcome-footer{
+.welcome-header,.welcome-main,.welcome-review,.welcome-footer{
 position:relative;
 z-index:1;
 width:min(100%,860px)
@@ -103,11 +88,11 @@ width:min(100%,860px)
 
 .welcome-main{
 display:flex;
-flex:1;
+flex:initial;
 flex-direction:column;
 align-items:center;
 justify-content:center;
-padding:54px 0 42px;
+padding:100px 0 82px;
 text-align:center
 }
 
@@ -127,6 +112,36 @@ font-size:clamp(42px,8vw,78px);
 font-weight:700;
 letter-spacing:-.065em;
 line-height:1.04
+}
+
+.welcome-review{
+margin:0 auto 48px;
+padding:34px 30px;
+border-radius:14px;
+background:rgba(255,255,255,.09);
+text-align:center
+}
+
+.review-stars{
+margin:0 0 23px;
+color:#ffd85b;
+font-size:30px;
+letter-spacing:.12em;
+line-height:1
+}
+
+.review-quote{
+margin:0;
+font-size:clamp(17px,3vw,22px);
+font-weight:600;
+line-height:1.55
+}
+
+.review-author{
+margin:15px 0 0;
+color:rgba(248,247,239,.72);
+font-size:14px;
+font-weight:600
 }
 
 .primary-cta{
@@ -166,9 +181,17 @@ flex-wrap:wrap;
 justify-content:center;
 gap:18px;
 padding-top:18px;
-border-top:1px solid rgba(255,255,255,.12);
 color:rgba(248,247,239,.6);
 font-size:12px
+}
+
+.welcome-disclaimer{
+width:min(100%,700px);
+margin:12px auto 0;
+color:rgba(248,247,239,.5);
+font-size:12px;
+line-height:1.65;
+text-align:center
 }
 
 .welcome-footer a:hover{text-decoration:underline}
@@ -187,11 +210,21 @@ gap:12px;
 margin:0 auto 30px
 }
 
-.quiz-header .brand{color:var(--forest)}
+.quiz-header .brand{
+gap:5px;
+color:var(--forest);
+font-size:23px
+}
 
 .quiz-header .brand-mark{
-background:var(--leaf-pale);
-color:var(--forest)
+width:34px;
+height:34px;
+background:transparent
+}
+
+.quiz-header .brand-mark svg{
+width:34px;
+height:34px
 }
 
 .step-count{
@@ -768,8 +801,10 @@ overflow:hidden!important
 
 @media(max-width:600px){
 .welcome{padding:22px 18px 18px}
-.welcome-main{padding:20px 0 30px}
+.welcome-main{padding:108px 0 82px}
 .welcome h1{font-size:clamp(39px,12vw,58px)}
+.welcome-review{margin-bottom:42px;padding:30px 20px}
+.review-stars{font-size:27px}
 .primary-cta{width:min(100%,340px);min-height:61px}
 .quiz-page{padding:20px 18px 32px}
 .quiz-header{margin-bottom:20px}
@@ -798,15 +833,22 @@ overflow:hidden!important
 </header>
 
 <div class="welcome-main">
-<p class="eyebrow">A free 1-minute sleep quiz.</p>
+
 <h1>Start sleeping better tonight.</h1>
 <button class="primary-cta" id="startQuiz" type="button">GET STARTED <span aria-hidden="true"></span></button>
 </div>
 
+<article aria-label="MindVeda customer review" class="welcome-review">
+<p aria-hidden="true" class="review-stars">★★★★★</p>
+<p class="review-quote">“I'm three weeks into the program now and my sleep is much more consistent. More importantly, I'm not panicking about bedtime anymore.”</p>
+<p class="review-author">— Neha Sharma, MindVeda customer</p>
+</article>
+
 <footer class="welcome-footer">
 <a href="privacy-policy.html">Privacy Policy</a>
 <a href="refund-policy.html">Refund Policy</a>
-<a href="index.html">MindVeda home</a>
+<a href="contact.html">Contact</a>
+<p class="welcome-disclaimer">This quiz is educational and cannot identify a medical cause. If sleep problems are severe, persistent, or causing significant distress, speak with a qualified healthcare professional.</p>
 </footer>
 </section>
 
@@ -854,7 +896,7 @@ overflow:hidden!important
 </section>
 
 <section aria-labelledby="processingTitle" class="quiz-card processing-panel" id="processingPanel" aria-live="polite" hidden>
-<h1 id="processingTitle">Creating your sleep snapshot</h1>
+<h1 id="processingTitle">Created your personalised plan</h1>
 <p class="processing-copy" id="processingCopy">Reviewing your answers</p>
 <div aria-label="Plan creation progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="plan-progress-ring" id="planProgress" role="progressbar">
 <span class="plan-progress-value" id="planProgressValue">0%</span>
@@ -1068,10 +1110,10 @@ const dayImpact=answers[6]==="somewhat"||answers[6]==="a-lot";
 const parts=[];
 const title=document.createElement("h1");
 title.id="resultTitle";
-title.textContent="Your sleep assessment";
+title.textContent="Your Sleep Diagnosis";
 const label=document.createElement("span");
 label.className="result-label";
-label.textContent="Self-reported estimate · Not a medical diagnosis";
+
 const impactCard=document.createElement("section");
 impactCard.className="impact-card";
 const impactKicker=document.createElement("p");
@@ -1211,7 +1253,7 @@ contactPanel.hidden=true;
 processingPanel.hidden=true;
 resultPanel.replaceChildren(...parts);
 resultPanel.hidden=false;
-stepCount.textContent="Your sleep snapshot";
+
 setProgress(100);
 window.scrollTo({top:0,behavior:"smooth"})
 };
@@ -1349,7 +1391,7 @@ formStatus.hidden=true;
 submitButton.disabled=true;
 contactPanel.hidden=true;
 processingPanel.hidden=false;
-stepCount.textContent="Creating your plan";
+stepCount.textContent="Created your personalised plan";
 setProgress(100);
 planAnimationComplete=false;
 sheetSaveStatus=SHEETS_WEB_APP_URL?"pending":"not-configured";
@@ -1382,12 +1424,10 @@ finishPlanIfReady()
 };
 window.requestAnimationFrame(animateProgress)
 };
-
 contactForm.addEventListener("submit",event=>{
 event.preventDefault();
 beginPlanGeneration()
 });
-
 window.addEventListener("message",event=>{
 if(event.source!==sheetResponseFrame.contentWindow)return;
 const message=event.data;
