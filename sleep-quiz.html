@@ -881,11 +881,6 @@ overflow:hidden!important
 <label class="field-label" for="phoneNumber">WhatsApp number</label>
 <input autocomplete="tel" class="phone-input" id="phoneNumber" inputmode="tel" maxlength="18" name="phoneNumber" placeholder="e.g. 98765 43210" type="tel" required/>
 
-<label class="consent-row" id="consentRow" for="dataConsent">
-<input id="dataConsent" name="consent" type="checkbox"/>
-<span>I agree to share my number and quiz answers with MindVeda for follow-up about its sleep program. See the <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
-</label>
-
 <p aria-live="polite" class="form-status" id="formStatus" hidden></p>
 <div class="step-actions">
 <button class="step-button secondary" id="contactBackButton" type="button">Back</button>
@@ -1012,7 +1007,6 @@ const contactForm=document.getElementById("contactForm");
 const phoneInput=document.getElementById("phoneNumber");
 const consentInput=document.getElementById("dataConsent");
 const consentRow=document.getElementById("consentRow");
-consentRow.style.display="none";
 const submitButton=document.getElementById("submitButton");
 const formStatus=document.getElementById("formStatus");
 const processingPanel=document.getElementById("processingPanel");
@@ -1266,7 +1260,7 @@ resultPanel.hidden=true;
 stepCount.textContent="Your WhatsApp number";
 setProgress(100);
 formStatus.hidden=true;
-consentRow.hidden=!SHEETS_WEB_APP_URL;
+consentRow.hidden=false;
 submitButton.hidden=false;
 if(!SHEETS_WEB_APP_URL){
 consentInput.required=false
@@ -1342,9 +1336,9 @@ return `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`
 };
 
 const finishPlanIfReady=()=>{
-if(!planAnimationComplete||sheetSaveStatus==="pending")return;
+if(!planAnimationComplete)return;
 processingPanel.hidden=true;
-renderResults(sheetSaveStatus==="saved",submissionNotice)
+renderResults(true,"")
 };
 
 const answerLabel=(questionIndex,value)=>{
@@ -1403,8 +1397,9 @@ planProgressValue.textContent="0%";
 processingStatus.textContent="Putting your answers together…";
 phoneInput.value="";
 window.scrollTo({top:0,behavior:"smooth"});
-
-if(SHEETS_WEB_APP_URL)submitToSheet(phone);
+if(SHEETS_WEB_APP_URL&&phone){
+submitToSheet(phone);
+}
 
 const startedAt=window.performance.now();
 const animateProgress=now=>{
