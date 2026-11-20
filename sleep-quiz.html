@@ -36,7 +36,6 @@ font-family:"Manrope",sans-serif;
 button,input{font:inherit}
 
 a{color:inherit;text-decoration:none}
-
 [hidden]{display:none!important}
 
 .brand{
@@ -982,7 +981,7 @@ const patterns=[
 {
   key:"windDown",
   title:"Difficulty switching off at bedtime",
-  clinicalLabel:"Your sleep challenge: Racing mind at bedtime",
+  clinicalLabel:"Your sleep problem: Racing mind at bedtime",
   summary:"Your answers point to a busy or alert mind and/or a longer time settling into sleep. A calmer, repeatable wind-down routine may be a useful place to start.",
   support:"Your 21-night roadmap focuses on rebuilding healthy sleep cues and creating a sustainable wind-down ritual that signals your nervous system it's time to rest.",
   roadmap:["Night 1–3: Create a wind-down ritual that calms your nervous system before bed","Night 4–7: Stop using your bed for anything except sleep—no work, screens, or worrying in bed","Night 8–11: Learn simple breathing and body relaxation techniques you can do in bed","Night 12–14: Catch racing thoughts earlier in the evening so they don't follow you to bed","Night 15–18: Build confidence by seeing progress—more nights fall asleep within 30 minutes","Night 19–21: Sleep deeper and wake fewer times—your body learns it's safe to rest"]
@@ -990,7 +989,7 @@ const patterns=[
 {
   key:"stayAsleep",
   title:"Waking during the night or too early",
-  clinicalLabel:"Your sleep challenge: Waking up during the night",
+  clinicalLabel:"Your sleep problem: Waking up during the night",
   summary:"Your answers point to interrupted sleep or waking earlier than you would like. Looking at your nighttime routine and the habits around wake-ups may help clarify what supports more settled nights.",
   support:"Your 21-night roadmap teaches you how to respond to nighttime awakenings without anxiety, rebuild sleep continuity, and strengthen the factors that support sustained sleep.",
   roadmap:["Night 1–3: Track what happens before you wake up—notice patterns that trigger wakefulness","Night 4–7: Stop lying awake stressing—learn when to get up vs. stay in bed","Night 8–11: Handle nighttime waking calmly—no clock-watching or anxiety spirals","Night 12–14: Fall back asleep faster with techniques that work from your pillow","Night 15–18: Sleep stretches get longer—fewer middle-of-the-night wakes","Night 19–21: Sleep through most nights and feel genuinely rested when you wake"]
@@ -998,7 +997,7 @@ const patterns=[
 {
   key:"stress",
   title:"Stress or a busy mind at bedtime",
-  clinicalLabel:"Your sleep challenge: Can't stop thinking at night",
+  clinicalLabel:"Your sleep problem: Can't stop thinking at night",
   summary:"Your answers suggest that worry, planning, or restless nights may be part of your sleep experience. Simple tools for responding to bedtime thoughts can be a helpful starting point.",
   support:"Your 21-night roadmap teaches you to notice racing thoughts without getting caught in them—so you can let them pass and fall asleep.",
   roadmap:["Night 1–3: Name the thoughts taking over—just labeling them makes them lose power","Night 4–7: Stop fighting your thoughts—paradoxically, accepting them helps them fade","Night 8–11: Redirect your mind when it wanders—simple tricks that actually work","Night 12–14: Sleep deeper even when stress is high—your body learns to relax despite worries","Night 15–18: Wake up less from anxious dreams—sleep becomes more stable","Night 19–21: Fall asleep confidently knowing you have tools to handle racing thoughts"]
@@ -1006,7 +1005,7 @@ const patterns=[
 {
   key:"restorative",
   title:"Sleep quality and daytime energy",
-  clinicalLabel:"Your sleep challenge: Waking up tired & foggy",
+  clinicalLabel:"Your sleep problem: Waking up tired",
   summary:"Your answers highlight waking without feeling rested or noticing an effect during the day. Sleep can be affected by many things, so this snapshot is a starting point for reflection rather than an explanation of the cause.",
   support:"Your 21-night roadmap builds better sleep quality and daytime recovery through lifestyle alignment, sleep-stage optimization, and sustainable habits.",
   roadmap:["Night 1–3: Get the basics right—consistent bedtime and wake time anchor deeper sleep","Night 4–7: Optimize your daytime habits that actually affect sleep quality","Night 8–11: Learn what helps you wake up feeling refreshed instead of groggy","Night 12–14: Sleep through more of the night—fewer micro-arousals mean better rest","Night 15–18: Notice real changes—more energy during the day, less afternoon fog","Night 19–21: Feel genuinely rested when you wake—and carry that energy through your day"]
@@ -1154,7 +1153,7 @@ currentLabel.textContent="Your Insomnia Severity Score";
 currentLabel.style.margin="0 0 12px";
 currentLabel.style.fontSize="14px";
 currentLabel.style.color="#66746b";
-currentLabel.style.fontWeight="500";
+currentLabel.style.fontWeight="700";
 
 const currentValue=document.createElement("div");
 currentValue.style.background="linear-gradient(90deg,#63b7a0 0%,#a7ca75 37%,#e2cb64 68%,#e4774f 100%)";
@@ -1191,7 +1190,7 @@ currentMarker.style.transform="translateX(-50%)";
 currentValue.append(currentNum,currentSeverity,currentMarker);
 
 const targetLabel=document.createElement("p");
-targetLabel.textContent="Your MindVeda target score";
+targetLabel.textContent="Your MindVeda Target Score";
 targetLabel.style.margin="20px 0 12px";
 targetLabel.style.fontSize="14px";
 targetLabel.style.color="#66746b";
@@ -1245,13 +1244,6 @@ diagnosisLabel.style.fontSize="20px";
 diagnosisLabel.style.fontWeight="700";
 diagnosisLabel.style.marginTop="0";
 
-const problemTitle=document.createElement("h2");
-problemTitle.textContent="Your problem";
-problemTitle.style.marginBottom="8px";
-problemTitle.style.fontSize="22px";
-problemTitle.style.fontWeight="600";
-problemTitle.style.marginTop="24px";
-
 let problemDescription="";
 const mindProblem=answers[0];
 const mindActivityLevel=parseInt(answers[1]);
@@ -1273,19 +1265,21 @@ problemText.textContent=problemDescription;
 problemText.style.marginBottom="16px";
 problemText.style.fontSize="15px";
 problemText.style.lineHeight="1.6";
+problemText.style.fontWeight="600";
 
 const solutionTitle=document.createElement("h2");
-solutionTitle.textContent="Your 21-night roadmap";
+solutionTitle.textContent="Your Solution";
 solutionTitle.style.marginBottom="12px";
 solutionTitle.style.fontSize="22px";
 solutionTitle.style.fontWeight="600";
-solutionTitle.style.marginTop="0";
+solutionTitle.style.marginTop="24px";
 
 const solutionText=document.createElement("p");
 solutionText.textContent=pattern.support;
 solutionText.style.marginBottom="20px";
 solutionText.style.fontSize="15px";
 solutionText.style.lineHeight="1.6";
+solutionText.style.fontWeight="600";
 
 const roadmapList=document.createElement("ol");
 roadmapList.style.margin="0";
@@ -1301,7 +1295,7 @@ pattern.roadmap.forEach(step=>{
   roadmapList.appendChild(listItem);
 });
 
-problemAndSolution.append(diagnosisLabel,problemTitle,problemText,solutionTitle,solutionText,roadmapList);
+problemAndSolution.append(diagnosisLabel,problemText,solutionTitle,solutionText,roadmapList);
 
 const offer=document.createElement("section");
 offer.style.marginBottom="32px";
@@ -1539,7 +1533,6 @@ if(progress<1){
 window.requestAnimationFrame(animateProgress);
 return
 }
-
 planAnimationComplete=true;
 processingStatus.textContent=sheetSaveStatus==="pending"?"Finishing your result…":"Your sleep snapshot is ready.";
 finishPlanIfReady()
@@ -1550,7 +1543,6 @@ contactForm.addEventListener("submit",event=>{
 event.preventDefault();
 beginPlanGeneration()
 });
-
 window.addEventListener("message",event=>{
 if(event.source!==sheetResponseFrame.contentWindow)return;
 const message=event.data;
@@ -1565,11 +1557,9 @@ submissionNotice=""
 sheetSaveStatus="failed";
 submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready."
 }
-
 processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
 finishPlanIfReady()
 });
-
 </script>
 </body>
 </html>
