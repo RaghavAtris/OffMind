@@ -1685,12 +1685,72 @@ margin:0 auto
 background:#fff;
 border:1px solid rgba(18,64,47,.09);
 border-radius:22px;
-padding:32px 30px 31px;
-min-height:278px;
+padding:0;
 box-shadow:0 18px 50px rgba(18,64,47,.07);
 transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
 position:relative;
 overflow:hidden
+}
+
+.step-image{
+position:relative;
+height:260px;
+overflow:hidden;
+background:#E9F1E0
+}
+
+.step-image img{
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.step-image--quiz{
+background:#e5e5e5
+}
+
+.step-image--quiz img{
+object-fit:contain
+}
+
+.quiz-preview{
+position:absolute;
+top:13%;
+left:36%;
+display:flex;
+width:28%;
+height:64%;
+flex-direction:column;
+justify-content:center;
+gap:7px;
+padding:8px;
+border:1px solid rgba(18,64,47,.12);
+border-radius:8px;
+background:#F8FAF5;
+color:var(--ink);
+box-shadow:0 3px 12px rgba(18,64,47,.12)
+}
+
+.quiz-preview strong{
+font-size:clamp(7px,1vw,11px);
+line-height:1.2
+}
+
+.quiz-preview span{
+font-size:clamp(6px,.8vw,9px);
+line-height:1.25
+}
+
+.quiz-preview i{
+display:block;
+height:9px;
+border:1px solid rgba(18,64,47,.16);
+border-radius:4px;
+background:#fff
+}
+
+.step-content{
+padding:24px 26px
 }
 
 .step-card::after{
@@ -1712,17 +1772,17 @@ border-color:rgba(111,174,60,.35)
 }
 
 .step-num{
-width:64px;
-height:64px;
-border-radius:19px;
+width:48px;
+height:48px;
+border-radius:15px;
 display:flex;
 align-items:center;
 justify-content:center;
-margin-bottom:34px;
+margin-bottom:20px;
 background:#E6F0DD;
 border:1px solid rgba(111,174,60,.30);
 color:#3F7F2E;
-font-size:30px;
+font-size:23px;
 font-weight:600;
 line-height:1;
 letter-spacing:-.04em
@@ -2589,16 +2649,22 @@ gap:14px
 
 .step-card{
 min-height:0;
-padding:26px 24px 25px;
 border-radius:20px
 }
 
 .step-num{
-width:58px;
-height:58px;
-border-radius:17px;
-font-size:27px;
-margin-bottom:28px
+width:46px;
+height:46px;
+font-size:22px;
+margin-bottom:18px
+}
+
+.step-image{
+height:230px
+}
+
+.step-content{
+padding:24px
 }
 
 .step-card h3{
@@ -2832,16 +2898,18 @@ stroke-width:4
 }
 
 .step-card{
-padding:26px 22px 28px
+padding:0
 }
 
 .step-num{
-width:54px;
-height:54px;
-font-size:25px;
-border-radius:17px;
-margin-bottom:25px
+width:44px;
+height:44px;
+font-size:21px;
+margin-bottom:17px
 }
+
+.step-image{height:230px}
+.step-content{padding:22px}
 
 .how-strip{
 padding:27px 21px
@@ -3234,57 +3302,44 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 </section>
 
-<section class="mindveda-section" id="mindveda">
+<section class="mindveda-section" id="how">
 <div class="wrap">
 
 <div class="mindveda-heading reveal">
-<h2>What is MindVeda?</h2>
-<p>Each morning, learn one practical technique. Each night, put it into practice. Over 21 nights, MindVeda turns proven sleep principles into a simple routine you can follow, delivered directly through WhatsApp.</p>
+<h2>How MindVeda works</h2>
+<p>Take a short quiz, get a sleep plan tailored to you, and receive weekly guidance from a real human coach.</p>
 </div>
 
-<div class="mindveda-timeline reveal">
-
-<div class="mindveda-node">
-<div class="mindveda-node-top"><span class="mindveda-node-dot"></span><span>5 Mins</span></div>
-<div class="mindveda-node-time">Morning</div>
-<div class="mindveda-node-title">Learn · one short lesson to start the day.</div>
-</div>
-
-<div class="mindveda-connector" aria-hidden="true"></div>
-
-<div class="mindveda-node">
-<div class="mindveda-node-top"><span class="mindveda-node-dot"></span><span>10 Mins</span></div>
-<div class="mindveda-node-time">Night</div>
-<div class="mindveda-node-title">Practice · one simple action before bed.</div>
-</div>
+<div class="steps">
+<div class="step-card reveal">
+<div class="step-image step-image--quiz">
+<img alt="MindVeda sleep quiz interface" decoding="async" loading="lazy" src="Quiz.png"/>
 
 </div>
-
-<div class="mindveda-before-after reveal">
-<div class="before-after-card before-card">
-<div class="before-after-image">
-<img src="5.webp" alt="Before: exhausted after a demanding day" loading="lazy"/>
-<span class="before-after-label">BEFORE</span>
-</div>
-<div class="before-after-copy">
-<h3>Your Body is Exhausted, Your Mind is Racing</h3>
-<p>Your workday ended hours ago, but your mind is still at the office. You're replaying conversations, worrying about tomorrow's deadlines, and struggling to switch off even at 1 AM.
-</p>
-</div>
-</div>
-<div class="before-after-arrow" aria-hidden="true">→</div>
-<div class="before-after-card after-card">
-<div class="before-after-image">
-<img src="4.webp" alt="After: resting peacefully in bed" loading="lazy"/>
-<span class="before-after-label">AFTER</span>
-</div>
-<div class="before-after-copy">
-<h3>Wake Up Actually Rested, Not Still Exhausted</h3>
-<p>Build a calmer bedtime routine with practical techniques and guided exercises delivered through WhatsApp. Learn to manage racing thoughts, unwind after work, and make space for rest.
-</p>
+<div class="step-content">
+<div class="step-num">1</div>
+<h3>Take FREE Sleep Quiz</h3>
+<p>Answer 7 detailed questions about your sleep and bedtime routine.</p>
 </div>
 </div>
 
+<div class="step-card reveal">
+<div class="step-image"><img alt="A woman viewing MindVeda lessons and sleep practices on her device" decoding="async" loading="lazy" src="Personalized Plan.png"/></div>
+<div class="step-content">
+<div class="step-num">2</div>
+<h3>Get Your Personalized Plan</h3>
+<p>Get a short morning lesson and bedtime practice on WhatsApp. About 15 minutes a day.</p>
+</div>
+</div>
+
+<div class="step-card reveal">
+<div class="step-image"><img alt="Illustrative portrait representing a MindVeda sleep coach" decoding="async" loading="lazy" src="Coach.webp"/></div>
+<div class="step-content">
+<div class="step-num">3</div>
+<h3>Get Weekly Sleep Coach Guidance</h3>
+<p>Send your questions to MindVeda for Sunday Q&amp;A and get a personal voice reply from a MindVeda sleep coach.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -3416,33 +3471,11 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </div>
 </section>
 
-<section class="how" id="how">
+<section class="how" id="how-tools">
 <div class="wrap">
 
 <div class="section-head reveal">
-<h2>How MindVeda works</h2>
-</div>
-
-<div class="steps">
-
-<div class="step-card reveal">
-<div class="step-num">1</div>
-<h3>Take FREE Sleep Quiz</h3>
-<p>Answer 7 detailed questions about your sleep and bedtime routine.</p>
-</div>
-
-<div class="step-card reveal">
-<div class="step-num">2</div>
-<h3>Get Your Personalized Plan</h3>
-<p>Get a short morning lesson and bedtime practice on WhatsApp. About 15 minutes a day.</p>
-</div>
-
-<div class="step-card reveal">
-<div class="step-num">3</div>
-<h3>Sleep Well Again</h3>
-<p>Use practical tools to manage racing thoughts and create a bedtime routine that works for you.</p>
-</div>
-
+<h2>Science Behind MindVeda</h2>
 </div>
 
 <div class="how-strip reveal">
@@ -3759,12 +3792,14 @@ document.addEventListener("click",event=>{
 if(mobileMenu?.classList.contains("open")&&!mobileMenu.contains(event.target)&&!menuBtn?.contains(event.target)){
 setMobileMenu(false)
 }
+
 });
 document.addEventListener("keydown",event=>{
 if(event.key==="Escape"&&mobileMenu?.classList.contains("open")){
 setMobileMenu(false);
 menuBtn?.focus()
 }
+
 });
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=1024)setMobileMenu(false)
