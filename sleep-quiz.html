@@ -75,7 +75,7 @@ background:var(--forest);
 color:#f8f7ef
 }
 
-.welcome-header,.welcome-main,.welcome-review,.welcome-footer{
+.welcome-header,.welcome-main,.welcome-review{
 position:relative;
 z-index:1;
 width:min(100%,860px)
@@ -121,7 +121,7 @@ line-height:1.6
 }
 
 .welcome-review{
-margin:0 auto 48px;
+margin:0 auto;
 padding:34px 30px;
 border-radius:14px;
 background:rgba(255,255,255,.09);
@@ -180,27 +180,6 @@ box-shadow:0 16px 38px rgba(0,0,0,.27)
 outline:3px solid #f6a66f;
 outline-offset:3px
 }
-
-.welcome-footer{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:18px;
-padding-top:18px;
-color:rgba(248,247,239,.6);
-font-size:12px
-}
-
-.welcome-disclaimer{
-width:min(100%,700px);
-margin:12px auto 0;
-color:rgba(248,247,239,.5);
-font-size:12px;
-line-height:1.65;
-text-align:center
-}
-
-.welcome-footer a:hover{text-decoration:underline}
 
 .quiz-page{
 padding:24px 18px 40px;
@@ -809,10 +788,10 @@ overflow:hidden!important
 .welcome{padding:22px 18px 18px}
 .brand{gap:6px;font-size:30px}
 .brand-mark,.brand-mark svg{width:40px;height:40px}
-.welcome-main{padding:76px 0 24px}
+.welcome-main{padding:76px 0 36px}
 .welcome h1{font-size:clamp(35px,9.5vw,42px);line-height:1.08}
-.subheadline{margin:12px 0 16px;font-size:15px;line-height:1.4}
-.welcome-review{width:min(100%,340px);margin-bottom:32px;padding:24px 18px}
+.subheadline{margin:12px 0 32px;font-size:15px;line-height:1.4}
+.welcome-review{width:min(100%,340px);padding:24px 18px}
 .review-stars{font-size:25px}
 .primary-cta{width:min(100%,250px);min-height:64px;margin-top:0}
 .quiz-page{padding:20px 18px 32px}
@@ -854,12 +833,6 @@ overflow:hidden!important
 <p class="review-author">— Neha Sharma, MindVeda customer</p>
 </article>
 
-<footer class="welcome-footer">
-<a href="privacy-policy.html">Privacy Policy</a>
-<a href="refund-policy.html">Refund Policy</a>
-<a href="contact.html">Contact</a>
-<p class="welcome-disclaimer">This quiz is educational and cannot identify a medical cause. If sleep problems are severe, persistent, or causing significant distress, speak with a qualified healthcare professional.</p>
-</footer>
 </section>
 
 <section class="quiz-page" id="quizScreen" hidden>
@@ -1502,6 +1475,7 @@ contactForm.addEventListener("submit",event=>{
 event.preventDefault();
 beginPlanGeneration()
 });
+
 window.addEventListener("message",event=>{
 if(event.source!==sheetResponseFrame.contentWindow)return;
 const message=event.data;
@@ -1516,6 +1490,7 @@ submissionNotice=""
 sheetSaveStatus="failed";
 submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready."
 }
+
 processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
 finishPlanIfReady()
 });
