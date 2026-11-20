@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=0.9"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Free Sleep Quiz | MindVeda</title>
 <meta name="description" content="Answer seven quick questions for a personal sleep diagnosis and find out how MindVeda may help."/>
 <meta name="theme-color" content="#10382b"/>
@@ -71,9 +71,7 @@ flex-direction:column;
 align-items:center;
 overflow:hidden;
 padding:28px 24px 22px;
-background:
-radial-gradient(ellipse at 50% 30%,rgba(55,114,77,.36),transparent 42%),
-linear-gradient(145deg,#10291f 0%,#10382b 52%,#0b2a22 100%);
+background:var(--forest);
 color:#f8f7ef
 }
 
@@ -809,11 +807,14 @@ overflow:hidden!important
 
 @media(max-width:600px){
 .welcome{padding:22px 18px 18px}
-.welcome-main{padding:108px 0 82px}
-.welcome h1{font-size:clamp(39px,12vw,58px)}
-.welcome-review{margin-bottom:42px;padding:30px 20px}
-.review-stars{font-size:27px}
-.primary-cta{width:min(100%,340px);min-height:61px}
+.brand{gap:6px;font-size:30px}
+.brand-mark,.brand-mark svg{width:40px;height:40px}
+.welcome-main{padding:76px 0 24px}
+.welcome h1{font-size:clamp(35px,9.5vw,42px);line-height:1.08}
+.subheadline{margin:12px 0 16px;font-size:15px;line-height:1.4}
+.welcome-review{width:min(100%,340px);margin-bottom:32px;padding:24px 18px}
+.review-stars{font-size:25px}
+.primary-cta{width:min(100%,250px);min-height:64px;margin-top:0}
 .quiz-page{padding:20px 18px 32px}
 .quiz-header{margin-bottom:20px}
 .quiz-card{padding:0}
@@ -1515,7 +1516,6 @@ submissionNotice=""
 sheetSaveStatus="failed";
 submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready."
 }
-
 processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
 finishPlanIfReady()
 });
