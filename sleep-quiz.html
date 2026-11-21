@@ -1191,14 +1191,10 @@ const impactScore=getImpactScore();
 const targetScore=Math.min(100, Math.max(5,Math.floor(impactScore/3)));
 const parts=[];
 
-const title=document.createElement("h1");
-title.textContent="Your sleep diagnosis";
-title.style.marginBottom="8px";
-title.style.fontSize="28px";
-
 const impactCard=document.createElement("section");
 impactCard.className="impact-card";
 impactCard.style.marginBottom="32px";
+impactCard.style.marginTop="0";
 
 const currentLabel=document.createElement("p");
 currentLabel.textContent="Your Insomnia Severity Score";
@@ -1411,7 +1407,7 @@ guarantee.innerHTML="<strong>14-day money-back guarantee:</strong> Cancel within
 
 pricing.append(ctaPill,paymentSection,guarantee);
 
-parts.push(title,impactCard,problemAndSolution,offerTitle,pricing);
+parts.push(impactCard,problemAndSolution,offerTitle,pricing);
 
 questionPanel.hidden=true;
 contactPanel.hidden=true;
@@ -1541,7 +1537,6 @@ setFormStatus("Enter a valid 10-digit Indian mobile number, with or without +91.
 phoneInput.focus();
 return
 }
-
 formStatus.hidden=true;
 submitButton.disabled=true;
 contactPanel.hidden=true;
