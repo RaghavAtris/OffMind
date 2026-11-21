@@ -839,7 +839,7 @@ overflow:hidden!important
 
 <article aria-label="MindVeda customer review" class="welcome-review">
 <p aria-hidden="true" class="review-stars">★★★★★</p>
-<p class="review-quote">“I'm three weeks into the program now and my sleep is much more consistent. More importantly, I'm not panicking about bedtime anymore.”</p>
+<p class="review-quote">“I'm two weeks into the program now and my sleep is much more consistent. More importantly, I'm not panicking about bedtime anymore.”</p>
 <p class="review-author">— Neha Sharma, MindVeda customer</p>
 </article>
 
@@ -872,7 +872,7 @@ overflow:hidden!important
 <h1 id="contactTitle">Enter your WhatsApp number</h1>
 
 <form id="contactForm" novalidate>
-<label class="field-label" for="phoneNumber">Enter your WhatsApp number to unlock your sleep diagnosis</label>
+<label class="field-label" for="phoneNumber">Unlock your sleep diagnosis</label>
 <input autocomplete="tel" class="phone-input" id="phoneNumber" inputmode="tel" maxlength="18" name="phoneNumber" placeholder="e.g. 98765 43210" type="tel" required/>
 
 <p aria-live="polite" class="form-status" id="formStatus" hidden></p>
@@ -993,34 +993,30 @@ const patterns=[
 {
   key:"windDown",
   title:"Difficulty switching off at bedtime",
-  clinicalLabel:"Your sleep problem: Racing mind at bedtime",
+  clinicalLabel:"Your Sleep Problem: Racing mind at bedtime",
   summary:"Your answers point to a busy or alert mind and/or a longer time settling into sleep. A calmer, repeatable wind-down routine may be a useful place to start.",
-  support:"Your 21-night roadmap focuses on rebuilding healthy sleep cues and creating a sustainable wind-down ritual that signals your nervous system it's time to rest.",
-  roadmap:["Night 1–3: Create a wind-down ritual that calms your nervous system before bed","Night 4–7: Stop using your bed for anything except sleep—no work, screens, or worrying in bed","Night 8–11: Learn simple breathing and body relaxation techniques you can do in bed","Night 12–14: Catch racing thoughts earlier in the evening so they don't follow you to bed","Night 15–18: Build confidence by seeing progress—more nights fall asleep within 30 minutes","Night 19–21: Sleep deeper and wake fewer times—your body learns it's safe to rest"]
+  support:"Your 21-night roadmap focuses on rebuilding healthy sleep cues and creating a sustainable wind-down ritual that signals your nervous system it is time to rest."
 },
 {
   key:"stayAsleep",
   title:"Waking during the night or too early",
-  clinicalLabel:"Your sleep problem: Waking up during the night",
+  clinicalLabel:"Your Sleep Problem: Waking up during the night",
   summary:"Your answers point to interrupted sleep or waking earlier than you would like. Looking at your nighttime routine and the habits around wake-ups may help clarify what supports more settled nights.",
-  support:"Your 21-night roadmap teaches you how to respond to nighttime awakenings without anxiety, rebuild sleep continuity, and strengthen the factors that support sustained sleep.",
-  roadmap:["Night 1–3: Track what happens before you wake up—notice patterns that trigger wakefulness","Night 4–7: Stop lying awake stressing—learn when to get up vs. stay in bed","Night 8–11: Handle nighttime waking calmly—no clock-watching or anxiety spirals","Night 12–14: Fall back asleep faster with techniques that work from your pillow","Night 15–18: Sleep stretches get longer—fewer middle-of-the-night wakes","Night 19–21: Sleep through most nights and feel genuinely rested when you wake"]
+  support:"Your 21-night roadmap teaches you how to respond to nighttime awakenings without anxiety, rebuild sleep continuity, and strengthen the factors that support sustained sleep."
 },
 {
   key:"stress",
   title:"Stress or a busy mind at bedtime",
-  clinicalLabel:"Your sleep problem: Can't stop thinking at night",
+  clinicalLabel:"Your Sleep Problem: Can't stop thinking at night",
   summary:"Your answers suggest that worry, planning, or restless nights may be part of your sleep experience. Simple tools for responding to bedtime thoughts can be a helpful starting point.",
-  support:"Your 21-night roadmap teaches you to notice racing thoughts without getting caught in them—so you can let them pass and fall asleep.",
-  roadmap:["Night 1–3: Name the thoughts taking over—just labeling them makes them lose power","Night 4–7: Stop fighting your thoughts—paradoxically, accepting them helps them fade","Night 8–11: Redirect your mind when it wanders—simple tricks that actually work","Night 12–14: Sleep deeper even when stress is high—your body learns to relax despite worries","Night 15–18: Wake up less from anxious dreams—sleep becomes more stable","Night 19–21: Fall asleep confidently knowing you have tools to handle racing thoughts"]
+  support:"Your 21-night roadmap teaches you to notice racing thoughts without getting caught in them—so you can let them pass and fall asleep."
 },
 {
   key:"restorative",
   title:"Sleep quality and daytime energy",
-  clinicalLabel:"Your sleep problem: Waking up tired",
+  clinicalLabel:"Your Sleep Problem: Waking up tired",
   summary:"Your answers highlight waking without feeling rested or noticing an effect during the day. Sleep can be affected by many things, so this snapshot is a starting point for reflection rather than an explanation of the cause.",
-  support:"Your 21-night roadmap builds better sleep quality and daytime recovery through lifestyle alignment, sleep-stage optimization, and sustainable habits.",
-  roadmap:["Night 1–3: Get the basics right—consistent bedtime and wake time anchor deeper sleep","Night 4–7: Optimize your daytime habits that actually affect sleep quality","Night 8–11: Learn what helps you wake up feeling refreshed instead of groggy","Night 12–14: Sleep through more of the night—fewer micro-arousals mean better rest","Night 15–18: Notice real changes—more energy during the day, less afternoon fog","Night 19–21: Feel genuinely rested when you wake—and carry that energy through your day"]
+  support:"Your 21-night roadmap builds better sleep quality and daytime recovery through lifestyle alignment, sleep-stage optimization, and sustainable habits."
 }
 ];
 const welcomeScreen=document.getElementById("welcomeScreen");
@@ -1132,7 +1128,53 @@ const total=mindActivityLevel+
 settleTimePoints[answers[2]]+
 frequencyPoints[answers[3]]+
 durationPoints[answers[4]];
-return Math.round(total/13*100)
+return Math.min(100, Math.round(total/13*100))
+};
+
+const getPersonalizedRoadmap=()=>{
+const mindProblem=answers[0];
+const sleeplessAction=answers[5];
+const nextDayResponse=answers[6];
+
+let w1,w2,w3;
+
+if(mindProblem==="work-thoughts"){
+w1="Nights 1–7: MindVeda does a brain dump. Write down unfinished work and tomorrow's first task before bed. Once it's written, your brain stops trying to solve it.";
+}else if(mindProblem==="replay-past"){
+w1="Nights 1–7: MindVeda writes the ending. Write what happened, then write one good ending. Your brain stops replaying when the loop is closed.";
+}else if(mindProblem==="random-thoughts"){
+w1="Nights 1–7: MindVeda does thought parking. Everything that pops up goes into a note. When thoughts have a spot to land, your mind stops jumping around.";
+}else if(mindProblem==="something-else"){
+w1="Nights 1–7: MindVeda uses one routine, every night. Same time, same ritual. Your body learns: this is the sleep signal.";
+}else{
+w1="Nights 1–7: MindVeda does tomorrow's plan. 10 minutes before bed, write your worries and what you'll do about them. Your brain stops spinning when it has a plan.";
+}
+
+if(sleeplessAction==="screen-time"){
+w2="Nights 8–14: MindVeda removes the phone. Screens keep your brain awake—quiet and darkness let it reset. After 20 minutes of wakefulness, get up.";
+}else if(sleeplessAction==="watch-clock"){
+w2="Nights 8–14: MindVeda hides the clock. Every time you check, you feel the pressure. When time is hidden, your brain stops counting lost sleep.";
+}else if(sleeplessAction==="stay-in-bed"){
+w2="Nights 8–14: MindVeda uses the get-up rule. Lying awake keeps your brain alert in bed—that's the problem. After 20 minutes, get up and do something quiet.";
+}else if(sleeplessAction==="get-up-quiet"){
+w2="Nights 8–14: MindVeda refines the quiet exit. Leave bed when you're awake. Only come back when sleepiness is there—not based on time.";
+}else{
+w2="Nights 8–14: MindVeda does the quiet reset. After 20 minutes awake, get up and do something quiet and dark. Let your brain actually calm down instead of staying tense.";
+}
+
+if(nextDayResponse==="nap"){
+w3="Nights 15–21: MindVeda cuts the naps. Naps feel good but they kill tonight's sleep. What matters now is building sleep drive for bedtime.";
+}else if(nextDayResponse==="early-bed"){
+w3="Nights 15–21: MindVeda keeps the same bedtime. Going to bed early after a bad night makes it worse. Same bedtime every night, even when tired.";
+}else if(nextDayResponse==="sleep-in"){
+w3="Nights 15–21: MindVeda protects the wake time. Sleeping in feels like recovery but it resets your rhythm. Same wake time, every day.";
+}else if(nextDayResponse==="caffeine"){
+w3="Nights 15–21: MindVeda skips the caffeine trap. It helps today but wrecks tonight's sleep. Keep the same wake time—that's what builds real sleep drive.";
+}else{
+w3="Nights 15–21: MindVeda locks in the rhythm. Same bedtime, same wake time, every day. Your body learns: sleep is coming at this time.";
+}
+
+return [w1,w2,w3];
 };
 
 
@@ -1146,7 +1188,7 @@ return "Very mild";
 const renderResults=(saved,submissionNotice="")=>{
 const pattern=getPattern();
 const impactScore=getImpactScore();
-const targetScore=Math.max(5,Math.floor(impactScore/3));
+const targetScore=Math.min(100, Math.max(5,Math.floor(impactScore/3)));
 const parts=[];
 
 const title=document.createElement("h1");
@@ -1278,34 +1320,28 @@ problemText.style.lineHeight="1.6";
 problemText.style.fontWeight="600";
 
 const solutionTitle=document.createElement("h2");
-solutionTitle.textContent="Your Solution";
+solutionTitle.textContent="Your MindVeda Solution";
 solutionTitle.style.marginBottom="12px";
-solutionTitle.style.fontSize="22px";
+solutionTitle.style.fontSize="20px";
 solutionTitle.style.fontWeight="600";
 solutionTitle.style.marginTop="24px";
-
-const solutionText=document.createElement("p");
-solutionText.textContent=pattern.support;
-solutionText.style.marginBottom="20px";
-solutionText.style.fontSize="15px";
-solutionText.style.lineHeight="1.6";
-solutionText.style.fontWeight="600";
 
 const roadmapList=document.createElement("ol");
 roadmapList.style.margin="0";
 roadmapList.style.paddingLeft="20px";
-roadmapList.style.fontSize="14px";
-roadmapList.style.lineHeight="1.7";
+roadmapList.style.fontSize="15px";
+roadmapList.style.lineHeight="1.6";
 roadmapList.style.color="#172a20";
+roadmapList.style.fontWeight="500";
 
-pattern.roadmap.forEach(step=>{
+getPersonalizedRoadmap().forEach(step=>{
   const listItem=document.createElement("li");
   listItem.textContent=step;
   listItem.style.marginBottom="8px";
   roadmapList.appendChild(listItem);
 });
 
-problemAndSolution.append(diagnosisLabel,problemText,solutionTitle,solutionText,roadmapList);
+problemAndSolution.append(diagnosisLabel,problemText,solutionTitle,roadmapList);
 
 const offer=document.createElement("section");
 offer.style.marginBottom="32px";
@@ -1471,7 +1507,6 @@ if(!planAnimationComplete)return;
 processingPanel.hidden=true;
 renderResults(true,"")
 };
-
 const answerLabel=(questionIndex,value)=>{
 return questions[questionIndex].options.find(option=>option.value===value)?.label||"Not answered"
 };
