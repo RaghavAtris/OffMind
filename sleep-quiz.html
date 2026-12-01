@@ -1140,39 +1140,39 @@ const nextDayResponse=answers[6];
 let w1,w2,w3;
 
 if(mindProblem==="work-thoughts"){
-w1="Nights 1–7: MindVeda does a brain dump. Write down unfinished work and tomorrow's first task before bed. Once it's written, your brain stops trying to solve it.";
+w1="Nights 1–7: We start with the **2-Minute Brain Dump** before lights out so you stop bringing unfinished work to bed in your head and lying down stops turning into an overtime meeting.";
 }else if(mindProblem==="replay-past"){
-w1="Nights 1–7: MindVeda writes the ending. Write what happened, then write one good ending. Your brain stops replaying when the loop is closed.";
+w1="Nights 1–7: We use **Evening Loop Closure** before bed so you stop replaying today's conversations on repeat and your mind actually lets go when the lights turn off.";
 }else if(mindProblem==="random-thoughts"){
-w1="Nights 1–7: MindVeda does thought parking. Everything that pops up goes into a note. When thoughts have a spot to land, your mind stops jumping around.";
+w1="Nights 1–7: We start with **Thought Parking** before lights out so fifty random thoughts stop hitting you the second your head touches the pillow.";
 }else if(mindProblem==="something-else"){
-w1="Nights 1–7: MindVeda uses one routine, every night. Same time, same ritual. Your body learns: this is the sleep signal.";
+w1="Nights 1–7: We build your **2-Minute Off-Switch** before bed so your brain stops jumping straight from work mode into bed and finally knows the day is over.";
 }else{
-w1="Nights 1–7: MindVeda does tomorrow's plan. 10 minutes before bed, write your worries and what you'll do about them. Your brain stops spinning when it has a plan.";
+w1="Nights 1–7: We start with **Nightly Stress Offload** before lights out so you stop staring at the ceiling overthinking and your mind slows down the moment you get into bed.";
 }
 
 if(sleeplessAction==="screen-time"){
-w2="Nights 8–14: MindVeda removes the phone. Screens keep your brain awake—quiet and darkness let it reset. After 20 minutes of wakefulness, get up.";
+w2="Nights 8–14: We replace late-night phone scrolling with the **2 AM Night Rescue** so waking up in the middle of the night stops waking your brain up completely.";
 }else if(sleeplessAction==="watch-clock"){
-w2="Nights 8–14: MindVeda hides the clock. Every time you check, you feel the pressure. When time is hidden, your brain stops counting lost sleep.";
+w2="Nights 8–14: We pair the **No-Clock Rule** with **2 AM Night Rescue** so you stop doing sleep-math at 2 AM and waking up stops ruining the rest of your night.";
 }else if(sleeplessAction==="stay-in-bed"){
-w2="Nights 8–14: MindVeda uses the get-up rule. Lying awake keeps your brain alert in bed—that's the problem. After 20 minutes, get up and do something quiet.";
+w2="Nights 8–14: We use the **Exit-Bed Reset** so you stop lying wide awake for hours getting angry at yourself, and your brain reconnects your bed with sleep instead of tension.";
 }else if(sleeplessAction==="get-up-quiet"){
-w2="Nights 8–14: MindVeda refines the quiet exit. Leave bed when you're awake. Only come back when sleepiness is there—not based on time.";
+w2="Nights 8–14: We dial in your **Timed Exit-Bed Reset** so you fix the small mistakes that still keep you wired at night and sleepiness comes back in minutes instead of hours.";
 }else{
-w2="Nights 8–14: MindVeda does the quiet reset. After 20 minutes awake, get up and do something quiet and dark. Let your brain actually calm down instead of staying tense.";
+w2="Nights 8–14: We give you the **2 AM Night Rescue** protocol so whenever your eyes snap open at 2 AM, you know the exact steps to calm your brain down and go right back to sleep.";
 }
 
 if(nextDayResponse==="nap"){
-w3="Nights 15–21: MindVeda cuts the naps. Naps feel good but they kill tonight's sleep. What matters now is building sleep drive for bedtime.";
+w3="Nights 15–21: We use the **Sleep Drive Reset** to cut the afternoon naps that quietly ruin your night, so by Night 21 your body is genuinely ready to pass out at bedtime on its own.";
 }else if(nextDayResponse==="early-bed"){
-w3="Nights 15–21: MindVeda keeps the same bedtime. Going to bed early after a bad night makes it worse. Same bedtime every night, even when tired.";
+w3="Nights 15–21: We lock in your **Sleep Window Anchor** so you stop going to bed way too early after a bad night and your body knows the exact time to shut down.";
 }else if(nextDayResponse==="sleep-in"){
-w3="Nights 15–21: MindVeda protects the wake time. Sleeping in feels like recovery but it resets your rhythm. Same wake time, every day.";
+w3="Nights 15–21: We use the **Morning Rhythm Lock** to fix the weekend sleep-in cycle that wrecks Sunday nights, so falling asleep on time becomes your normal by Night 21.";
 }else if(nextDayResponse==="caffeine"){
-w3="Nights 15–21: MindVeda skips the caffeine trap. It helps today but wrecks tonight's sleep. Keep the same wake time—that's what builds real sleep drive.";
+w3="Nights 15–21: We run the **Energy & Caffeine Reset** to break the tired-and-wired cycle, so by Night 21 you sleep deeply at night and wake up with real energy.";
 }else{
-w3="Nights 15–21: MindVeda locks in the rhythm. Same bedtime, same wake time, every day. Your body learns: sleep is coming at this time.";
+w3="Nights 15–21: We lock in your **21-Night Rhythm** so your sleep schedule sticks long after the program ends and good sleep stops feeling like luck.";
 }
 
 return [w1,w2,w3];
@@ -1331,9 +1331,13 @@ roadmapList.style.lineHeight="1.6";
 roadmapList.style.color="#172a20";
 roadmapList.style.fontWeight="500";
 
+const styleSheet = document.createElement("style");
+styleSheet.textContent = "li strong { color: #10382b; font-weight: 700; }";
+document.head.appendChild(styleSheet);
+
 getPersonalizedRoadmap().forEach(step=>{
   const listItem=document.createElement("li");
-  listItem.textContent=step;
+  listItem.innerHTML=step.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   listItem.style.marginBottom="8px";
   roadmapList.appendChild(listItem);
 });
@@ -1595,6 +1599,7 @@ submissionNotice="Your number couldn't be saved, but your sleep snapshot is read
 processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
 finishPlanIfReady()
 });
+
 </script>
 </body>
 </html>
