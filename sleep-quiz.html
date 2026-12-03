@@ -534,6 +534,38 @@ font-weight:800;
 letter-spacing:-.04em
 }
 
+.result-cta{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:16px 24px;
+text-align:left
+}
+
+.offer-cta-prices{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:8px 12px;
+border-radius:100px;
+background:rgba(255,255,255,.16);
+line-height:1.2;
+white-space:nowrap
+}
+
+.offer-cta-prices s{
+font-size:13px;
+font-weight:600;
+opacity:.85
+}
+
+.offer-cta-prices .current-price{
+font-size:18px;
+font-weight:800;
+letter-spacing:-.03em
+}
+
 .offer-cta{
 display:flex;
 min-height:58px;
@@ -636,6 +668,15 @@ overflow:hidden!important
 .impact-card{padding:17px}
 .program-offer{padding:18px}
 .program-offer h2{font-size:21px}
+}
+
+@media(max-width:420px){
+.result-cta{
+justify-content:center;
+flex-wrap:wrap;
+gap:8px 12px;
+text-align:center
+}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1131,14 +1172,11 @@ pricing.style.borderRadius="12px";
 pricing.style.padding="0";
 
 const ctaPill=document.createElement("a");
+ctaPill.className="result-cta";
 ctaPill.href="https://superprofile.bio/vp/MindVeda";
 ctaPill.target="_blank";
 ctaPill.rel="noopener noreferrer";
-ctaPill.style.display="flex";
-ctaPill.style.alignItems="center";
-ctaPill.style.justifyContent="space-between";
 ctaPill.style.width="100%";
-ctaPill.style.padding="18px 28px";
 ctaPill.style.borderRadius="50px";
 ctaPill.style.border="none";
 ctaPill.style.background="#e4774f";
@@ -1148,10 +1186,9 @@ ctaPill.style.fontWeight="700";
 ctaPill.style.cursor="pointer";
 ctaPill.style.marginBottom="20px";
 ctaPill.style.textDecoration="none";
-ctaPill.style.textAlign="left";
 ctaPill.style.transition="transform 0.2s ease, box-shadow 0.2s ease";
 ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";
-ctaPill.innerHTML="<span>Get Started Tonight</span><span style=\"font-size: 20px; font-weight: 800;\">₹1,499</span>";
+ctaPill.innerHTML="<span>Get Started Tonight</span><span class=\"offer-cta-prices\"><s aria-label=\"Original price ₹1,999\">₹1,999</s><span class=\"current-price\" aria-label=\"Current price ₹1,499\">₹1,499</span></span>";
 ctaPill.onmouseover=()=>{ctaPill.style.transform="translateY(-2px)"; ctaPill.style.boxShadow="0 4px 12px rgba(228, 119, 79, 0.3)";};
 ctaPill.onmouseout=()=>{ctaPill.style.transform="translateY(0)"; ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";};
 
@@ -1190,6 +1227,7 @@ parts.unshift(sheetNotice);
 questionPanel.hidden=true;
 processingPanel.hidden=true;
 resultPanel.replaceChildren(...parts);
+stepCount.textContent="Your Results";
 resultPanel.hidden=false;
 
 setProgress(100);
@@ -1287,7 +1325,6 @@ window.scrollTo({top:0,behavior:"smooth"});
 if(SHEETS_WEB_APP_URL){
 submitToSheet();
 }
-
 const startedAt=window.performance.now();
 const animateProgress=now=>{
 const progress=Math.min((now-startedAt)/500,1);
@@ -1300,14 +1337,12 @@ if(progress<1){
 window.requestAnimationFrame(animateProgress);
 return
 }
-
 planAnimationComplete=true;
 processingStatus.textContent=sheetSaveStatus==="pending"?"Finishing your result…":"Your sleep snapshot is ready.";
 finishPlanIfReady()
 };
 window.requestAnimationFrame(animateProgress)
 };
-
 window.addEventListener("message",event=>{
 if(event.source!==sheetResponseFrame.contentWindow)return;
 const message=event.data;
