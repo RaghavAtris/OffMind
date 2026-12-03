@@ -945,50 +945,13 @@ durationPoints[answers[4]];
 return Math.min(100, Math.round(total/13*100))
 };
 
-const getPersonalizedRoadmap=()=>{
-const mindProblem=answers[0];
-const sleeplessAction=answers[5];
-const nextDayResponse=answers[6];
-
-let w1,w2,w3;
-
-if(mindProblem==="work-thoughts"){
-w1="Nights 1–7: We start with the **2-Minute Brain Dump** before lights out so you stop bringing unfinished work to bed in your head and lying down stops turning into an overtime meeting.";
-}else if(mindProblem==="replay-past"){
-w1="Nights 1–7: We use **Evening Loop Closure** before bed so you stop replaying today's conversations on repeat and your mind actually lets go when the lights turn off.";
-}else if(mindProblem==="random-thoughts"){
-w1="Nights 1–7: We start with **Thought Parking** before lights out so fifty random thoughts stop hitting you the second your head touches the pillow.";
-}else if(mindProblem==="something-else"){
-w1="Nights 1–7: We build your **2-Minute Off-Switch** before bed so your brain stops jumping straight from work mode into bed and finally knows the day is over.";
-}else{
-w1="Nights 1–7: We start with **Nightly Stress Offload** before lights out so you stop staring at the ceiling overthinking and your mind slows down the moment you get into bed.";
-}
-
-if(sleeplessAction==="screen-time"){
-w2="Nights 8–14: We replace late-night phone scrolling with the **2 AM Night Rescue** so waking up in the middle of the night stops waking your brain up completely.";
-}else if(sleeplessAction==="watch-clock"){
-w2="Nights 8–14: We pair the **No-Clock Rule** with **2 AM Night Rescue** so you stop doing sleep-math at 2 AM and waking up stops ruining the rest of your night.";
-}else if(sleeplessAction==="stay-in-bed"){
-w2="Nights 8–14: We use the **Exit-Bed Reset** so you stop lying wide awake for hours getting angry at yourself, and your brain reconnects your bed with sleep instead of tension.";
-}else if(sleeplessAction==="get-up-quiet"){
-w2="Nights 8–14: We dial in your **Timed Exit-Bed Reset** so you fix the small mistakes that still keep you wired at night and sleepiness comes back in minutes instead of hours.";
-}else{
-w2="Nights 8–14: We give you the **2 AM Night Rescue** protocol so whenever your eyes snap open at 2 AM, you know the exact steps to calm your brain down and go right back to sleep.";
-}
-
-if(nextDayResponse==="nap"){
-w3="Nights 15–21: We use the **Sleep Drive Reset** to cut the afternoon naps that quietly ruin your night, so by Night 21 your body is genuinely ready to pass out at bedtime on its own.";
-}else if(nextDayResponse==="early-bed"){
-w3="Nights 15–21: We lock in your **Sleep Window Anchor** so you stop going to bed way too early after a bad night and your body knows the exact time to shut down.";
-}else if(nextDayResponse==="sleep-in"){
-w3="Nights 15–21: We use the **Morning Rhythm Lock** to fix the weekend sleep-in cycle that wrecks Sunday nights, so falling asleep on time becomes your normal by Night 21.";
-}else if(nextDayResponse==="caffeine"){
-w3="Nights 15–21: We run the **Energy & Caffeine Reset** to break the tired-and-wired cycle, so by Night 21 you sleep deeply at night and wake up with real energy.";
-}else{
-w3="Nights 15–21: We lock in your **21-Night Rhythm** so your sleep schedule sticks long after the program ends and good sleep stops feeling like luck.";
-}
-
-return [w1,w2,w3];
+const getProgramHighlights=()=>{
+return [
+"**Daily Morning Audio:** Get a 60-second guided audio tailored to your sleep habits every morning at 9:00 AM.",
+"**Guided Bedtime Exercises:** Follow a five-minute guided exercise tailored to your sleep concern on WhatsApp at 9:00 PM.",
+"**24/7 Night Support:** Reply **AWAKE** on WhatsApp when you wake, and MindVeda will send your Night Rescue protocol.",
+"**Weekly Sunday Q&A with a Sleep Coach:** Ask your MindVeda sleep coach anything and get a personal voice reply each Sunday."
+];
 };
 
 
@@ -1000,7 +963,6 @@ return "Very mild";
 };
 
 const renderResults=()=>{
-const pattern=getPattern();
 const impactScore=getImpactScore();
 const targetScore=Math.min(100, Math.max(5,Math.floor(impactScore/3)));
 const parts=[];
@@ -1099,28 +1061,46 @@ problemAndSolution.className="result-panel";
 problemAndSolution.style.marginBottom="28px";
 
 const diagnosisLabel=document.createElement("h2");
-diagnosisLabel.textContent=pattern.clinicalLabel;
+diagnosisLabel.textContent="Your Sleep Problem";
 diagnosisLabel.style.color="#10382b";
 diagnosisLabel.style.marginBottom="16px";
 diagnosisLabel.style.fontSize="20px";
 diagnosisLabel.style.fontWeight="700";
 diagnosisLabel.style.marginTop="0";
 
-let problemDescription="";
+const problemInsights={
+"racing-mind":"Your mind stays alert at bedtime, making it harder to settle.",
+"work-thoughts":"Work thoughts keep your mind in problem-solving mode after hours.",
+"replay-past":"Replaying conversations keeps your attention on the day.",
+"random-thoughts":"Thoughts jumping around can keep you mentally switched on.",
+"something-else":"Something is keeping your mind active when you're trying to rest."
+};
 const mindProblem=answers[0];
-const mindActivityLevel=parseInt(answers[1]);
+const problemInsight=problemInsights[mindProblem]||problemInsights["something-else"];
 const settleTime=answers[2];
 const frequency=answers[3];
-
-if(mindProblem==="racing-mind"){problemDescription="Your mind keeps racing at bedtime, making it hard to fall asleep."}
-else if(mindProblem==="work-thoughts"){problemDescription="Work and study thoughts keep you awake when you try to sleep."}
-else if(mindProblem==="replay-past"){problemDescription="You replay past conversations and events when trying to fall asleep."}
-else if(mindProblem==="random-thoughts"){problemDescription="Random, uncontrollable thoughts prevent you from settling down."}
-else if(mindProblem==="something-else"){problemDescription="Your sleep is affected by other factors keeping your mind active."}
-
-if(settleTime==="30-60"||settleTime==="1-2-hours"||settleTime==="over-2-hours"){problemDescription+=" It typically takes you a long time to fall asleep after getting into bed."}
-
-if(frequency==="5-6-nights"||frequency==="almost-every"){problemDescription+=" This happens almost every night."}
+const sleeplessAction=answers[5];
+const takesLongToSettle=["30-60","1-2-hours","over-2-hours"].includes(settleTime);
+const happensMostNights=["5-6-nights","almost-every"].includes(frequency);
+const responseInsights={
+"stay-in-bed":"Trying to force sleep can add pressure.",
+"screen-time":"Screen time can keep your brain switched on.",
+"get-up-quiet":"A quiet break gives your mind space to reset.",
+"watch-clock":"Clock-checking can add pressure as the night goes on.",
+"something-else-2":"Your usual response may make it harder to settle."
+};
+const responseInsight=responseInsights[sleeplessAction]||responseInsights["something-else-2"];
+let impactInsight;
+if(takesLongToSettle&&happensMostNights){
+impactInsight="Long waits most nights can leave you tired and less focused tomorrow."
+}else if(takesLongToSettle){
+impactInsight="Long waits to fall asleep can leave you less refreshed the next day."
+}else if(happensMostNights){
+impactInsight="When this happens most nights, you may feel less rested during the day."
+}else{
+impactInsight="Even occasional unsettled nights can affect how rested you feel."
+}
+const problemDescription=`${problemInsight} ${responseInsight} ${impactInsight}`;
 
 const problemText=document.createElement("p");
 problemText.textContent=problemDescription;
@@ -1136,7 +1116,7 @@ solutionTitle.style.fontSize="20px";
 solutionTitle.style.fontWeight="600";
 solutionTitle.style.marginTop="24px";
 
-const roadmapList=document.createElement("ol");
+const roadmapList=document.createElement("ul");
 roadmapList.style.margin="0";
 roadmapList.style.paddingLeft="20px";
 roadmapList.style.fontSize="15px";
@@ -1148,7 +1128,7 @@ const styleSheet = document.createElement("style");
 styleSheet.textContent = "li strong { color: #10382b; font-weight: 700; }";
 document.head.appendChild(styleSheet);
 
-getPersonalizedRoadmap().forEach(step=>{
+getProgramHighlights().forEach(step=>{
   const listItem=document.createElement("li");
   listItem.innerHTML=step.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   listItem.style.marginBottom="8px";
