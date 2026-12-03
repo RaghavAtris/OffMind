@@ -1288,6 +1288,7 @@ sheetNotice.hidden=!message
 const answerLabel=(questionIndex,value)=>{
 return questions[questionIndex].options.find(option=>option.value===value)?.label||"Not answered"
 };
+
 const submitToSheet=()=>{
 pendingNonce=createNonce();
 const fields=sheetSubmitForm.elements;
@@ -1344,7 +1345,6 @@ finishPlanIfReady()
 window.requestAnimationFrame(animateProgress)
 };
 window.addEventListener("message",event=>{
-if(event.source!==sheetResponseFrame.contentWindow)return;
 const message=event.data;
 if(!pendingNonce||!message||message.type!=="mindveda-sheet-response"||message.nonce!==pendingNonce)return;
 clearTimeout(submitTimeout);
