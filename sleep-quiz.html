@@ -354,49 +354,6 @@ border-radius:100px
 
 .step-button.secondary:hover:not(:disabled){background:var(--leaf-pale)}
 
-.field-label{
-display:block;
-margin:0 0 9px;
-font-size:14px;
-font-weight:800
-}
-
-.phone-input{
-width:100%;
-min-height:58px;
-padding:0 16px;
-border:1.5px solid #cbd8c5;
-border-radius:13px;
-background:#fff;
-color:var(--ink);
-font-size:18px
-}
-
-.phone-input:focus{
-outline:3px solid rgba(130,185,97,.22);
-border-color:#82b961
-}
-
-.consent-row{
-display:flex;
-align-items:flex-start;
-gap:11px;
-margin-top:18px;
-color:#526257;
-font-size:12px;
-line-height:1.65
-}
-
-.consent-row input{
-width:18px;
-height:18px;
-flex:none;
-margin:1px 0 0;
-accent-color:#4b8538
-}
-
-.consent-row a{color:var(--forest);font-weight:800;text-decoration:underline}
-
 .form-status{
 margin-top:16px;
 padding:12px 14px;
@@ -749,24 +706,6 @@ text-decoration:underline
 
 .result-actions{display:flex;justify-content:flex-end;margin-top:23px}
 
-#contactForm{
-display:flex;
-flex-direction:column;
-margin-top:27px
-}
-
-#contactForm .step-actions{margin-top:27px}
-
-#contactForm .trust-copy{
-  margin-top:12px;
-  font-size:13px;
-  font-weight:500;
-  color:#66746b;
-  text-align:center;
-  line-height:1.5;
-  margin-bottom:0;
-}
-
 .back-home{
 color:#5d6e63;
 font-size:13px;
@@ -869,22 +808,6 @@ overflow:hidden!important
 </div>
 </section>
 
-<section aria-labelledby="contactTitle" class="quiz-card" id="contactPanel" hidden>
-<h1 id="contactTitle">Enter your WhatsApp number</h1>
-
-<form id="contactForm" novalidate>
-<label class="field-label" for="phoneNumber">Unlock your sleep diagnosis</label>
-<input autocomplete="tel" class="phone-input" id="phoneNumber" inputmode="tel" maxlength="18" name="phoneNumber" placeholder="e.g. 98765 43210" type="tel" required/>
-
-<p aria-live="polite" class="form-status" id="formStatus" hidden></p>
-<div class="step-actions">
-<button class="step-button secondary" id="contactBackButton" type="button">Back</button>
-<button class="step-button" id="submitButton" type="submit">Continue</button>
-</div>
-<p class="trust-copy">🔒 100% private. Zero spam or promotional calls.</p>
-</form>
-</section>
-
 <section aria-labelledby="processingTitle" class="quiz-card processing-panel" id="processingPanel" aria-live="polite" hidden>
 <h1 id="processingTitle">Created your personalised plan</h1>
 <p class="processing-copy" id="processingCopy">Reviewing your answers</p>
@@ -911,7 +834,7 @@ overflow:hidden!important
 <iframe aria-hidden="true" class="honeypot" name="sheetResponseFrame" id="sheetResponseFrame" tabindex="-1" title="Google Sheets submission response"></iframe>
 
 <script>
-const SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbxYrDDBEZZmg-gEm1-3HvkViJYJu6vgMyu-yj8lZz1BI1BGj_xJiFjGxQADUEbuJUm5HA/exec";
+const SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbyPAQcb9DOEhApmsUaKu-DyUDSeQcfTQWC4JoE3z21ZP_7JwGe-2N_55bveDCfX2Jbt8Q/exec";
 const CHECKOUT_URL="https://superprofile.bio/vp/MindVeda";
 const questions=[
 {
@@ -1031,11 +954,6 @@ const questionHelp=document.getElementById("questionHelp");
 const optionList=document.getElementById("optionList");
 const nextButton=document.getElementById("nextButton");
 const backButton=document.getElementById("backButton");
-const contactPanel=document.getElementById("contactPanel");
-const contactForm=document.getElementById("contactForm");
-const phoneInput=document.getElementById("phoneNumber");
-const submitButton=document.getElementById("submitButton");
-const formStatus=document.getElementById("formStatus");
 const processingPanel=document.getElementById("processingPanel");
 const planProgress=document.getElementById("planProgress");
 const planProgressValue=document.getElementById("planProgressValue");
@@ -1043,13 +961,15 @@ const processingStatus=document.getElementById("processingStatus");
 const resultPanel=document.getElementById("resultPanel");
 const sheetSubmitForm=document.getElementById("sheetSubmitForm");
 const sheetResponseFrame=document.getElementById("sheetResponseFrame");
+const sheetNotice=document.createElement("p");
+sheetNotice.className="form-status info";
+sheetNotice.hidden=true;
 let answers=Array(questions.length).fill(null);
 let questionIndex=0;
 let pendingNonce="";
 let submitTimeout=0;
 let planAnimationComplete=false;
 let sheetSaveStatus="idle";
-let submissionNotice="";
 
 const setProgress=percent=>{
 progressTrack.setAttribute("aria-valuenow",String(percent));
@@ -1061,10 +981,13 @@ const question=questions[questionIndex];
 stepCount.textContent=`Question ${questionIndex+1} of ${questions.length}`;
 questionTitle.textContent=question.title;
 questionTitle.focus();
-questionHelp.textContent=question.help||"Choose the answer that feels closest to your experience.";
+const help=question.help||"Choose the answer that feels closest to your experience.";
+questionHelp.textContent=questionIndex===questions.length-1
+?`${help} Continuing shares your answers with MindVeda in a private Google Sheet to prepare this snapshot. No phone number is collected.`
+:help;
 setProgress(Math.round((questionIndex+1)/questions.length*100));
 backButton.hidden=questionIndex===0;
-nextButton.textContent=questionIndex===questions.length-1?"Continue":"Next";
+nextButton.textContent=questionIndex===questions.length-1?"Share answers & see result":"Next";
 optionList.replaceChildren();
 const current=answers[questionIndex];
 question.options.forEach(option=>{
@@ -1081,12 +1004,6 @@ label.append(input,text);
 optionList.append(label)
 });
 nextButton.disabled=question.multiple?!(Array.isArray(current)&&current.length):!current
-};
-
-const setFormStatus=(message,type)=>{
-formStatus.textContent=message;
-formStatus.className=`form-status ${type}`;
-formStatus.hidden=false
 };
 
 const getPattern=()=>{
@@ -1186,7 +1103,7 @@ if(score>=25)return "Mild";
 return "Very mild";
 };
 
-const renderResults=(saved,submissionNotice="")=>{
+const renderResults=()=>{
 const pattern=getPattern();
 const impactScore=getImpactScore();
 const targetScore=Math.min(100, Math.max(5,Math.floor(impactScore/3)));
@@ -1413,9 +1330,9 @@ guarantee.innerHTML="<strong>14-day money-back guarantee:</strong> Cancel within
 pricing.append(ctaPill,paymentSection,guarantee);
 
 parts.push(impactCard,problemAndSolution,offerTitle,pricing);
+parts.unshift(sheetNotice);
 
 questionPanel.hidden=true;
-contactPanel.hidden=true;
 processingPanel.hidden=true;
 resultPanel.replaceChildren(...parts);
 resultPanel.hidden=false;
@@ -1424,24 +1341,10 @@ setProgress(100);
 window.scrollTo({top:0,behavior:"smooth"})
 };
 
-const showContact=()=>{
-questionPanel.hidden=true;
-contactPanel.hidden=false;
-processingPanel.hidden=true;
-resultPanel.hidden=true;
-stepCount.textContent="Your WhatsApp number";
-setProgress(100);
-formStatus.hidden=true;
-submitButton.hidden=false;
-phoneInput.focus();
-window.scrollTo({top:0,behavior:"smooth"})
-};
-
 document.getElementById("startQuiz").addEventListener("click",()=>{
 welcomeScreen.hidden=true;
 quizScreen.hidden=false;
 questionPanel.hidden=false;
-contactPanel.hidden=true;
 processingPanel.hidden=true;
 resultPanel.hidden=true;
 questionIndex=0;
@@ -1471,7 +1374,7 @@ if(questionIndex<questions.length-1){
 questionIndex+=1;
 renderQuestion()
 }else{
-showContact()
+beginPlanGeneration()
 }
 });
 
@@ -1480,20 +1383,6 @@ if(questionIndex===0)return;
 questionIndex-=1;
 renderQuestion()
 });
-
-document.getElementById("contactBackButton").addEventListener("click",()=>{
-contactPanel.hidden=true;
-questionPanel.hidden=false;
-processingPanel.hidden=true;
-questionIndex=questions.length-1;
-renderQuestion();
-window.scrollTo({top:0,behavior:"smooth"})
-});
-
-const normalizedPhone=()=>{
-const digits=phoneInput.value.replace(/\D/g,"");
-return digits.length===12&&digits.startsWith("91")?digits.slice(2):digits
-};
 
 const createNonce=()=>{
 if(window.crypto?.getRandomValues){
@@ -1506,17 +1395,22 @@ return `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`
 const finishPlanIfReady=()=>{
 if(!planAnimationComplete)return;
 processingPanel.hidden=true;
-renderResults(true,"")
+renderResults()
+};
+const setSubmissionNotice=(message,type="info")=>{
+sheetNotice.textContent=message;
+sheetNotice.className=`form-status ${type}`;
+sheetNotice.hidden=!message
 };
 const answerLabel=(questionIndex,value)=>{
 return questions[questionIndex].options.find(option=>option.value===value)?.label||"Not answered"
 };
-const submitToSheet=phone=>{
+const submitToSheet=()=>{
 pendingNonce=createNonce();
 const fields=sheetSubmitForm.elements;
 fields.namedItem("nonce").value=pendingNonce;
 fields.namedItem("submissionId").value=pendingNonce;
-fields.namedItem("phone").value=`+91${phone}`;
+fields.namedItem("phone").value="";
 fields.namedItem("answersJson").value=JSON.stringify(answers);
 fields.namedItem("resultPattern").value=getPattern().key;
 fields.namedItem("consent").value="yes";
@@ -1524,41 +1418,30 @@ sheetSubmitForm.action=SHEETS_WEB_APP_URL;
 clearTimeout(submitTimeout);
 submitTimeout=window.setTimeout(()=>{
 if(!pendingNonce)return;
-pendingNonce="";
-sheetSubmitForm.elements.namedItem("phone").value="";
-sheetSaveStatus="failed";
-submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready.";
+sheetSaveStatus="unconfirmed";
+setSubmissionNotice("We couldn't confirm whether your answers were saved. Your sleep snapshot is ready.");
+console.warn("Google Sheets submission was not acknowledged within 10 seconds.");
 processingStatus.textContent="Your sleep snapshot is ready.";
-finishPlanIfReady()
-},1000);
+},10000);
 sheetSubmitForm.submit()
 };
 
 const beginPlanGeneration=()=>{
-const phone=normalizedPhone();
-if(!/^[6-9]\d{9}$/.test(phone)){
-setFormStatus("Enter a valid 10-digit Indian mobile number, with or without +91.","error");
-phoneInput.focus();
-return
-}
-formStatus.hidden=true;
-submitButton.disabled=true;
-contactPanel.hidden=true;
+questionPanel.hidden=true;
 processingPanel.hidden=false;
 stepCount.textContent="Created your personalised plan";
 setProgress(100);
 planAnimationComplete=false;
 sheetSaveStatus=SHEETS_WEB_APP_URL?"pending":"not-configured";
-submissionNotice=SHEETS_WEB_APP_URL?"":"Your number wasn't saved, but your sleep snapshot is ready.";
+setSubmissionNotice(SHEETS_WEB_APP_URL?"":"Google Sheets tracking is not configured. Your sleep snapshot is ready.","error");
 planProgress.style.setProperty("--plan-progress","0%");
 planProgress.setAttribute("aria-valuenow","0");
 planProgress.setAttribute("aria-valuetext","0%");
 planProgressValue.textContent="0%";
 processingStatus.textContent="Putting your answers together…";
-phoneInput.value="";
 window.scrollTo({top:0,behavior:"smooth"});
-if(SHEETS_WEB_APP_URL&&phone){
-submitToSheet(phone);
+if(SHEETS_WEB_APP_URL){
+submitToSheet();
 }
 const startedAt=window.performance.now();
 const animateProgress=now=>{
@@ -1572,32 +1455,29 @@ if(progress<1){
 window.requestAnimationFrame(animateProgress);
 return
 }
+
 planAnimationComplete=true;
 processingStatus.textContent=sheetSaveStatus==="pending"?"Finishing your result…":"Your sleep snapshot is ready.";
 finishPlanIfReady()
 };
 window.requestAnimationFrame(animateProgress)
 };
-contactForm.addEventListener("submit",event=>{
-event.preventDefault();
-beginPlanGeneration()
-});
+
 window.addEventListener("message",event=>{
 if(event.source!==sheetResponseFrame.contentWindow)return;
 const message=event.data;
-if(!message||message.type!=="mindveda-sheet-response"||message.nonce!==pendingNonce)return;
+if(!pendingNonce||!message||message.type!=="mindveda-sheet-response"||message.nonce!==pendingNonce)return;
 clearTimeout(submitTimeout);
 pendingNonce="";
-sheetSubmitForm.elements.namedItem("phone").value="";
 if(message.ok){
 sheetSaveStatus="saved";
-submissionNotice=""
+setSubmissionNotice("")
 }else{
 sheetSaveStatus="failed";
-submissionNotice="Your number couldn't be saved, but your sleep snapshot is ready."
+setSubmissionNotice("Your answers couldn't be saved to the Google Sheet, but your sleep snapshot is ready.","error");
+console.error("Google Sheets submission was rejected.",message)
 }
-processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your number couldn't be saved. Your snapshot is ready.";
-finishPlanIfReady()
+processingStatus.textContent=sheetSaveStatus==="saved"?"Your sleep snapshot is ready.":"Your answers couldn't be saved. Your snapshot is ready.";
 });
 
 </script>
