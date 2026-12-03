@@ -981,13 +981,10 @@ const question=questions[questionIndex];
 stepCount.textContent=`Question ${questionIndex+1} of ${questions.length}`;
 questionTitle.textContent=question.title;
 questionTitle.focus();
-const help=question.help||"Choose the answer that feels closest to your experience.";
-questionHelp.textContent=questionIndex===questions.length-1
-?`${help} Continuing shares your answers with MindVeda in a private Google Sheet to prepare this snapshot. No phone number is collected.`
-:help;
+questionHelp.textContent=question.help||"Choose the answer that feels closest to your experience.";
 setProgress(Math.round((questionIndex+1)/questions.length*100));
 backButton.hidden=questionIndex===0;
-nextButton.textContent=questionIndex===questions.length-1?"Share answers & see result":"Next";
+nextButton.textContent=questionIndex===questions.length-1?"See my results":"Next";
 optionList.replaceChildren();
 const current=answers[questionIndex];
 question.options.forEach(option=>{
@@ -1419,7 +1416,6 @@ clearTimeout(submitTimeout);
 submitTimeout=window.setTimeout(()=>{
 if(!pendingNonce)return;
 sheetSaveStatus="unconfirmed";
-setSubmissionNotice("We couldn't confirm whether your answers were saved. Your sleep snapshot is ready.");
 console.warn("Google Sheets submission was not acknowledged within 10 seconds.");
 processingStatus.textContent="Your sleep snapshot is ready.";
 },10000);
@@ -1455,7 +1451,6 @@ if(progress<1){
 window.requestAnimationFrame(animateProgress);
 return
 }
-
 planAnimationComplete=true;
 processingStatus.textContent=sheetSaveStatus==="pending"?"Finishing your result…":"Your sleep snapshot is ready.";
 finishPlanIfReady()
