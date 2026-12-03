@@ -140,6 +140,10 @@ line-height:1.22;
 text-align:center
 }
 
+#questionTitle:focus{
+outline:none
+}
+
 .question-help{
 margin:15px 0 28px;
 color:#303b33;
@@ -1147,7 +1151,7 @@ ctaPill.style.textDecoration="none";
 ctaPill.style.textAlign="left";
 ctaPill.style.transition="transform 0.2s ease, box-shadow 0.2s ease";
 ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";
-ctaPill.innerHTML="<span>Get Started Tonight</span><span style=\"font-size: 20px; font-weight: 800;\">₹1,999</span>";
+ctaPill.innerHTML="<span>Get Started Tonight</span><span style=\"font-size: 20px; font-weight: 800;\">₹1,499</span>";
 ctaPill.onmouseover=()=>{ctaPill.style.transform="translateY(-2px)"; ctaPill.style.boxShadow="0 4px 12px rgba(228, 119, 79, 0.3)";};
 ctaPill.onmouseout=()=>{ctaPill.style.transform="translateY(0)"; ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";};
 
@@ -1283,6 +1287,7 @@ window.scrollTo({top:0,behavior:"smooth"});
 if(SHEETS_WEB_APP_URL){
 submitToSheet();
 }
+
 const startedAt=window.performance.now();
 const animateProgress=now=>{
 const progress=Math.min((now-startedAt)/500,1);
