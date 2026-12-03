@@ -62,121 +62,7 @@ width:48px;
 height:48px
 }
 
-.welcome{
-position:relative;
-display:flex;
-min-height:100svh;
-flex-direction:column;
-align-items:center;
-overflow:hidden;
-padding:28px 24px 22px;
-background:var(--forest);
-color:#f8f7ef
-}
-
-.welcome-header,.welcome-main,.welcome-review{
-position:relative;
-z-index:1;
-width:min(100%,860px)
-}
-
-.welcome-header{display:flex;justify-content:center}
-
-.welcome-main{
-display:flex;
-flex:initial;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-padding:100px 0 108px;
-text-align:center
-}
-
-.eyebrow{
-margin:0 0 18px;
-color:#c6dda9;
-font-size:12px;
-font-weight:800;
-letter-spacing:.16em;
-text-transform:uppercase
-}
-
-.welcome h1{
-max-width:760px;
-margin:0;
-font-size:clamp(42px,8vw,78px);
-font-weight:700;
-letter-spacing:-.05em;
-line-height:1.08
-}
-
-.subheadline{
-max-width:600px;
-margin:18px 0 24px;
-color:rgba(248,247,239,.85);
-font-size:clamp(16px,2.5vw,20px);
-font-weight:400;
-line-height:1.6
-}
-
-.welcome-review{
-margin:0 auto;
-padding:42px 34px;
-border-radius:18px;
-background:rgba(255,255,255,.10);
-text-align:center
-}
-
-.review-stars{
-margin:0 0 26px;
-color:#ffd85b;
-font-size:34px;
-letter-spacing:.12em;
-line-height:1
-}
-
-.review-quote{
-margin:0;
-font-size:clamp(17px,3.2vw,24px);
-font-weight:500;
-line-height:1.55
-}
-
-.review-author{
-margin:18px 0 0;
-color:rgba(248,247,239,.72);
-font-size:16px;
-font-weight:500;
-line-height:1.5
-}
-
-.primary-cta{
-display:inline-flex;
-min-height:68px;
-align-items:center;
-justify-content:center;
-gap:12px;
-margin-top:26px;
-padding:0 38px;
-border:0;
-border-radius:100px;
-background:#ffd85b;
-color:#16251c;
-font-size:16px;
-font-weight:800;
-letter-spacing:.08em;
-cursor:pointer;
-box-shadow:0 12px 35px rgba(0,0,0,.2);
-transition:transform .18s ease,box-shadow .18s ease,background .18s ease
-}
-
-.primary-cta:hover{
-transform:translateY(-2px);
-background:#ffe27d;
-box-shadow:0 16px 38px rgba(0,0,0,.27)
-}
-
-.primary-cta:focus-visible,.step-button:focus-visible,.option-card:focus-within{
+.step-button:focus-visible,.option-card:focus-within{
 outline:3px solid #f6a66f;
 outline-offset:3px
 }
@@ -735,15 +621,8 @@ overflow:hidden!important
 }
 
 @media(max-width:600px){
-.welcome{padding:22px 18px 18px}
 .brand{gap:6px;font-size:30px}
 .brand-mark,.brand-mark svg{width:40px;height:40px}
-.welcome-main{padding:76px 0 54px}
-.welcome h1{font-size:clamp(35px,9.5vw,42px);line-height:1.08}
-.subheadline{margin:12px 0 24px;font-size:15px;line-height:1.4}
-.welcome-review{width:min(100%,340px);padding:28px 20px}
-.review-stars{font-size:28px}
-.primary-cta{width:min(100%,250px);min-height:64px;margin-top:0}
 .quiz-page{padding:20px 18px 32px}
 .quiz-header{margin-bottom:20px}
 .quiz-card{padding:0}
@@ -762,30 +641,7 @@ overflow:hidden!important
 </head>
 <body>
 <main>
-<section class="welcome" id="welcomeScreen">
-<header class="welcome-header">
-<a aria-label="MindVeda home" class="brand" href="index.html">
-<span aria-hidden="true" class="brand-mark"><svg fill="none" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg></span>
-<span>MindVeda</span>
-</a>
-</header>
-
-<div class="welcome-main">
-
-<h1>Why won't your brain switch off at night?</h1>
-<p class="subheadline">Take our FREE sleep quiz<br>Find your root cause & get your personalized plan</p>
-<button class="primary-cta" id="startQuiz" type="button">GET STARTED</button>
-</div>
-
-<article aria-label="MindVeda customer review" class="welcome-review">
-<p aria-hidden="true" class="review-stars">★★★★★</p>
-<p class="review-quote">“I'm two weeks into the program now and my sleep is much more consistent. More importantly, I'm not panicking about bedtime anymore.”</p>
-<p class="review-author">— Neha Sharma, MindVeda customer</p>
-</article>
-
-</section>
-
-<section class="quiz-page" id="quizScreen" hidden>
+<section class="quiz-page" id="quizScreen">
 <header class="quiz-header">
 <a aria-label="MindVeda home" class="brand" href="index.html">
 <span aria-hidden="true" class="brand-mark"><svg fill="none" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg></span>
@@ -943,8 +799,6 @@ const patterns=[
   support:"Your 21-night roadmap builds better sleep quality and daytime recovery through lifestyle alignment, sleep-stage optimization, and sustainable habits."
 }
 ];
-const welcomeScreen=document.getElementById("welcomeScreen");
-const quizScreen=document.getElementById("quizScreen");
 const stepCount=document.getElementById("stepCount");
 const progressTrack=document.getElementById("progressTrack");
 const progressFill=document.getElementById("progressFill");
@@ -1338,17 +1192,7 @@ setProgress(100);
 window.scrollTo({top:0,behavior:"smooth"})
 };
 
-document.getElementById("startQuiz").addEventListener("click",()=>{
-welcomeScreen.hidden=true;
-quizScreen.hidden=false;
-questionPanel.hidden=false;
-processingPanel.hidden=true;
-resultPanel.hidden=true;
-questionIndex=0;
-answers=Array(questions.length).fill(null);
 renderQuestion();
-window.scrollTo({top:0,behavior:"smooth"})
-});
 
 optionList.addEventListener("change",event=>{
 const input=event.target;
@@ -1451,6 +1295,7 @@ if(progress<1){
 window.requestAnimationFrame(animateProgress);
 return
 }
+
 planAnimationComplete=true;
 processingStatus.textContent=sheetSaveStatus==="pending"?"Finishing your result…":"Your sleep snapshot is ready.";
 finishPlanIfReady()
