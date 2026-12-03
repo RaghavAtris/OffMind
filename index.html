@@ -1626,9 +1626,20 @@ background:#F3F7EF
 }
 
 .value-cta-price{
+display:flex;
+flex-direction:column;
+align-items:flex-end;
 font-size:19px;
 font-weight:800;
-letter-spacing:-.04em
+letter-spacing:-.04em;
+line-height:1.2;
+white-space:nowrap
+}
+
+.value-cta-price s{
+color:#526b5c;
+font-size:13px;
+font-weight:600
 }
 
 .value-trust{
@@ -3121,6 +3132,211 @@ margin-top:4px
 }
 }
 
+body>nav{
+background:var(--ink);
+box-shadow:0 8px 28px rgba(8,35,26,.18)
+}
+
+.logo-mark{
+width:34px;
+height:34px
+}
+
+.logo-word{
+font-size:27px;
+font-weight:800
+}
+
+@media(min-width:1024px){
+.nav-inner{
+padding-top:12px;
+padding-bottom:12px;
+gap:20px
+}
+
+.nav-links a{
+font-size:16px;
+font-weight:700
+}
+
+.nav-actions .btn{
+height:50px;
+padding:0 24px;
+font-size:16px
+}
+}
+
+@media(min-width:1024px) and (max-width:1160px){
+.nav-links{
+gap:16px
+}
+
+.nav-links a{
+font-size:15px
+}
+
+.nav-actions .btn{
+height:46px;
+padding:0 18px;
+font-size:15px
+}
+}
+
+.nav-actions .btn-marigold,
+.mobile-menu .mobile-quiz-cta{
+background:var(--sage);
+color:var(--ink);
+box-shadow:none
+}
+
+.nav-actions .btn-marigold:hover,
+.mobile-menu .mobile-quiz-cta:hover,
+.mobile-menu .mobile-quiz-cta:active{
+background:#A4CD91;
+box-shadow:0 8px 20px rgba(4,26,18,.2)
+}
+
+.hero{
+min-height:calc(100vh - 76px);
+min-height:calc(100svh - 76px);
+padding:72px 0 84px;
+background:var(--ink);
+color:#fff
+}
+
+.hero::before{
+background-image:radial-gradient(rgba(236,245,232,.5) 1px,transparent 1px);
+opacity:.035
+}
+
+.hero-grid{
+grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr);
+gap:72px
+}
+
+.hero h1{
+color:#fff;
+font-size:clamp(42px,5vw,64px);
+line-height:1.08
+}
+
+.hero h1 em{
+color:var(--sage);
+font-style:normal
+}
+
+.hero p.lede{
+margin-top:24px;
+color:rgba(255,255,255,.82);
+font-size:19px;
+line-height:1.65
+}
+
+.hero-actions{
+margin-top:32px
+}
+
+.hero-actions .btn-marigold{
+padding:17px 30px;
+border-radius:14px;
+background:var(--sage);
+color:var(--ink);
+box-shadow:0 12px 28px rgba(0,0,0,.18)
+}
+
+.hero-actions .btn-marigold:hover{
+background:#A4CD91;
+box-shadow:0 14px 30px rgba(0,0,0,.24)
+}
+
+.hero-image-card{
+border-radius:28px;
+background:var(--ink2);
+box-shadow:0 28px 64px rgba(0,0,0,.24),0 0 0 1px rgba(255,255,255,.08)
+}
+
+.value-cta{
+min-height:70px;
+padding:12px 14px 12px 22px;
+border-radius:16px;
+background:var(--sage);
+color:var(--ink);
+font-size:16px;
+box-shadow:0 12px 28px rgba(0,0,0,.18)
+}
+
+.value-cta:hover{
+background:#A4CD91;
+box-shadow:0 16px 34px rgba(0,0,0,.24)
+}
+
+.value-cta-price{
+flex-direction:row;
+align-items:center;
+gap:9px;
+padding:9px 13px;
+border-radius:12px;
+background:rgba(255,255,255,.9);
+color:var(--ink);
+font-size:21px;
+line-height:1
+}
+
+.value-cta-price s{
+color:#607166;
+font-size:13px;
+font-weight:600
+}
+
+@media(max-width:430px){
+.value-cta{
+flex-direction:column;
+gap:8px;
+padding:12px 14px
+}
+
+.value-cta-price{
+justify-content:center
+}
+}
+
+@media(max-width:940px){
+.hero-grid{
+grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+gap:42px
+}
+}
+
+@media(max-width:760px){
+.hero{
+min-height:0;
+padding:58px 0 72px
+}
+
+.hero-grid{
+grid-template-columns:1fr;
+gap:38px
+}
+
+.hero h1{
+font-size:clamp(40px,8.5vw,56px)
+}
+
+.hero h1 em{
+white-space:normal
+}
+
+.hero-image-card{
+max-width:620px
+}
+}
+
+@media(max-width:640px){
+.hero{
+padding:48px 0 64px
+}
+}
+
 </style>
 </head>
 
@@ -3179,7 +3395,7 @@ margin-top:4px
 
 <div class="phone-stage reveal in">
 <div class="hero-image-card">
-<img src="1.webp" alt="Women using MindVeda" fetchpriority="high" decoding="async" width="600" height="450" />
+<img src="1.webp" alt="Women waking up refreshed with MindVeda" fetchpriority="high" decoding="async" width="600" height="450" />
 </div>
 </div>
 </div>
@@ -3191,8 +3407,8 @@ margin-top:4px
 
 <div class="built-copy reveal">
 <h2>Why We Built MindVeda</h2>
-<p>We built MindVeda out of a simple frustration: millions of Indian professionals are burning out from sleepless nights, yet the only advice they get is to "just relax" or pop melatonin gummies.</p>
-<p>We turned proven behavioral sleep science into a guided 21-night WhatsApp program. No complicated apps, no pills dependency, just 15 minutes a day with a human coach to retrain your brain to switch off at night.</p>
+<p>We were insomniacs, tired of waiting for solutions that actually worked. MindVeda was born from that frustration. After trying meditation apps that couldn't quiet a racing mind, and melatonin gummies that only suprressed our sleep issues.</p>
+<p>We turned proven behavioral sleep science (CBT-I) into a guided 21-night WhatsApp program, with no extra apps to download and zero pill dependency. Today, MindVeda helps working professionals retrain an overactive mind in just 15 minutes a day.</p>
 <a class="btn btn-dark" href="mission.html">About Our Mission</a>
 </div>
 
@@ -3382,7 +3598,7 @@ margin-top:4px
 <div class="checkout-action-group">
 <a class="value-cta" href="sleep-quiz.html">
 <span>Get Started Tonight</span>
-<span class="value-cta-price">₹1,499</span>
+<span class="value-cta-price"><s aria-label="Original price ₹1,999">₹1,999</s><span aria-label="Current price ₹1,499">₹1,499</span></span>
 </a>
 
 <div class="payment-methods">
@@ -3835,7 +4051,6 @@ setMobileMenu(!mobileMenu.classList.contains("open"))
 mobileMenu?.addEventListener("click",event=>{
 if(event.target.closest("a"))setMobileMenu(false)
 });
-
 document.addEventListener("click",event=>{
 if(mobileMenu?.classList.contains("open")&&!mobileMenu.contains(event.target)&&!menuBtn?.contains(event.target)){
 setMobileMenu(false)
