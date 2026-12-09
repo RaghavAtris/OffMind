@@ -2671,6 +2671,14 @@ margin-bottom:18px
 height:230px
 }
 
+.step-image--coach{
+background:#e5e5e5
+}
+
+.step-image--coach img{
+object-fit:contain
+}
+
 .step-content{
 padding:24px
 }
@@ -3361,8 +3369,9 @@ padding:48px 0 64px
 
 <div class="built-copy reveal">
 <h2>Built for Insomniacs, By an Insomniac</h2>
-<p>I was an insomniac, tired of waiting for solutions that actually worked. MindVeda was born from that frustration. After trying meditation apps that couldn't quiet my racing mind, and melatonin gummies that only suppressed my sleep issues.</p>
-<p>I turned proven behavioral sleep science (CBT-I) into a guided 21-night WhatsApp program, with no extra apps to download and zero pill dependency. Today, MindVeda helps working professionals retrain an overactive mind in just 15 minutes a day.</p>
+<p>I’m Rakhee Atris. I used to stare at the ceiling at 2:00 AM with a racing mind, exhausted from work yet unable to switch off. Current sleep solutions fail us. You’re told to try another meditation app, or pop melatonin gummies, neither of which actually fixes the root problem.</p>
+<p>So I created MindVeda, turning proven behavioral sleep science (CBT-I) into a guided 21-night WhatsApp program that helps working professionals build calmer nights without adding another app or relying on pills.
+</p>
 <a class="btn btn-dark" href="mission.html">About Our Mission</a>
 </div>
 
@@ -3441,7 +3450,7 @@ padding:48px 0 64px
 </div>
 
 <div class="step-card reveal">
-<div class="step-image"><img alt="Illustrative portrait representing a MindVeda sleep coach" decoding="async" loading="lazy" src="Coach.webp"/></div>
+<div class="step-image step-image--coach"><img alt="Illustrative portrait representing a MindVeda sleep coach" decoding="async" loading="lazy" src="Coach.webp"/></div>
 <div class="step-content">
 <div class="step-num">3</div>
 <h3>Get Weekly Sleep Coach Guidance</h3>
@@ -4005,6 +4014,7 @@ menuBtn?.focus()
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=1024)setMobileMenu(false)
 });
+
 </script>
 </body>
 </html>
