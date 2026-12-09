@@ -1088,79 +1088,22 @@ margin-top:16px
 margin-top:24px
 }
 
-.community-collage{
+.founder-story-placeholder{
 width:100%;
 max-width:440px;
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:20px 12px;
-justify-items:center;
-align-items:center;
-justify-self:end
+min-height:360px;
+aspect-ratio:1.08;
+justify-self:end;
+border-radius:32px;
+background:#F5F7F0;
+overflow:hidden
 }
 
-.community-person,
-.community-moon{
-position:relative;
-width:clamp(52px,7vw,82px);
-aspect-ratio:1;
-overflow:hidden;
-}
-
-.community-person{
-display:block;
-border:1px solid rgba(18,64,47,.08);
-background:#E8EEDC
-}
-
-.community-person img{
+.founder-story-placeholder img{
 display:block;
 width:100%;
 height:100%;
 object-fit:cover
-}
-
-.community-person--circle{
-border-radius:50%
-}
-
-.community-person--rounded{
-border-radius:22%
-}
-
-.community-person--1{grid-column:2;grid-row:1}
-.community-person--2{grid-column:3;grid-row:1}
-.community-person--3{grid-column:4;grid-row:1}
-.community-person--4{grid-column:1;grid-row:2}
-.community-person--5{grid-column:2;grid-row:2}
-.community-person--6{grid-column:4;grid-row:2}
-.community-person--7{grid-column:1;grid-row:3}
-.community-person--8{grid-column:2;grid-row:3}
-.community-person--9{grid-column:3;grid-row:3}
-.community-person--10{grid-column:4;grid-row:3}
-
-.community-moon{
-grid-column:3;
-grid-row:2;
-display:grid;
-place-items:center;
-border-radius:50%;
-background:#9EADA4
-}
-
-.community-moon svg{
-width:40%;
-height:40%
-}
-
-.community-caption{
-grid-column:1/-1;
-grid-row:4;
-margin-top:0;
-color:#718077;
-font-size:12px;
-font-weight:600;
-text-align:center
 }
 
 .mindveda-section{
@@ -2489,8 +2432,9 @@ gap:28px
 font-size:clamp(38px,11vw,52px)
 }
 
-.community-collage{
+.founder-story-placeholder{
 max-width:420px;
+min-height:320px;
 margin:0 auto
 }
 
@@ -3422,21 +3366,8 @@ padding:48px 0 64px
 <a class="btn btn-dark" href="mission.html">About Our Mission</a>
 </div>
 
-<div aria-label="Illustrative stock portraits of Indian working professionals" class="community-collage reveal" role="img">
-<span class="community-person community-person--1 community-person--circle"><img alt="" loading="lazy" decoding="async" src="6.webp"/></span>
-<span class="community-person community-person--2 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="7.webp"/></span>
-<span class="community-person community-person--3 community-person--circle"><img alt="" loading="lazy" decoding="async" src="8.webp"/></span>
-<span class="community-person community-person--4 community-person--circle"><img alt="" loading="lazy" decoding="async" src="9.webp"/></span>
-<span class="community-person community-person--5 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="10.webp"/></span>
-<span class="community-moon" aria-hidden="true">
-<svg aria-hidden="true" fill="none" viewBox="0 0 26 26"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg>
-</span>
-<span class="community-person community-person--6 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="11.webp"/></span>
-<span class="community-person community-person--7 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="12.webp"/></span>
-<span class="community-person community-person--8 community-person--circle"><img alt="" loading="lazy" decoding="async" src="13.webp"/></span>
-<span class="community-person community-person--9 community-person--rounded"><img alt="" loading="lazy" decoding="async" src="14.webp"/></span>
-<span class="community-person community-person--10 community-person--circle"><img alt="" loading="lazy" decoding="async" src="15.webp"/></span>
-
+<div class="founder-story-placeholder reveal">
+<img src="Founder.webp" alt="MindVeda founder" loading="lazy" decoding="async"/>
 </div>
 
 </div>
@@ -3961,7 +3892,6 @@ The program has been easy to follow so far and has helped me get my sleep back t
 </section>
 <footer>
 <div class="simple-footer">
-
 <div class="footer-main">
 <div class="footer-brand">
 
