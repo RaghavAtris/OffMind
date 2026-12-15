@@ -1409,8 +1409,7 @@ align-items:start
 }
 
 .what-you-get-visual{
-position:sticky;
-top:110px
+position:relative
 }
 
 .what-you-get-image{
@@ -1431,6 +1430,15 @@ object-fit:cover
 .what-you-get-items{
 display:flex;
 flex-direction:column
+}
+
+.what-you-get-quiz-cta{
+text-align:center;
+margin-top:24px;
+}
+
+.what-you-get-quiz-cta .btn{
+padding:16px 30px
 }
 
 .get-item{
@@ -2385,13 +2393,21 @@ gap:48px
 }
 
 .what-you-get-visual{
-position:relative;
-top:auto
+display:contents
 }
 
 .what-you-get-image{
 max-width:620px;
-margin:0 auto
+margin:0 auto;
+order:1
+}
+
+.what-you-get-items{
+order:2
+}
+
+.what-you-get-quiz-cta{
+order:3
 }
 }
 
@@ -3470,9 +3486,12 @@ padding:48px 0 64px
 
 <div class="what-you-get-grid">
 
-<div class="what-you-get-visual reveal">
-<div class="what-you-get-image">
+<div class="what-you-get-visual">
+<div class="what-you-get-image reveal">
 <img src="Sleep.webp" alt="Person relaxing before bedtime" loading="lazy"/>
+</div>
+<div class="what-you-get-quiz-cta reveal">
+<a class="btn btn-marigold" href="sleep-quiz.html">Take Free Quiz</a>
 </div>
 </div>
 
@@ -3515,61 +3534,6 @@ padding:48px 0 64px
 </article>
 
 </div>
-</div>
-
-<div class="value-stack reveal">
-
-<div class="value-stack-head">
-<div>
-<h3>One Payment. Everything Included.</h3>
-</div>
-</div>
-
-<div class="value-row">
-<span>15 minutes/day on WhatsApp</span>
-<strong>Included</strong>
-</div>
-
-<div class="value-row">
-<span>3 Progress Check-Ins</span>
-<strong>Included</strong>
-</div>
-
-<div class="value-row">
-<span>24/7 Night Support</span>
-<strong>Included</strong>
-</div>
-
-<div class="value-row">
-<span>Weekly Sunday Q&amp;A</span>
-<strong>Included</strong>
-</div>
-
-<div class="checkout-action-group">
-<a class="value-cta" href="sleep-quiz.html">
-<span>Get Started Tonight</span>
-<span class="value-cta-price"><s aria-label="Original price ₹2,999">₹2,999</s><span aria-label="Current price ₹1,999">₹1,999</span></span>
-</a>
-
-<div class="payment-methods">
-<span class="payment-methods-label">Securely pay using:</span>
-<ul aria-label="Accepted payment methods" class="payment-method-list">
-<li aria-label="Mastercard" class="payment-logo payment-logo--mastercard" role="img"></li>
-<li aria-label="Visa" class="payment-logo payment-logo--visa" role="img">VISA</li>
-<li aria-label="Paytm" class="payment-logo payment-logo--paytm" role="img">pay<span>tm</span></li>
-<li aria-label="UPI" class="payment-logo payment-logo--upi" role="img">UPI</li>
-<li aria-label="Google Pay" class="payment-logo payment-logo--gpay" role="img"><span>G</span> Pay</li>
-<li aria-label="PhonePe" class="payment-logo payment-logo--phonepe" role="img"><svg aria-hidden="true" fill="#5F259F" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.206 9.941h2.949v4.692c-.402.201-.938.268-1.34.268-1.072 0-1.609-.536-1.609-1.743V9.941zm13.47 4.816c-1.523 6.449-7.985 10.442-14.433 8.919C2.794 22.154-1.199 15.691.324 9.243 1.847 2.794 8.309-1.199 14.757.324c6.449 1.523 10.442 7.985 8.919 14.433zm-6.231-5.888a.887.887 0 0 0-.871-.871h-1.609l-3.686-4.222c-.335-.402-.871-.536-1.407-.402l-1.274.401c-.201.067-.268.335-.134.469l4.021 3.82H6.386c-.201 0-.335.134-.335.335v.67c0 .469.402.871.871.871h.938v3.217c0 2.413 1.273 3.82 3.418 3.82.67 0 1.206-.067 1.877-.335v2.145c0 .603.469 1.072 1.072 1.072h.938a.432.432 0 0 0 .402-.402V9.874h1.542c.201 0 .335-.134.335-.335v-.67z"/></svg></li>
-</ul>
-</div>
-</div>
-
-<div class="value-trust" aria-label="14-day money-back guarantee">
-<span class="value-trust-line" aria-hidden="true"></span>
-<span class="value-trust-badge">14-Day Money-Back Guarantee</span>
-<span class="value-trust-line" aria-hidden="true"></span>
-</div>
-
 </div>
 </div>
 </section>
@@ -3806,7 +3770,7 @@ The program has been easy to follow so far and has helped me get my sleep back t
 <div class="faq-item reveal">
 <button aria-controls="faq-answer-1" aria-expanded="false" class="faq-question" type="button">
 <span class="faq-badge">Start here</span>
-<span class="faq-question-text">What exactly am I getting for ₹1,999?</span>
+<span class="faq-question-text">What exactly is MindVeda?</span>
 <span aria-hidden="true" class="faq-plus"></span>
 </button>
 
@@ -4010,6 +3974,7 @@ if(event.key==="Escape"&&mobileMenu?.classList.contains("open")){
 setMobileMenu(false);
 menuBtn?.focus()
 }
+
 });
 window.addEventListener("resize",()=>{
 if(window.innerWidth>=1024)setMobileMenu(false)
