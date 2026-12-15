@@ -1143,7 +1143,7 @@ problemAndSolution.append(diagnosisLabel,problemText,solutionTitle,roadmapList);
 const offer=document.createElement("section");
 offer.style.marginBottom="32px";
 const offerTitle=document.createElement("h2");
-offerTitle.textContent="Your 21-Night Personalized CBT-I Plan is Ready";
+offerTitle.textContent="Your Personalized MindVeda Sleep Plan is Ready";
 offerTitle.style.textAlign="center";
 offerTitle.style.marginBottom="32px";
 offerTitle.style.fontSize="24px";
@@ -1171,7 +1171,7 @@ ctaPill.style.marginBottom="20px";
 ctaPill.style.textDecoration="none";
 ctaPill.style.transition="transform 0.2s ease, box-shadow 0.2s ease";
 ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";
-ctaPill.innerHTML="<span>Get Started Tonight</span><span class=\"offer-cta-prices\"><s aria-label=\"Original price ₹2,999\">₹2,999</s><span class=\"current-price\" aria-label=\"Current price ₹1,999\">₹1,999</span></span>";
+ctaPill.innerHTML="<span>Start 7-Day Trial</span><span class=\"offer-cta-prices\"><s aria-label=\"Original price ₹999\">₹999</s><span class=\"current-price\" aria-label=\"Trial price ₹499\">₹499</span></span>";
 ctaPill.onmouseover=()=>{ctaPill.style.transform="translateY(-2px)"; ctaPill.style.boxShadow="0 4px 12px rgba(228, 119, 79, 0.3)";};
 ctaPill.onmouseout=()=>{ctaPill.style.transform="translateY(0)"; ctaPill.style.boxShadow="0 2px 8px rgba(228, 119, 79, 0.2)";};
 
@@ -1195,14 +1195,19 @@ paymentSection.innerHTML=`
   </ul>
 `;
 
-const guarantee=document.createElement("div");
-guarantee.style.textAlign="center";
-guarantee.style.fontSize="13px";
-guarantee.style.lineHeight="1.6";
-guarantee.style.color="#66746b";
-guarantee.innerHTML="<strong>14-day money-back guarantee:</strong> Cancel within 14 days for a full refund";
+const paymentAssurance=document.createElement("div");
+paymentAssurance.style.textAlign="center";
+paymentAssurance.style.fontSize="15px";
+paymentAssurance.style.fontWeight="700";
+paymentAssurance.style.lineHeight="1.5";
+paymentAssurance.style.color="#12402F";
+paymentAssurance.style.background="#E6F0DD";
+paymentAssurance.style.border="1px solid rgba(18,64,47,.16)";
+paymentAssurance.style.borderRadius="12px";
+paymentAssurance.style.padding="14px 18px";
+paymentAssurance.textContent="One-time UPI payment. No auto-renewal.";
 
-pricing.append(ctaPill,paymentSection,guarantee);
+pricing.append(ctaPill,paymentSection,paymentAssurance);
 
 parts.push(impactCard,problemAndSolution,offerTitle,pricing);
 parts.unshift(sheetNotice);
