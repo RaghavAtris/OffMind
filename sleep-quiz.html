@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=0.9"/>
-<title>Sleep Quiz | MindVeda</title>
-<meta name="description" content="Answer seven quick questions for a personal sleep diagnosis and find out how MindVeda may help."/>
+<title>Sleep Quiz | OffMind</title>
+<meta name="description" content="Answer seven quick questions for a personal sleep diagnosis and find out how OffMind may help."/>
 <meta name="theme-color" content="#10382b"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -691,9 +691,9 @@ text-align:center
 <main>
 <section class="quiz-page" id="quizScreen">
 <header class="quiz-header">
-<a aria-label="MindVeda home" class="brand" href="index.html">
+<a aria-label="OffMind home" class="brand" href="index.html">
 <span aria-hidden="true" class="brand-mark"><svg fill="none" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M17 3C11 3 6.5 8 6.5 14C6.5 20 11.5 24.5 17.5 23.8C13.2 21.6 10.2 17.8 10.2 13.2C10.2 8.6 13.2 4.6 17 3Z" fill="#F3A120"></path><circle cx="19.5" cy="6.5" fill="#F3A120" r="1.4"></circle></svg></span>
-<span>MindVeda</span>
+<span>OffMind</span>
 </a>
 <span class="step-count" id="stepCount">Question 1 of 7</span>
 </header>
@@ -739,7 +739,7 @@ text-align:center
 
 <script>
 const SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbzIEETW03gklI-kVc4EVQP-TguP6oo6bS-SAjbDT86zOjHhDW-HpOSdOzdK9u9X4zzVOg/exec";
-const CHECKOUT_URL="https://superprofile.bio/vp/MindVeda";
+const CHECKOUT_URL="https://superprofile.bio/vp/OffMind";
 const questions=[
 {
 title:"What's your biggest problem at bedtime?",
@@ -952,8 +952,8 @@ const getProgramHighlights=()=>{
 return [
 "**Daily Morning Audio:** Get a 60-second guided audio tailored to your sleep habits every morning at 9:00 AM.",
 "**Guided Bedtime Exercises:** Follow a five-minute guided exercise tailored to your sleep concern on WhatsApp at 9:00 PM.",
-"**24/7 Night Support:** Reply **AWAKE** on WhatsApp when you wake, and MindVeda will send your Night Rescue protocol.",
-"**Weekly Sunday Q&A with a Sleep Coach:** Ask your MindVeda sleep coach anything and get a personal voice reply each Sunday."
+"**24/7 Night Support:** Reply **AWAKE** on WhatsApp when you wake, and OffMind will send your Night Rescue protocol.",
+"**Weekly Sunday Q&A with a Sleep Coach:** Ask your OffMind sleep coach anything and get a personal voice reply each Sunday."
 ];
 };
 
@@ -1017,7 +1017,7 @@ currentMarker.style.transform="translateX(-50%)";
 currentValue.append(currentNum,currentSeverity,currentMarker);
 
 const targetLabel=document.createElement("p");
-targetLabel.textContent="Your MindVeda Target Score";
+targetLabel.textContent="Your OffMind Target Score";
 targetLabel.style.margin="20px 0 12px";
 targetLabel.style.fontSize="14px";
 targetLabel.style.color="#66746b";
@@ -1113,7 +1113,7 @@ problemText.style.lineHeight="1.6";
 problemText.style.fontWeight="600";
 
 const solutionTitle=document.createElement("h2");
-solutionTitle.textContent="Your MindVeda Solution";
+solutionTitle.textContent="Your OffMind Solution";
 solutionTitle.style.marginBottom="12px";
 solutionTitle.style.fontSize="20px";
 solutionTitle.style.fontWeight="600";
@@ -1143,7 +1143,7 @@ problemAndSolution.append(diagnosisLabel,problemText,solutionTitle,roadmapList);
 const offer=document.createElement("section");
 offer.style.marginBottom="32px";
 const offerTitle=document.createElement("h2");
-offerTitle.textContent="Your Personalized MindVeda Sleep Plan is Ready";
+offerTitle.textContent="Your Personalized OffMind Sleep Plan is Ready";
 offerTitle.style.textAlign="center";
 offerTitle.style.marginBottom="32px";
 offerTitle.style.fontSize="24px";
@@ -1156,7 +1156,7 @@ pricing.style.padding="0";
 
 const ctaPill=document.createElement("a");
 ctaPill.className="result-cta";
-ctaPill.href="https://superprofile.bio/vp/MindVeda";
+ctaPill.href="https://superprofile.bio/vp/OffMind";
 ctaPill.target="_blank";
 ctaPill.rel="noopener noreferrer";
 ctaPill.style.width="100%";
@@ -1332,7 +1332,7 @@ window.requestAnimationFrame(animateProgress)
 };
 window.addEventListener("message",event=>{
 const message=event.data;
-if(!pendingNonce||!message||message.type!=="mindveda-sheet-response"||message.nonce!==pendingNonce)return;
+if(!pendingNonce||!message||message.type!=="offmind-sheet-response"||message.nonce!==pendingNonce)return;
 clearTimeout(submitTimeout);
 pendingNonce="";
 if(message.ok){
